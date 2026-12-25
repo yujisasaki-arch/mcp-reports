@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Crect x='4' y='24' width='24' height='4' rx='2' fill='%230b5cad'/%3E%3C/svg%3E">
+<title>TOKYO MX様 番組反響・プレスリリース反響プレビューレポート（直近90日間）</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"><\/script>
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --accent: #0b5cad;
+  --accent-soft: #fef2f2;
+  --accent-line: #bfdbfe;
+  --pos: #059669;
+  --pos-bg: #ecfdf5;
+  --neg: #dc2626;
+  --neg-bg: #fef2f2;
+  --neu: #475569;
+  --neu-bg: #f1f5f9;
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  background: linear-gradient(135deg, #0b1120 0%, #1e293b 58%, #0b2545 100%);
+  color: #ffffff;
+  padding: 38px 24px 32px;
+  border-bottom: 3px solid var(--accent);
+}
+.hero-inner { max-width: 1180px; margin: 0 auto; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(11, 92, 173, 0.28); border: 1px solid rgba(254, 202, 202, 0.35);
+  padding: 4px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.02em; margin-bottom: 14px; color: #bfdbfe;
+}
+.hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.32; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.88); max-width: 900px; margin-bottom: 18px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 12.5px; color: rgba(255,255,255,0.88); }
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav a {
+  white-space: nowrap; text-decoration: none; color: var(--muted);
+  font-size: 12.5px; font-weight: 600; padding: 12px 10px; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 68px; }
+section { margin-bottom: 36px; scroll-margin-top: 64px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.sec-title { font-size: 18.5px; font-weight: 800; color: var(--slate-900); display: inline-flex; align-items: center; gap: 10px; }
+.sec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--slate-900); color: #fff; font-size: 11px; font-weight: 800;
+  padding: 2px 8px; border-radius: 6px; letter-spacing: 0.04em;
+}
+.sec-note { font-size: 12px; color: var(--muted); }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.clickable { cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease; }
+.clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); border-color: #cbd5e1; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--slate-800); }
+.kpi.accent::before { background: var(--accent); }
+.kpi.pos::before { background: var(--pos); }
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.kpi-val { font-size: 28px; font-weight: 800; color: var(--slate-900); line-height: 1.15; margin-bottom: 6px; }
+.kpi-sub { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+.kpi-hint { font-size: 11px; color: var(--accent); font-weight: 600; margin-top: 8px; }
+.exec-box {
+  background: #ffffff; border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+}
+.exec-box h3 { font-size: 15px; font-weight: 800; color: var(--slate-900); margin-bottom: 10px; }
+.exec-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
+.exec-list li { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; padding-left: 18px; position: relative; }
+.exec-list li::before { content: "■"; position: absolute; left: 0; top: 1px; color: var(--accent); font-size: 10px; }
+.exec-list strong { color: var(--slate-900); }
+.grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+.grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.chart-wrap { position: relative; height: 300px; width: 100%; }
+.chart-wrap.sm { height: 260px; }
+.peak-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.peak-card {
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+  padding: 13px 15px; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.peak-card:hover { border-color: var(--accent); background: #fff; }
+.peak-date { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 3px; }
+.peak-title { font-size: 13.5px; font-weight: 700; color: var(--slate-900); margin-bottom: 4px; }
+.peak-desc { font-size: 12px; color: var(--ink-2); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; padding: 10px 12px; background: #f1f5f9; color: var(--slate-800);
+  font-weight: 700; font-size: 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+td { padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; }
+tbody tr { cursor: pointer; transition: background .12s; }
+tbody tr:hover { background: #f8fafc; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.badge.pos { background: var(--pos-bg); color: var(--pos); }
+.badge.neg { background: var(--neg-bg); color: var(--neg); }
+.badge.neu { background: var(--neu-bg); color: var(--neu); }
+.badge.blue { background: var(--blue-bg); color: var(--blue); }
+.badge.red { background: var(--accent-soft); color: var(--accent); }
+.callout {
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; font-size: 13px; color: var(--ink-2); margin-top: 14px;
+}
+.callout strong { color: var(--slate-900); }
+.gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.gap-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: #fff;
+}
+.gap-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.bar-row { margin-top: 8px; }
+.bar-track { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; }
+.bar-pos { background: var(--pos); }
+.bar-neu { background: #94a3b8; }
+.bar-neg { background: var(--neg); }
+.bar-legend { display: flex; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filter-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .14s;
+}
+.filter-btn:hover { border-color: var(--slate-800); color: var(--slate-900); }
+.filter-btn.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+.ev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.ev-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ev-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.ev-title { font-size: 13.5px; font-weight: 700; color: var(--slate-900); line-height: 1.45; }
+.ev-excerpt { font-size: 12.2px; color: var(--ink-2); line-height: 1.55; }
+.ev-link { font-size: 12px; font-weight: 700; color: var(--blue); text-decoration: none; margin-top: auto; padding-top: 4px; }
+.ev-link:hover { text-decoration: underline; }
+.dx-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+}
+.dx-num { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 4px; }
+.dx-card h4 { font-size: 14.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 8px; }
+.dx-card p { font-size: 12.8px; color: var(--ink-2); line-height: 1.6; }
+.prompt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.prompt-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; }
+.p-label { font-size: 12px; font-weight: 800; color: var(--slate-900); margin-bottom: 6px; }
+.prompt-card code { display: block; font-family: inherit; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+footer {
+  max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px;
+  border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+}
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; max-width: 820px; width: 100%; max-height: 84vh;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 48px rgba(15,23,42,0.28);
+}
+.modal-head {
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #f8fafc;
+}
+.modal-head h3 { font-size: 15.5px; font-weight: 800; color: var(--slate-900); }
+.modal-close {
+  border: 1px solid var(--line); background: #fff; border-radius: 8px;
+  padding: 4px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--slate-700);
+}
+.modal-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.modal-count { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+@media (max-width: 960px) {
+  .kpi-grid, .grid-2, .grid-2-eq, .grid-3, .exec-list, .gap-grid, .ev-grid, .peak-cards, .prompt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.trial-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.trial-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--slate-900); }
+.trial-card p { font-size: 12.6px; color: var(--ink-2); line-height: 1.6; }
+.notice { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 16px; font-size: 12.6px; color: #1e3a8a; margin-top: 14px; line-height: 1.65; }
+.mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.mini { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; cursor: pointer; }
+.mini:hover { border-color: #94a3b8; }
+.mini .k { font-size: 12px; font-weight: 700; color: var(--muted); }
+.mini .v { font-size: 22px; font-weight: 800; color: var(--slate-900); margin: 3px 0; }
+.mini .s { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 960px) { .trial-grid, .mini-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">TOKYO MX（東京メトロポリタンテレビジョン株式会社）編成局編成部 水島様向け トライアル事前プレビュー</div>
+    <h1>視聴率に表れない番組反響の定量化と、プレスリリース配信後の反響分析</h1>
+    <p class="hero-sub">直近90日間（2026年9月27日〜12月25日）の日本語メディア報道・SNS言及をMeltwater MCPで実測集計しました。TOKYO MX全体の話題量と媒体構成、公開済みの番組6本の反響比較、プレスリリース配信後の報道転載とSNSへの波及、独立局との比較を整理しています。</p>
+    <div class="hero-meta">
+      <span>集計期間：2026/09/27〜2026/12/25（JST・90日間）</span>
+      <span>対象：日本語かつ発信地域が日本のメディア・SNS</span>
+      <span>収録根拠記事・投稿：186件（カード・表・グラフのクリックで原文確認可）</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#summary">01. サマリー</a>
+    <a href="#trend">02. 90日トレンド</a>
+    <a href="#programs">03. 番組別反響</a>
+    <a href="#release">04. プレスリリース反響</a>
+    <a href="#peers">05. 独立局比較</a>
+    <a href="#evidence">06. 根拠一覧</a>
+    <a href="#trial">07. トライアル活用</a>
+  </div>
+</nav>
+
+<main>
+<section id="summary">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="sec-num">01</span>エグゼクティブサマリー</h2>
+    <span class="sec-note">各カードをクリックすると該当する実在記事・投稿の原文を確認できます</span>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi accent clickable" onclick="openModal('mx', 'TOKYO MX全体：主要報道・SNS言及')">
+      <div class="kpi-label">TOKYO MX 総言及数（90日間）</div>
+      <div class="kpi-val">964,889件</div>
+      <div class="kpi-sub">1日平均 10,721件／ユニーク発信者 268,151／推定リーチ 3,345.7億</div>
+      <div class="kpi-hint">▶ 根拠記事・投稿を見る</div>
+    </div>
+    <div class="kpi clickable" onclick="openModal('sns', 'SNS・掲示板等：視聴者の反応')">
+      <div class="kpi-label">SNS・掲示板等（視聴率外の反応）</div>
+      <div class="kpi-val">943,577件</div>
+      <div class="kpi-sub">全体の <strong>97.8%</strong>。X（旧Twitter）が 866,594件で中心</div>
+      <div class="kpi-hint">▶ SNS投稿の原文を見る</div>
+    </div>
+    <div class="kpi pos clickable" onclick="openModal('dekiai', '『溺愛 ～ 実は、最強ヒーロー ～』：根拠記事・投稿')">
+      <div class="kpi-label">番組別で最大の反響：金曜ドラマ『溺愛』</div>
+      <div class="kpi-val">385,779件</div>
+      <div class="kpi-sub">ポジティブ <strong>72.2%</strong>／ネガティブ 1.2%／エンゲージメント 9,381,428</div>
+      <div class="kpi-hint">▶ 『溺愛』関連の原文を見る</div>
+    </div>
+    <div class="kpi clickable" onclick="openModal('pr', 'TOKYO MX発信プレスリリースの転載・反響')">
+      <div class="kpi-label">TOKYO MX発信リリースの転載記事</div>
+      <div class="kpi-val">580件</div>
+      <div class="kpi-sub">転載媒体 20／推定リーチ 8.4億。11/30週（75件）以降、週58〜75件で推移</div>
+      <div class="kpi-hint">▶ 転載記事を見る</div>
+    </div>
+  </div>
+
+  <div class="exec-box">
+    <h3>編成・広報宣伝ご担当向けの4つのポイント</h3>
+    <ul class="exec-list">
+      <li><strong>反響の大半はSNS上にあります。</strong>TOKYO MX全体の言及 964,889件のうち、報道（ニュース・新聞・テレビ）は 21,312件（2.2%）で、残り 97.8% はSNS・掲示板等です。視聴率とは別に、番組ごとの話題量・投稿内容を追える余地が大きい状態です。</li>
+      <li><strong>好意的な反応が目立ちます。</strong>全体のポジティブ比率は <strong>26.4%</strong>、ネガティブは 2.6% です。X単独ではポジティブ 28.5% でした。</li>
+      <li><strong>番組ごとに反響の「型」が異なります。</strong>『溺愛』はポジティブ 72.2% と高く、5時に夢中！は報道比率が 13.4% と報道での露出が相対的に多い番組です。堀潤 Live Junction／激論サミットは報道・テレビの比率が 18.2% と最も高くなっています。</li>
+      <li><strong>独立局5局の中で話題量は首位です。</strong>TOKYO MX・tvk・サンテレビ・テレ玉・チバテレの合計に占めるTOKYO MXのシェアは <strong>59.0%</strong>。ポジティブ比率 26.4% は5局で最も高く、ネガティブ比率 2.6% は最も低い結果でした。</li>
+    </ul>
+  </div>
+  <div class="notice">本レポートは、公開済みの番組情報および報道・SNSデータのみを用いて作成しています。トライアルでご確認予定の番組は、外部に公開されない専用環境で設定します。</div>
+</section>
+
+<section id="trend">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="sec-num">02</span>TOKYO MX全体 90日間の日次トレンド（報道 vs SNS）</h2>
+    <span class="sec-note">グラフをクリックすると根拠記事・投稿を表示します</span>
+  </div>
+  <div class="card">
+    <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+    <div class="peak-cards">
+      <div class="peak-card" onclick="openModal('mx', 'TOKYO MX全体：主要報道・SNS言及')">
+        <div class="peak-date">2026/12/07（月）25,138件</div>
+        <div class="peak-title">90日間の最大ピーク</div>
+        <div class="peak-desc">当日の主要ハッシュタグは「わんぱく刀剣乱舞」15,353件。2027年1月開始のアニメ放送決定の告知が拡散しました。</div>
+      </div>
+      <div class="peak-card" onclick="openModal('dekiai', '『溺愛』：根拠記事・投稿')">
+        <div class="peak-date">2026/10/30（金）22,580件</div>
+        <div class="peak-title">金曜ドラマ『溺愛』関連の拡散</div>
+        <div class="peak-desc">当日の主要ハッシュタグは「ドラマ溺愛」15,071件、「吉田仁人」14,543件。同日の『溺愛』言及は46,997件でした。</div>
+      </div>
+      <div class="peak-card" onclick="openModal('mx', 'TOKYO MX全体：主要報道・SNS言及')">
+        <div class="peak-date">2026/10/05（月）17,950件</div>
+        <div class="peak-title">秋アニメ『PSYREN -サイレン-』放送開始</div>
+        <div class="peak-desc">当日の主要ハッシュタグは「psyren」7,438件。放送開始日のノンクレジットOP映像や祝賀イラストの投稿が中心でした。</div>
+      </div>
+      <div class="peak-card" onclick="openModal('mx', 'TOKYO MX全体：主要報道・SNS言及')">
+        <div class="peak-date">2026/12/20（日）19,190件</div>
+        <div class="peak-title">年末の複数番組が同時に話題化</div>
+        <div class="peak-desc">主要ハッシュタグは「民主主義まつり」2,614件、「ひだまりスケッチ」2,589件、「おじカワ」1,972件、「蓮ノ空」1,434件など。</div>
+      </div>
+    </div>
+    <div class="callout"><strong>読み方：</strong>報道の日次件数は1日30〜606件の範囲で推移する一方、全体の増減はほぼSNS投稿によって生まれています。放送日・発表日の前後で話題量がどう動いたかを日次で追うことが、「視聴率に表れない番組反響」を定量化する出発点になります。なお12/25は集計時点までの当日分です。</div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="sec-num">03</span>公開済み番組6本の反響比較（話題量・媒体構成・論調）</h2>
+    <span class="sec-note">行・棒グラフをクリックすると根拠記事・投稿を表示します</span>
+  </div>
+  <div class="grid-2">
+    <div class="card"><div class="chart-wrap"><canvas id="progChart"></canvas></div></div>
+    <div class="card"><div class="chart-wrap"><canvas id="progSentChart"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>番組</th><th class="num">言及数</th><th class="num">報道</th><th class="num">SNS等</th><th class="num">SNS比率</th><th class="num">推定リーチ</th><th class="num">ポジ</th><th class="num">ネガ</th>
+        </tr></thead>
+        <tbody>
+        <tr onclick="openModal('dekiai', '『溺愛 ～ 実は、最強ヒーロー ～』：根拠記事・投稿')">
+<td><strong>『溺愛 ～ 実は、最強ヒーロー ～』</strong></td>
+<td class="num">385,779</td>
+<td class="num">2,530</td>
+<td class="num">383,249</td>
+<td class="num">99.3%</td>
+<td class="num">391.2億</td>
+<td class="num"><span class="badge pos">72.2%</span></td>
+<td class="num"><span class="badge neu">1.2%</span></td>
+</tr>
+<tr onclick="openModal('typemoon', 'TYPE-MOON Project 大晦日TVスペシャル2026：根拠記事・投稿')">
+<td><strong>TYPE-MOON Project 大晦日TVスペシャル2026</strong></td>
+<td class="num">41,896</td>
+<td class="num">191</td>
+<td class="num">41,705</td>
+<td class="num">99.5%</td>
+<td class="num">26.5億</td>
+<td class="num"><span class="badge pos">36.0%</span></td>
+<td class="num"><span class="badge neu">0.1%</span></td>
+</tr>
+<tr onclick="openModal('yume', '5時に夢中！：根拠記事・投稿')">
+<td><strong>5時に夢中！</strong></td>
+<td class="num">27,078</td>
+<td class="num">3,624</td>
+<td class="num">23,454</td>
+<td class="num">86.6%</td>
+<td class="num">783.4億</td>
+<td class="num"><span class="badge pos">41.3%</span></td>
+<td class="num"><span class="badge neg">3.5%</span></td>
+</tr>
+<tr onclick="openModal('sixfonia', 'シクフォニ新春大決戦（新春特番関連）：根拠記事・投稿')">
+<td><strong>シクフォニ新春大決戦（新春特番関連）</strong></td>
+<td class="num">14,160</td>
+<td class="num">127</td>
+<td class="num">14,033</td>
+<td class="num">99.1%</td>
+<td class="num">7.5億</td>
+<td class="num"><span class="badge pos">31.9%</span></td>
+<td class="num"><span class="badge neu">0.0%</span></td>
+</tr>
+<tr onclick="openModal('classseven', 'CLASS SEVENのCHRISTMAS SEVEN！：根拠記事・投稿')">
+<td><strong>CLASS SEVENのCHRISTMAS SEVEN！</strong></td>
+<td class="num">5,721</td>
+<td class="num">137</td>
+<td class="num">5,584</td>
+<td class="num">97.6%</td>
+<td class="num">21.2億</td>
+<td class="num"><span class="badge pos">37.1%</span></td>
+<td class="num"><span class="badge neu">0.0%</span></td>
+</tr>
+<tr onclick="openModal('horijun', '堀潤 Live Junction／激論サミット：根拠記事・投稿')">
+<td><strong>堀潤 Live Junction／激論サミット</strong></td>
+<td class="num">4,041</td>
+<td class="num">734</td>
+<td class="num">3,307</td>
+<td class="num">81.8%</td>
+<td class="num">65.7億</td>
+<td class="num"><span class="badge pos">10.3%</span></td>
+<td class="num"><span class="badge neg">5.0%</span></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>示唆：</strong>6本とも SNS比率は 81.8%〜99.5% で、番組反響の大半は視聴率に含まれないSNS上の会話です。『溺愛』は 385,779件・ポジティブ 72.2% と量・好意度ともに突出しています。5時に夢中！は推定リーチ 783.4億 と、報道露出を通じた到達が大きい番組です。TYPE-MOON Project 大晦日TVスペシャル2026は 12/13 に 14,469件のピークがあり、発表直後の期待の高まりを捉えられます。</div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <div class="chart-wrap"><canvas id="progTrendChart"></canvas></div>
+    <div class="callout"><strong>番組別の山：</strong>CLASS SEVENのCHRISTMAS SEVEN！は 11/25（1,065件）、12/16（725件）、12/23〜24（998件・920件）に山があり、発表から放送日に向けて段階的に話題が増えています。シクフォニ新春特番関連は 11/29〜30（2,007件・2,543件）の発表時と 12/17（2,067件）に山があります。『溺愛』は縦軸の桁が大きいため、下のグラフでは対数目盛で表示しています。</div>
+  </div>
+  <div class="notice">比較対象は、TOKYO MX公式サイト・PR TIMES・報道で公開が確認できた番組に限定しています。</div>
+</section>
+
+<section id="release">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="sec-num">04</span>プレスリリース配信後の反響（報道転載とSNSへの波及）</h2>
+    <span class="sec-note">カード・グラフをクリックすると根拠記事・投稿を表示します</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="chart-wrap"><canvas id="prWeekChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>リリース・発表テーマ</th><th class="num">言及数</th><th class="num">報道</th><th class="num">SNS等</th><th class="num">ポジ</th></tr></thead>
+          <tbody>
+            <tr onclick="openModal('lineup', '年末年始ラインナップ発表：報道・SNS')">
+              <td><strong>年末年始の特別番組・映画ラインナップ</strong></td><td class="num">184</td><td class="num">90</td><td class="num">94</td><td class="num"><span class="badge pos">19.6%</span></td>
+            </tr>
+            <tr onclick="openModal('precure', 'プリキュア映画 地上波初放送：報道・SNS')">
+              <td><strong>プリキュア映画 地上波初放送</strong></td><td class="num">4,277</td><td class="num">89</td><td class="num">4,188</td><td class="num"><span class="badge pos">72.7%</span></td>
+            </tr>
+            <tr onclick="openModal('classseven', 'CLASS SEVEN クリスマス特番：報道・SNS')">
+              <td><strong>CLASS SEVEN クリスマス特番</strong></td><td class="num">5,721</td><td class="num">137</td><td class="num">5,584</td><td class="num"><span class="badge pos">37.1%</span></td>
+            </tr>
+            <tr onclick="openModal('takeuma', '竹馬散歩 年越し特番：報道・SNS')">
+              <td><strong>パンサー尾形の竹馬散歩</strong></td><td class="num">360</td><td class="num">119</td><td class="num">241</td><td class="num"><span class="badge pos">38.3%</span></td>
+            </tr>
+            <tr onclick="openModal('shimazake', '東京の島酒 年始報道特番：報道・SNS')">
+              <td><strong>東京の島酒を求めて（年始報道特番）</strong></td><td class="num">193</td><td class="num">63</td><td class="num">130</td><td class="num"><span class="badge neu">11.4%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>示唆：</strong>TOKYO MX発信のリリース転載は 580件（転載媒体20、うち報道546件）で、11/30週以降は週58〜75件に増えています。ラインナップ発表は報道90件・SNS等94件と報道とSNSがほぼ同数でしたが、プリキュア映画の地上波初放送は 12/21 の発表後、12/22 に 3,050件まで伸び、ポジティブ 72.7% と、SNS側で大きく広がりました。リリースごとに「報道で何媒体に載ったか」と「SNSでどれだけ・どんな論調で広がったか」を分けて確認できます。</div>
+    </div>
+  </div>
+  <div class="mini-grid">
+    <div class="mini" onclick="openModal('pr', 'TOKYO MX発信プレスリリースの転載記事')"><div class="k">TOKYO MX発信リリースの転載</div><div class="v">580件</div><div class="s">報道 546件／転載媒体 20／推定リーチ 8.4億</div></div>
+    <div class="mini" onclick="openModal('precure', 'プリキュア映画 地上波初放送：報道・SNS')"><div class="k">プリキュア映画 地上波初放送（12/21発表後）</div><div class="v">4,277件</div><div class="s">12/21 200件 → 12/22 3,050件 → 12/23 746件</div></div>
+    <div class="mini" onclick="openModal('shimazake', '東京の島酒 年始報道特番：報道・SNS')"><div class="k">東京の島酒を求めて（12/21発表）</div><div class="v">193件</div><div class="s">12/21 に 80件。報道 63件・SNS等 130件</div></div>
+  </div>
+</section>
+
+<section id="peers">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="sec-num">05</span>独立局ベンチマーク（TOKYO MX vs tvk・サンテレビ・テレ玉・チバテレ）</h2>
+    <span class="sec-note">90日間・日本語・日本国内／行・グラフをクリックすると根拠記事・投稿を表示します</span>
+  </div>
+  <div class="grid-2">
+    <div class="card"><div class="chart-wrap"><canvas id="peerChart"></canvas></div></div>
+    <div class="card"><div class="chart-wrap sm"><canvas id="peerSentChart"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>放送局</th><th class="num">総言及数</th><th class="num">SOV</th><th class="num">報道</th><th class="num">SNS比率</th><th class="num">推定リーチ</th><th class="num">発信者数</th><th class="num">ポジ</th><th class="num">ネガ</th></tr></thead>
+        <tbody>
+        <tr onclick="openModal('mx', 'TOKYO MX：根拠記事・投稿')">
+<td><strong>TOKYO MX</strong></td>
+<td class="num">964,867</td>
+<td class="num"><span class="badge blue">59.0%</span></td>
+<td class="num">21,311</td>
+<td class="num">97.8%</td>
+<td class="num">3,345.6億</td>
+<td class="num">268,151</td>
+<td class="num"><span class="badge pos">26.4%</span></td>
+<td class="num"><span class="badge neg">2.6%</span></td>
+</tr>
+<tr onclick="openModal('peer', 'tvk（テレビ神奈川）：根拠記事・投稿')">
+<td><strong>tvk（テレビ神奈川）</strong></td>
+<td class="num">269,178</td>
+<td class="num">16.4%</td>
+<td class="num">4,370</td>
+<td class="num">98.4%</td>
+<td class="num">940.4億</td>
+<td class="num">67,906</td>
+<td class="num"><span class="badge pos">16.0%</span></td>
+<td class="num"><span class="badge neg">7.8%</span></td>
+</tr>
+<tr onclick="openModal('peer', 'サンテレビ：根拠記事・投稿')">
+<td><strong>サンテレビ</strong></td>
+<td class="num">179,268</td>
+<td class="num">11.0%</td>
+<td class="num">2,475</td>
+<td class="num">98.6%</td>
+<td class="num">453.3億</td>
+<td class="num">65,286</td>
+<td class="num"><span class="badge pos">20.0%</span></td>
+<td class="num"><span class="badge neg">13.4%</span></td>
+</tr>
+<tr onclick="openModal('peer', 'テレ玉（テレビ埼玉）：根拠記事・投稿')">
+<td><strong>テレ玉（テレビ埼玉）</strong></td>
+<td class="num">150,341</td>
+<td class="num">9.2%</td>
+<td class="num">2,787</td>
+<td class="num">98.1%</td>
+<td class="num">839.5億</td>
+<td class="num">30,136</td>
+<td class="num"><span class="badge pos">14.1%</span></td>
+<td class="num"><span class="badge neg">13.3%</span></td>
+</tr>
+<tr onclick="openModal('peer', 'チバテレ（千葉テレビ）：根拠記事・投稿')">
+<td><strong>チバテレ（千葉テレビ）</strong></td>
+<td class="num">72,852</td>
+<td class="num">4.5%</td>
+<td class="num">3,010</td>
+<td class="num">95.9%</td>
+<td class="num">1,030.6億</td>
+<td class="num">32,726</td>
+<td class="num"><span class="badge pos">21.7%</span></td>
+<td class="num"><span class="badge neg">19.0%</span></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>TOKYO MXの特徴：</strong>5局合計に占めるシェアは <strong>59.0%</strong> で、2位のtvk（16.4%）を大きく上回ります。発信者数は 268,151 と、tvk（67,906）の約4倍です。ポジティブ比率は TOKYO MX 26.4% に対し、他4局は 14.1%〜21.7%。ネガティブ比率も TOKYO MX 2.6% に対し、他4局は 7.8%〜19.0% でした。アニメ・ドラマの放送情報やファン投稿が全国の視聴者から寄せられる点が、TOKYO MXのSNS上の強みとして表れています。</div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="sec-num">06</span>代表的な報道記事・視聴者投稿一覧（実在ソース付き）</h2>
+    <span class="sec-note">収録 186 件からカテゴリ別に絞り込み確認できます</span>
+  </div>
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-tag="mx">TOKYO MX全体</button>
+    <button class="filter-btn" data-tag="news">報道</button>
+    <button class="filter-btn" data-tag="sns">SNS・掲示板</button>
+    <button class="filter-btn" data-tag="dekiai">溺愛</button>
+    <button class="filter-btn" data-tag="yume">5時に夢中！</button>
+    <button class="filter-btn" data-tag="horijun">堀潤 Live Junction</button>
+    <button class="filter-btn" data-tag="typemoon">TYPE-MOON特番</button>
+    <button class="filter-btn" data-tag="classseven">CLASS SEVEN</button>
+    <button class="filter-btn" data-tag="sixfonia">シクフォニ新春特番</button>
+    <button class="filter-btn" data-tag="pr">プレスリリース</button>
+    <button class="filter-btn" data-tag="peer">独立局比較</button>
+  </div>
+  <div class="ev-grid" id="evGrid"></div>
+</section>
+
+<section id="trial">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="sec-num">07</span>1/5〜1/18トライアルでの活用イメージとAI（MCP）活用例</h2>
+    <span class="sec-note">専用の非公開環境・ご利用10名様</span>
+  </div>
+  <div class="trial-grid">
+    <div class="trial-card">
+      <h4>① 番組ごとの反響ダッシュボード</h4>
+      <p>いただいた番組をすべて、絞り込まずに設定します。番組ごとに放送前後の話題量の推移、報道・SNS・掲示板の媒体別内訳、論調、主な投稿内容を同じ画面で比較できる形を想定しています。</p>
+    </div>
+    <div class="trial-card">
+      <h4>② プレスリリース反響の確認</h4>
+      <p>PR TIMESで配信されたリリースごとに、配信後の転載媒体と掲載件数、SNSでの広がりと論調を時系列で確認できるようにします。リリース間の反響比較にも使えます。</p>
+    </div>
+    <div class="trial-card">
+      <h4>③ 非公開環境での取り扱い</h4>
+      <p>トライアル環境は外部に公開されない専用環境です。公開前の情報を含む番組も、この環境内でのみ検索条件・ダッシュボードを設定します。本プレビューには公開済みの情報のみを掲載しています。</p>
+    </div>
+  </div>
+  <div class="prompt-grid">
+    <div class="prompt-card"><div class="p-label">AI活用例①：編成担当｜放送前後の反響比較</div><code>「対象番組について、放送日の前日から翌日までの話題量の推移を時間単位で出し、放送前・放送中・放送後の投稿内容の違いを要約して。」</code></div>
+    <div class="prompt-card"><div class="p-label">AI活用例②：編成担当｜番組間の反響比較</div><code>「トライアル対象の番組を、言及数・SNS比率・ポジティブ比率・エンゲージメントで比較し、視聴率以外で反響が大きかった番組とその理由を教えて。」</code></div>
+    <div class="prompt-card"><div class="p-label">AI活用例③：広報宣伝担当｜リリース後の波及確認</div><code>「先週配信したプレスリリースについて、転載された媒体の一覧と、配信後72時間のSNS投稿数・論調・代表的な投稿をまとめて。」</code></div>
+    <div class="prompt-card"><div class="p-label">AI活用例④：広報宣伝担当｜視聴者ボイスの抽出</div><code>「対象番組について、視聴者が好意的に触れている点と不満を述べている点を、実際の投稿を引用しながら整理して。」</code></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>作成：Meltwater Japan（TOKYO MX 編成局編成部 水島様向け トライアル事前プレビュー）</div>
+  <div>データソース：Meltwater MCP 実測集計（2026/09/27〜2026/12/25 JST・日本語・日本国内）</div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">根拠記事・投稿</h3>
+      <button class="modal-close" onclick="closeModal()">閉じる ✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"daily": [{"date": "2026-09-27", "count": 13851, "news": 168, "sns": 13683}, {"date": "2026-09-28", "count": 10560, "news": 304, "sns": 10256}, {"date": "2026-09-29", "count": 8542, "news": 190, "sns": 8352}, {"date": "2026-09-30", "count": 10801, "news": 453, "sns": 10348}, {"date": "2026-10-01", "count": 12958, "news": 320, "sns": 12638}, {"date": "2026-10-02", "count": 13172, "news": 547, "sns": 12625}, {"date": "2026-10-03", "count": 14288, "news": 150, "sns": 14138}, {"date": "2026-10-04", "count": 12119, "news": 272, "sns": 11847}, {"date": "2026-10-05", "count": 17950, "news": 348, "sns": 17602}, {"date": "2026-10-06", "count": 12163, "news": 186, "sns": 11977}, {"date": "2026-10-07", "count": 12416, "news": 308, "sns": 12108}, {"date": "2026-10-08", "count": 9502, "news": 148, "sns": 9354}, {"date": "2026-10-09", "count": 7820, "news": 472, "sns": 7348}, {"date": "2026-10-10", "count": 6136, "news": 110, "sns": 6026}, {"date": "2026-10-11", "count": 6396, "news": 30, "sns": 6366}, {"date": "2026-10-12", "count": 6189, "news": 106, "sns": 6083}, {"date": "2026-10-13", "count": 8016, "news": 263, "sns": 7753}, {"date": "2026-10-14", "count": 7110, "news": 239, "sns": 6871}, {"date": "2026-10-15", "count": 6955, "news": 227, "sns": 6728}, {"date": "2026-10-16", "count": 6260, "news": 342, "sns": 5918}, {"date": "2026-10-17", "count": 9819, "news": 152, "sns": 9667}, {"date": "2026-10-18", "count": 14841, "news": 100, "sns": 14741}, {"date": "2026-10-19", "count": 7439, "news": 241, "sns": 7198}, {"date": "2026-10-20", "count": 6085, "news": 167, "sns": 5918}, {"date": "2026-10-21", "count": 7433, "news": 187, "sns": 7246}, {"date": "2026-10-22", "count": 7657, "news": 99, "sns": 7558}, {"date": "2026-10-23", "count": 9572, "news": 534, "sns": 9038}, {"date": "2026-10-24", "count": 8189, "news": 123, "sns": 8066}, {"date": "2026-10-25", "count": 6589, "news": 103, "sns": 6486}, {"date": "2026-10-26", "count": 6872, "news": 347, "sns": 6525}, {"date": "2026-10-27", "count": 6501, "news": 290, "sns": 6211}, {"date": "2026-10-28", "count": 7068, "news": 117, "sns": 6951}, {"date": "2026-10-29", "count": 11509, "news": 144, "sns": 11365}, {"date": "2026-10-30", "count": 22580, "news": 606, "sns": 21974}, {"date": "2026-10-31", "count": 14855, "news": 91, "sns": 14764}, {"date": "2026-11-01", "count": 6411, "news": 41, "sns": 6370}, {"date": "2026-11-02", "count": 6007, "news": 148, "sns": 5859}, {"date": "2026-11-03", "count": 5090, "news": 70, "sns": 5020}, {"date": "2026-11-04", "count": 5903, "news": 99, "sns": 5804}, {"date": "2026-11-05", "count": 9019, "news": 181, "sns": 8838}, {"date": "2026-11-06", "count": 7746, "news": 372, "sns": 7374}, {"date": "2026-11-07", "count": 7984, "news": 76, "sns": 7908}, {"date": "2026-11-08", "count": 6510, "news": 36, "sns": 6474}, {"date": "2026-11-09", "count": 6073, "news": 253, "sns": 5820}, {"date": "2026-11-10", "count": 5640, "news": 199, "sns": 5441}, {"date": "2026-11-11", "count": 8696, "news": 260, "sns": 8436}, {"date": "2026-11-12", "count": 10102, "news": 115, "sns": 9987}, {"date": "2026-11-13", "count": 7327, "news": 337, "sns": 6990}, {"date": "2026-11-14", "count": 13737, "news": 136, "sns": 13601}, {"date": "2026-11-15", "count": 7927, "news": 43, "sns": 7884}, {"date": "2026-11-16", "count": 15069, "news": 280, "sns": 14789}, {"date": "2026-11-17", "count": 7974, "news": 169, "sns": 7805}, {"date": "2026-11-18", "count": 13147, "news": 215, "sns": 12932}, {"date": "2026-11-19", "count": 11515, "news": 226, "sns": 11289}, {"date": "2026-11-20", "count": 9666, "news": 330, "sns": 9336}, {"date": "2026-11-21", "count": 10396, "news": 144, "sns": 10252}, {"date": "2026-11-22", "count": 13259, "news": 136, "sns": 13123}, {"date": "2026-11-23", "count": 6168, "news": 89, "sns": 6079}, {"date": "2026-11-24", "count": 7136, "news": 104, "sns": 7032}, {"date": "2026-11-25", "count": 8066, "news": 255, "sns": 7811}, {"date": "2026-11-26", "count": 9057, "news": 310, "sns": 8747}, {"date": "2026-11-27", "count": 17639, "news": 366, "sns": 17273}, {"date": "2026-11-28", "count": 13574, "news": 167, "sns": 13407}, {"date": "2026-11-29", "count": 12711, "news": 87, "sns": 12624}, {"date": "2026-11-30", "count": 15163, "news": 339, "sns": 14824}, {"date": "2026-12-01", "count": 15986, "news": 252, "sns": 15734}, {"date": "2026-12-02", "count": 12087, "news": 356, "sns": 11731}, {"date": "2026-12-03", "count": 11874, "news": 330, "sns": 11544}, {"date": "2026-12-04", "count": 9151, "news": 410, "sns": 8741}, {"date": "2026-12-05", "count": 14977, "news": 120, "sns": 14857}, {"date": "2026-12-06", "count": 11722, "news": 151, "sns": 11571}, {"date": "2026-12-07", "count": 25138, "news": 320, "sns": 24818}, {"date": "2026-12-08", "count": 12240, "news": 309, "sns": 11931}, {"date": "2026-12-09", "count": 10831, "news": 225, "sns": 10606}, {"date": "2026-12-10", "count": 8616, "news": 212, "sns": 8404}, {"date": "2026-12-11", "count": 14604, "news": 388, "sns": 14216}, {"date": "2026-12-12", "count": 11456, "news": 239, "sns": 11217}, {"date": "2026-12-13", "count": 13110, "news": 185, "sns": 12925}, {"date": "2026-12-14", "count": 9918, "news": 472, "sns": 9446}, {"date": "2026-12-15", "count": 7858, "news": 249, "sns": 7609}, {"date": "2026-12-16", "count": 12668, "news": 216, "sns": 12452}, {"date": "2026-12-17", "count": 11863, "news": 287, "sns": 11576}, {"date": "2026-12-18", "count": 10405, "news": 420, "sns": 9985}, {"date": "2026-12-19", "count": 18109, "news": 183, "sns": 17926}, {"date": "2026-12-20", "count": 19190, "news": 323, "sns": 18867}, {"date": "2026-12-21", "count": 15982, "news": 418, "sns": 15564}, {"date": "2026-12-22", "count": 12534, "news": 285, "sns": 12249}, {"date": "2026-12-23", "count": 17522, "news": 479, "sns": 17043}, {"date": "2026-12-24", "count": 15939, "news": 277, "sns": 15662}, {"date": "2026-12-25", "count": 6184, "news": 139, "sns": 6045}], "programs": [{"key": "dekiai", "name": "『溺愛 ～ 実は、最強ヒーロー ～』", "count": 385779, "news": 2530, "sns": 383249, "reach": 39123269782, "eng": 9381428, "authors": 47045, "pos": 278347, "neg": 4621, "neu": 102811}, {"key": "typemoon", "name": "TYPE-MOON Project 大晦日TVスペシャル2026", "count": 41896, "news": 191, "sns": 41705, "reach": 2650054552, "eng": 248379, "authors": 28215, "pos": 15087, "neg": 26, "neu": 26782}, {"key": "yume", "name": "5時に夢中！", "count": 27078, "news": 3624, "sns": 23454, "reach": 78337534255, "eng": 299150, "authors": 5516, "pos": 11172, "neg": 940, "neu": 14966}, {"key": "sixfonia", "name": "シクフォニ新春大決戦（新春特番関連）", "count": 14160, "news": 127, "sns": 14033, "reach": 754895369, "eng": 105580, "authors": 6274, "pos": 4518, "neg": 6, "neu": 9636}, {"key": "classseven", "name": "CLASS SEVENのCHRISTMAS SEVEN！", "count": 5721, "news": 137, "sns": 5584, "reach": 2116610902, "eng": 37007, "authors": 1202, "pos": 2121, "neg": 2, "neu": 3598}, {"key": "horijun", "name": "堀潤 Live Junction／激論サミット", "count": 4041, "news": 734, "sns": 3307, "reach": 6566295287, "eng": 19209, "authors": 1062, "pos": 418, "neg": 201, "neu": 3422}], "pdaily": {"dekiai": [82, 22, 23, 20, 37, 4164, 2495, 255, 54, 156, 36, 28, 7882, 4021, 296, 549, 46, 28, 4381, 2510, 480, 172, 2114, 756, 504, 8585, 19120, 4886, 4410, 1725, 6230, 1171, 7081, 46997, 13027, 5090, 5039, 1932, 4780, 3072, 12001, 8202, 2989, 8588, 3948, 2698, 4983, 7273, 3561, 2054, 4972, 2118, 14594, 3332, 6919, 4294, 1584, 2344, 4662, 2135, 2059, 6874, 3827, 2454, 3065, 2311, 1682, 1923, 5176, 3003, 1507, 3642, 3719, 4612, 2020, 6909, 7388, 1246, 611, 6681, 2021, 3613, 10127, 11700, 8542, 2438, 2345, 1423, 2967, 2387], "typemoon": [61, 22, 5, 10092, 4105, 367, 38, 28, 16, 21, 400, 19, 6, 6, 5, 3, 6, 2, 74, 758, 259, 22, 5, 4, 0, 0, 1, 0, 1, 124, 28, 4, 6, 4, 1, 0, 1, 7, 2, 210, 72, 5, 6, 4, 6, 2118, 1406, 109, 24, 115, 54, 63, 24, 19, 17, 10, 9, 11, 62, 55, 25, 14, 40, 32, 17, 71, 2, 135, 11, 14, 15, 2, 5, 4, 0, 3, 259, 14469, 3735, 453, 61, 41, 19, 9, 12, 17, 13, 6, 1225, 285], "yume": [54, 206, 342, 753, 437, 450, 138, 95, 87, 244, 237, 237, 365, 91, 83, 167, 258, 593, 339, 255, 51, 49, 116, 297, 892, 765, 295, 106, 113, 367, 928, 832, 615, 377, 128, 70, 156, 286, 262, 269, 231, 63, 16, 121, 610, 301, 429, 326, 90, 63, 160, 278, 183, 288, 173, 35, 42, 133, 215, 193, 300, 380, 61, 44, 698, 688, 665, 475, 275, 74, 59, 559, 479, 647, 719, 356, 113, 58, 1105, 691, 568, 590, 527, 97, 147, 85, 116, 59, 73, 15], "sixfonia": [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 3, 2, 1, 0, 0, 2, 1, 2, 1, 50, 11, 1, 4, 2, 2, 0, 5, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 2007, 2543, 434, 68, 18, 11, 1225, 154, 49, 10, 830, 980, 874, 173, 41, 8, 6, 4, 2067, 660, 67, 21, 16, 959, 195, 533, 108], "classseven": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1065, 384, 100, 34, 3, 1, 5, 5, 0, 0, 0, 0, 3, 0, 4, 0, 0, 0, 0, 14, 34, 725, 455, 81, 221, 73, 74, 42, 998, 920, 476], "horijun": [4, 39, 32, 68, 609, 212, 36, 10, 53, 34, 46, 34, 88, 8, 3, 18, 33, 36, 29, 78, 6, 8, 39, 34, 24, 48, 67, 6, 1, 40, 40, 28, 26, 74, 9, 4, 34, 11, 35, 58, 93, 15, 3, 80, 89, 24, 36, 162, 27, 6, 26, 36, 30, 31, 85, 1, 4, 12, 48, 32, 30, 99, 7, 4, 61, 49, 29, 87, 129, 44, 6, 41, 29, 37, 33, 70, 6, 7, 41, 39, 33, 42, 83, 8, 3, 30, 38, 27, 25, 2]}, "peers": [{"key": "mx", "name": "TOKYO MX", "count": 964867, "news": 21311, "sns": 943554, "reach": 334561323969, "authors": 268151, "eng": 9403053, "pos": 254685, "neg": 24640, "sov": 58.958965014488186}, {"key": "tvk", "name": "tvk（テレビ神奈川）", "count": 269178, "news": 4370, "sns": 264808, "reach": 94044975459, "authors": 67906, "eng": 3961496, "pos": 43014, "neg": 21074, "sov": 16.44833566146412}, {"key": "sun", "name": "サンテレビ", "count": 179268, "news": 2475, "sns": 176793, "reach": 45325961079, "authors": 65286, "eng": 1638998, "pos": 35904, "neg": 24015, "sov": 10.954313641379867}, {"key": "teletama", "name": "テレ玉（テレビ埼玉）", "count": 150341, "news": 2787, "sns": 147554, "reach": 83949871390, "authors": 30136, "eng": 2487253, "pos": 21247, "neg": 20049, "sov": 9.186706312106402}, {"key": "chiba", "name": "チバテレ（千葉テレビ）", "count": 72852, "news": 3010, "sns": 69842, "reach": 103057591288, "authors": 32726, "eng": 2325990, "pos": 15836, "neg": 13863, "sov": 4.451679370561428}], "prWeek": [["9/28週", 58], ["10/5週", 26], ["10/12週", 35], ["10/19週", 22], ["10/26週", 49], ["11/2週", 23], ["11/9週", 30], ["11/16週", 34], ["11/23週", 41], ["11/30週", 75], ["12/7週", 68], ["12/14週", 58], ["12/21週", 61]], "docs": [{"id": "doc_001", "date": "2026-10-04", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "＜PSYREN -サイレン-＞安田陸矢×風間万裕子インタビュー アゲハの「雨宮を助けたい」という思い 桜子の「弱さ」を軸に", "excerpt": "「週刊少年ジャンプ」（集英社）で連載された岩代俊明さんのマンガが原作のテレビアニメ「PSYREN -サイレン-」が10月5日からTOKYO MXほかで放送される。原作は、2008～10年に連載され、「AnimeJapan（アニメジャパン）」の投票企画「アニメ化してほしいマンガランキング」に3度もノミネートされるなど完結から約16年を経た今…", "url": "https://news.yahoo.co.jp/articles/94bc9057bc93bc766390bd73c3f468e3ebc0444f", "sentiment": "positive", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_002", "date": "2026-10-02", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "本日10月2日（金）放送開始の2026年秋アニメ", "excerpt": "本日10月2日（金）に放送がスタートする新作アニメの情報をまとめました。コミックナタリーでは2026年秋アニメ作品まとめを公開中。 ■ 「パンどろぼう」 □ 放送局・放送日時 ・NHK Eテレ：2026年10月2日（金）より毎週金曜日18:40～ ■ 「蒼き伝承 ウェルシュ＆シェダー」 □ 放送局・放送日時 ・TOKYO MX：2026年…", "url": "https://news.yahoo.co.jp/articles/feaa5cc35f932b8aa5cedd0fe632a4c93c6ce567", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_003", "date": "2026-10-04", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "ももいろクローバーZが「鉄道」の最新情報を調査！インフラバラエティ『ももいろインフラーZ』公開収録イベント開催", "excerpt": "TOKYO MXにて放送中の『ももいろインフラーZ』の公開収録イベントが11月12日に有楽町よみうりホールにて開催される。 ■ももクロが調査した「鉄道」の最新情報をイベントで楽しく学ぼう！ 『ももいろインフラーZ』は、道路・鉄道・空港・港など、人々の生活を支える“インフラ”の重要性を、京都大学大学院教授の藤井聡氏が“教官”となり、“生徒”…", "url": "https://news.yahoo.co.jp/articles/4b311e1f14624ed98d4fe60e8071b2cd9d256424", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_004", "date": "2026-09-28", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "５３歳のマツコ、月日の経つ早さに本音「今年も早かったな。死ぬなって。１年が２、３か月の体感なのよ」", "excerpt": "マツコ・デラックス タレントのマツコ・デラックス（５３）が２８日放送のＴＯＫＹＯ ＭＸ「５時に夢中！」（月～金曜・午後５時）に曜日コメンテーターとして生出演。残された人生について本音を漏らす一幕があった。 この日の「視聴者生投票」のテーマ「あなたは『はやっ！』と思ったことがありますか？」に絡め、共演の株式トレーダー・若林史江さんが「１年早…", "url": "https://news.yahoo.co.jp/articles/e05de376cd20d11b61c253d8b4f63242d4bccc93", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_005", "date": "2026-10-02", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "天野ひろゆき＆松澤ネキ、『パチエヴァ知識王』MCに！全国のホールが知識バトル", "excerpt": "『第1回 全国ホール対抗 パチエヴァ知識王 The 1st Pachinko EVANGELION Knowledge Championship ～全国約6500店舗の頂点へ～』（C）カラー 特別番組『第1回 全国ホール対抗 パチエヴァ知識王 The 1st Pachinko EVANGELION Knowledge Championsh…", "url": "https://article.yahoo.co.jp/detail/bf47ce0d6d695d79325157ea0b7e049d2f6fb671", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_006", "date": "2026-10-06", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "【秋アニメ】塩対応ヒロインとの青春ラブコメ！VTuver星川サラも楽曲参加する『塩対応の佐藤さんが俺にだけ甘い』MX系で放送開始", "excerpt": "2026年10月より放送となるTVアニメ『塩対応の佐藤さんが俺にだけ甘い』について、本日10月6日（火）より放送がスタートする。 TVアニメ『塩対応の佐藤さんが俺にだけ甘い』は、猿渡かざみ氏による小学館「ガガガ文庫」刊の同名ライトノベルを原作とする作品。物語の中心となるのはクラス中の高嶺の花として知られる佐藤こはる。周囲には笑顔を見せず、…", "url": "https://news.yahoo.co.jp/articles/d04fb34540dad5424675d86d9b171a243e80da92", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_007", "date": "2026-09-29", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "関西学院大学・星空パレットが全国55大学60チームの頂点に…SPゲスト・22/7「青春の1ページを肌で感じることができました」", "excerpt": "大学対抗女子大生アイドルコピーダンス日本一決定戦「UNIDOL 2026 Summer supported by 17LIVE 決勝戦／敗者復活戦」が9月15日、都内・、Kanadevia Hall(旧TOKYO DOME CITY HALL)にて開催された。今大会には、全国5都市(札幌・東京・名古屋・大阪・福岡)で行われた予選に55大学…", "url": "https://news.yahoo.co.jp/articles/78062a3facc21a9f903299d741fcc302fc5eaeb4", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_008", "date": "2026-09-30", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "懐かしの名作に期待高まる26年秋アニメ 「絵柄が当時っぽい」「コンプラ面で不安が」", "excerpt": "「あの頃」のオタクに刺さる秋アニメのラインナップ 2026年の夏アニメは、『攻殻機動隊 THE GHOST IN THE SHELL』や『鉄鍋のジャン！』など、懐かしの作品がそろい盛り上がりを見せました。続く秋クールのアニメでも、1990年代や2000年代の人気作品が放送される予定で、今から注目が集まっています。 特に注目度が高い作品とい…", "url": "https://news.yahoo.co.jp/articles/d396d75e3cdcb11a3ee4be09c9a7b016c07ba440", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_009", "date": "2026-10-02", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "M!LK・吉田仁人主演『溺愛』キービジュアル解禁 追加キャストに西原亜希、日比茉鈴、野口チ優【コメントあり】", "excerpt": "吉田仁人（M!LK）が連続ドラマ初主演を務める『溺愛 ～ 実は、最強ヒーロー ～』（TOKYO MX 10月30日（金）スタート 毎週（金）午後11時～11時30分）のキービジュアルが解禁。あわせて、西原亜希、日比茉鈴、野口チ優の出演が決定した。 原作は、シリーズ累計3,400万ダウンロードを突破し、「コミックシーモア」2023年上半期ジ…", "url": "https://news.yahoo.co.jp/articles/37619478abbee699ffa833db1a3104f44dddce12", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_010", "date": "2026-10-03", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "秋アニメ「幻想水滸伝」リリュウとジョウイは帰郷前夜の夜、敵の奇襲に遭い…？ 第1話先行カット", "excerpt": "秋アニメ『幻想水滸伝』より、2026年10月3日（土）から放送開始となる第1話「故郷」のあらすじと先行場面カットが公開された。 『幻想水滸伝』は、1995年に日本でリリースされた第1作を皮切りに展開してきた、KONAMIを代表するRPGシリーズだ。作品ごとに新しい舞台、新しいキャラクターが登場し、複雑に作り込まれた設定と108人を超える個…", "url": "https://news.yahoo.co.jp/articles/0f9b2c86c69af4430b27ee7aec50989911e3021d", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_011", "date": "2026-10-05", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "秋アニメ『マジカル★エクスプローラー』第1話～第3話先行上映会レポート｜島﨑信長さん、加隈亜衣さん、大西沙織さん、Ｍ・Ａ・Ｏさんが作品の魅力を熱くトーク！見どころは作品に漂う平成アニメの空気感!?", "excerpt": "写真：アニメイトタイムズ編集部 角川スニーカー文庫にて刊行中の著者・入栖先生、イラスト・神奈月昇先生によるライトノベル『マジカル★エクスプローラー』。本作のTVアニメが、いよいよ2026年10月よりTOKYO MXほかで放送開始となります。 先日9月13日（日）には第1話～第3話までの先行上映会が新宿バルト9で開催され、出演声優陣から島﨑…", "url": "https://article.yahoo.co.jp/detail/57c1c2b8eed4a4e22125be03ab746ba71268e78a", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_012", "date": "2026-09-28", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "大原優乃、史上最高に“スイート”な初フォトブック発売「これまでにない“激甘大原”で胃もたれしてください！」", "excerpt": "フォトブック「大原優乃フォトブック(仮)」の発売が決定した大原優乃 俳優の大原優乃が、自身初となるフォトブック「大原優乃フォトブック(仮)」(主婦と生活社)を12月18日(金)に発売することが決定。これまでにない“スイートな世界観”で、さまざまな表情を披露する。 ■“うる艶ショット”からボディケアまで大原優乃の魅力を凝縮 大原は1999年…", "url": "https://news.yahoo.co.jp/articles/0bacdcc3de67ac3ccf0df0130cde0302c873e72e", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_013", "date": "2026-10-05", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「いいフェチアングルが沢山」秋アニメ「生徒会にも穴はある！」変人ばかりの生徒会にようこそ☆ 男の娘も登場!? 第1話【ネタバレあり反応まとめ】", "excerpt": "「週刊少年マガジン」で連載中の『生徒会にも穴はある！』がTVアニメになって2026年10月3日（木）24時30分よりスタート！ 第1話「オスガキにも穴はあるんだよな…」「かいちょーは梅くんに貰われました」が放送されました☆ むちまろさんが「週刊少年マガジン」で連載中する『生徒会にも穴はある！』は、私立藤成学園の生徒会を舞台にしたラブ＆コメ…", "url": "https://news.yahoo.co.jp/articles/dcc34ee9c87d9e0804e2706245c3adc5d26b169b", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_014", "date": "2026-09-28", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "原因は自分にある。「彼方から」のオープニング主題歌「逃光行」配信リリース", "excerpt": "原因は自分にある。「逃光行」配信ジャケット 原因は自分にある。が10月5日に新曲「逃光行」を配信リリースする。 「逃光行」は10月4日よりTOKYO MXほかで放送されるテレビアニメ「彼方から」のオープニング主題歌。“汚れた世界から楽園（光）への逃避行”を描いたエモーショナルな楽曲に仕上がっている。 「逃光行」は11月11日にリリースされ…", "url": "https://news.yahoo.co.jp/articles/109b7fff70f4e966f95d1cf81a1dde2efb3e5f6f", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_015", "date": "2026-09-27", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「モンスト」新作アニメ、2027年1月5日に放送開始 少年少女の出会いから始まる物語", "excerpt": "TVアニメ「メラ×デス 死神と僕の異常な恋」キービジュアル ゲーム「モンスターストライク」を原作とする新作TVアニメ「メラ×デス 死神と僕の異常な恋」が、2027年1月5日にTOKYO MXほかで放送開始。スタッフとPV、キービジュアルが公開された。 「モンスターストライク」は、モンスターを弾いて戦うスマートフォンアクションRPG。属性や…", "url": "https://news.yahoo.co.jp/articles/40b2c22afa01fa7fa6b83874f14195fea49918a7", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_016", "date": "2026-09-30", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "市原隼人、撮影で「気づいたら手にヒビが」『おいしい給食』上映イベントで全力ファンサービス", "excerpt": "ドラマ「おいしい給食 season4」の1、2話プレミア上映とトークイベントが9月30日、都内にて行われ、俳優の市原隼人、山本千尋、橋本偉成、綾部真弥監督が登壇。市原の作品愛とファン愛がさく裂した。 市原隼人主演で2019年に放送開始した「おいしい給食」シリーズの最新作。 冒頭、主演の市原は、自身が演じる“給食をこよなく愛する中学教師”甘…", "url": "https://news.yahoo.co.jp/articles/8eddcf9eccb239a3d81375f24fa4941d3199b712", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_017", "date": "2026-10-05", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「個人的覇権候補」「平成っぽいの最高」長年の“読者の願い”叶った2026秋アニメ", "excerpt": "大人気作が待望のアニメ化！ 2026年秋アニメには、ファン投票でたびたび名前が挙がってきた作品や、マンガランキングで高い評価を得た作品のアニメ化が並んでいます。長年読み継がれてきた作品も多く、待望の映像化に原作ファンの期待も高まっています。 ●15年ぶりに待望のアニメ化 まずは「週刊少年ジャンプ」（集英社）で2008年から2010年にかけ…", "url": "https://news.yahoo.co.jp/articles/791ace9b1bcfabef28d48413b03efe25c81d94d8", "sentiment": "positive", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_018", "date": "2026-10-03", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "【10月3日スタート】「秋アニメ」新番組チェック 下ネタ満載の怪作から名作ゲームのアニメ化など大注目", "excerpt": "夏アニメの盛り上がりも冷めやらぬなか、2026年の秋アニメが10月より本格的にスタート。 今秋の新アニメも、長編タイトルの続編シリーズから注目の完全新作など、見どころ満載なクールとなっており、放送前から大きな盛り上がりを見せている。 本稿では、本日10月3日放送開始の秋アニメを一挙にご紹介！ ぜひその興奮をリアルタイムで味わってみてほしい…", "url": "https://news.yahoo.co.jp/articles/da398c4b7bd4b7b8b870411cbfbfa88e2e7262ce", "sentiment": "neutral", "reach": 129518229, "tags": ["mx", "news"]}, {"id": "doc_019", "date": "2026-12-07", "platform": "X", "source": "x.com", "title": "TVアニメ『わんぱく！刀剣乱舞』 2027年1月6日(水)21:54～TOKYO MXで放送決定！ PV公開中！放送をお…", "excerpt": "TVアニメ『わんぱく！刀剣乱舞』 2027年1月6日(水)21:54～TOKYO MXで放送決定！ PV公開中！放送をお楽しみに🌸 #わんぱく刀剣乱舞", "url": "https://x.com/wnpk_tkrb_s/status/2129784207903965342", "sentiment": "neutral", "reach": 154764, "tags": ["mx", "sns"]}, {"id": "doc_020", "date": "2026-12-11", "platform": "X", "source": "x.com", "title": "｡ﾟ･🐰 ┈┈┈┈┈┈┈ 🐻･ﾟ｡ #俺と悠兄！ メインPV 解禁！ ｡ﾟ･ ┈┈┈┈┈┈┈┈┈ ･ﾟ｡ 2027年1月…", "excerpt": "｡ﾟ･🐰 ┈┈┈┈┈┈┈ 🐻･ﾟ｡ #俺と悠兄！ メインPV 解禁！ ｡ﾟ･ ┈┈┈┈┈┈┈┈┈ ･ﾟ｡ 2027年1月10日(日)22:00より TOKYO MXほかにて放送開始🐰🐻 ✧ オープニングテーマ 「ミスマッチマーチ feat.莉犬」 オーイシマサヨシ YouTubeはこちら🔽", "url": "https://x.com/oretoyunii/status/2131313539692494855", "sentiment": "neutral", "reach": 28492, "tags": ["mx", "sns"]}, {"id": "doc_021", "date": "2026-10-30", "platform": "X", "source": "x.com", "title": "【吉田仁人 初主演ドラマEDテーマ決定🎉】 M!LK #吉田仁人 初主演 TOKYO MX金曜ドラマ『溺愛 ～ 実は、最…", "excerpt": "【吉田仁人 初主演ドラマEDテーマ決定🎉】 M!LK #吉田仁人 初主演 TOKYO MX金曜ドラマ『溺愛 ～ 実は、最強ヒーロー ～』のエンディングテーマが、吉田仁人の新曲「愛の形」 に決定しました！ ドラマのために書き下ろした新曲となります。 さらに、11月9日(月)に新曲「愛の形」の配信リリースも決定！ジャケットも公開！ 詳細はこち…", "url": "https://x.com/milk_info/status/2115823471389192644", "sentiment": "positive", "reach": 763868, "tags": ["mx", "sns", "dekiai"]}, {"id": "doc_022", "date": "2026-11-30", "platform": "X", "source": "x.com", "title": "◤ TOKYO MX ◥ 『機動戦士Gundam GQuuuuuuX』 ◣ 再放送決定！ ◢ 2027年1月5日(火)よ…", "excerpt": "◤ TOKYO MX ◥ 『機動戦士Gundam GQuuuuuuX』 ◣ 再放送決定！ ◢ 2027年1月5日(火)よりTOKYO MXにて再放送決定！📺️ 再放送を記念して、アニメーションキャラクターデザイン＆キャラクター総作画監督の池田由美さんより、マチュとニャアンの描き下ろしイラストをいただきました！ この機会にぜひご覧ください👀…", "url": "https://x.com/G_GQuuuuuuX/status/2127394780040790179", "sentiment": "positive", "reach": 537054, "tags": ["mx", "sns"]}, {"id": "doc_023", "date": "2026-12-20", "platform": "Instagram", "source": "instagram.com", "title": "【OPテーマ：HANA／EDテーマ：ピラフ星人】TVアニメ「マッシュル-MASHLE- 三魔対争神覚者最終試験編」202…", "excerpt": "【OPテーマ：HANA／EDテーマ：ピラフ星人】TVアニメ「マッシュル-MASHLE- 三魔対争神覚者最終試験編」2027年1月9日放送開始！ TVアニメ「マッシュル-MASHLE- 三魔対争神覚者最終試験編」オープニングテーマはHANA 「I'm not the Villain」、エンディングはピラフ星人「Gu-Pan」に決定！ ■放送…", "url": "https://www.instagram.com/reel/DhKBrlmtFvY/", "sentiment": "neutral", "reach": 1100465, "tags": ["mx", "sns"]}, {"id": "doc_024", "date": "2026-10-29", "platform": "Instagram", "source": "instagram.com", "title": "⭐️#ドラマ溺愛 ❤️‍🩹オフショット⭐️ 本編ではバチバチの真白(#吉田仁人 )と樹(#池田彪馬 )🔥 オフショットは…", "excerpt": "⭐️#ドラマ溺愛 ❤️‍🩹オフショット⭐️ 本編ではバチバチの真白(#吉田仁人 )と樹(#池田彪馬 )🔥 オフショットは普段の仲良しな様子を撮ろうとお願いしたところ、 池田さんがハート🫶を作り始めたのですが、 最終的にはなぜか全ての写真がこのような仕上がりに…🤔 いよいよ明日から放送スタートです📺 『溺愛 〜 実は、最強ヒーロー 〜』 【…", "url": "https://www.instagram.com/p/De8HOA6zTn1/", "sentiment": "positive", "reach": 118755, "tags": ["mx", "sns"]}, {"id": "doc_025", "date": "2026-12-11", "platform": "Instagram", "source": "instagram.com", "title": "【本日放送】TVアニメ『うちの弟どもがすみません』』第23話「思い出は宝物」｜毎週金曜24：00より放送中！ 第23話「…", "excerpt": "【本日放送】TVアニメ『うちの弟どもがすみません』』第23話「思い出は宝物」｜毎週金曜24：00より放送中！ 第23話「思い出は宝物」 突然現れた恋のライバル・まひるの双子の弟が動物園で迷子に。まひるは焦りから糸にきつい言葉を言ってしまうが、糸はまひるの手を取り全力で捜索する。 一方、北海道から帰省した勲によって重大報告が！？ 【放送情報…", "url": "https://www.instagram.com/reel/DgyttF2B0ot/", "sentiment": "neutral", "reach": 1094638, "tags": ["mx", "sns"]}, {"id": "doc_026", "date": "2026-11-22", "platform": "X", "source": "x.com", "title": "🫧お知らせ🫧 ／ 新曲「 一輪華 」が TVアニメ「結界師の一輪華」🌸 オープニング主題歌に決定！✨ ＼ メインPVにて…", "excerpt": "🫧お知らせ🫧 ／ 新曲「 一輪華 」が TVアニメ「結界師の一輪華」🌸 オープニング主題歌に決定！✨ ＼ メインPVにて楽曲も一部解禁📣 ▶︎ 2027年1月6日(水) 23:00から TOKYO MXほかにて放送スタート📺 なにわ男子が歌うオープニング主題歌にも ぜひご注目ください🤨🎧 #結界師の一輪華 #なにわ男子 #一輪華", "url": "https://x.com/728_Storm/status/2124337316152148312", "sentiment": "neutral", "reach": 604763, "tags": ["mx", "sns"]}, {"id": "doc_027", "date": "2026-11-27", "platform": "X", "source": "x.com", "title": "┏━━━━━━━━━━┓ 業物語 かれんオウガ ▸第1弾PV公開◂ ┗━━━━━━━━━━┛ ▸ 大晦日、12月31日(…", "excerpt": "┏━━━━━━━━━━┓ 業物語 かれんオウガ ▸第1弾PV公開◂ ┗━━━━━━━━━━┛ ▸ 大晦日、12月31日(木) 21時00分放送 TOKYO MX／BS11／群馬テレビ／とちぎテレビ #物語シリーズ", "url": "https://x.com/nisioisin_anime/status/2126239858100474035", "sentiment": "neutral", "reach": 487417, "tags": ["mx", "sns"]}, {"id": "doc_028", "date": "2026-10-29", "platform": "X", "source": "x.com", "title": "⭐️#ドラマ溺愛❤️‍🩹オフショット⭐️ 本編ではバチバチの真白(#吉田仁人 )と樹(#池田彪馬 )🔥オフショットは仲良…", "excerpt": "⭐️#ドラマ溺愛❤️‍🩹オフショット⭐️ 本編ではバチバチの真白(#吉田仁人 )と樹(#池田彪馬 )🔥オフショットは仲良しな様子を撮ろうとしたのですが、なぜかこのような仕上がりに…🤔 いよいよ明日から放送スタートです📺 『溺愛 〜 実は、最強ヒーロー 〜』 【𝟏𝟎月𝟑𝟎日(金)よる𝟏𝟏時TOKYO MXほかにて】", "url": "https://x.com/dekiai_mx/status/2115639760274264282", "sentiment": "positive", "reach": 42383, "tags": ["mx", "sns", "dekiai"]}, {"id": "doc_029", "date": "2026-11-16", "platform": "X", "source": "x.com", "title": "🌸お知らせ 1/2🌸 アニメ「わんぱく！刀剣乱舞」の詳細が決定！ 2027年1月6日（水）21：54よりTOKYO MX…", "excerpt": "🌸お知らせ 1/2🌸 アニメ「わんぱく！刀剣乱舞」の詳細が決定！ 2027年1月6日（水）21：54よりTOKYO MXにて 放送開始！ ティザービジュアルも解禁！ ＜公式サイト＞ #わんぱく刀剣乱舞 #わんぱくアニメ #刀剣乱舞", "url": "https://x.com/wnpk_tkrb_s/status/2122162755335573871", "sentiment": "neutral", "reach": 148189, "tags": ["mx", "sns"]}, {"id": "doc_030", "date": "2026-11-18", "platform": "X", "source": "x.com", "title": "｡.❀┈┈┈┈┈┈┈┈┈❀.｡ TVアニメ「妖狐×僕SS」 再放送決定！ ｡.┈┈┈┈┈➢┈┈┈┈┈.｡ 2027年1月…", "excerpt": "｡.❀┈┈┈┈┈┈┈┈┈❀.｡ TVアニメ「妖狐×僕SS」 再放送決定！ ｡.┈┈┈┈┈➢┈┈┈┈┈.｡ 2027年1月から再放送が決定🎉 📺放送情報 2027年1月8日(金)24:00～ 🍭放送局 TOKYO MX BS11 群馬テレビ とちぎテレビ #inuboku #いぬぼく", "url": "https://x.com/inuboku_anime/status/2122993466250789079", "sentiment": "neutral", "reach": 42494, "tags": ["mx", "sns"]}, {"id": "doc_031", "date": "2026-12-11", "platform": "X", "source": "x.com", "title": "QT @oretoyunii: 《 #俺と悠兄！ 》 「ミスマッチマーチ feat.莉犬」 オーイシお兄さんとオープニン…", "excerpt": "QT @oretoyunii: 《 #俺と悠兄！ 》 「ミスマッチマーチ feat.莉犬」 オーイシお兄さんとオープニング主題歌を歌わせていただきました！🎤 嬉しすぎる！！！！ とっても素敵な作品に携われて光栄です！！❤️ ; ｡ﾟ･🐰 ┈┈┈┈┈┈┈ 🐻･ﾟ｡ #俺と悠兄！ メインPV 解禁！ ｡ﾟ･ ┈┈┈┈┈┈┈┈┈ ･ﾟ｡ 202…", "url": "https://x.com/rinu_nico/status/2131332014108504098", "sentiment": "positive", "reach": 894953, "tags": ["mx", "sns"]}, {"id": "doc_032", "date": "2026-11-02", "platform": "Instagram", "source": "instagram.com", "title": "SUPER★DRAGON 「本能」 🎥 Music Video is OUT NOW!! ー TOKYO MX 金曜ドラ…", "excerpt": "SUPER★DRAGON 「本能」 🎥 Music Video is OUT NOW!! ー TOKYO MX 金曜ドラマ「溺愛 ～ 実は、最強ヒーロー ～」 オープニングテーマ ー #SD_Honno #スパドラ #SUPERDRAGON", "url": "https://www.instagram.com/reel/DfPOHXYzEJs/", "sentiment": "positive", "reach": 170144, "tags": ["mx", "sns"]}, {"id": "doc_033", "date": "2026-12-24", "platform": "掲示板", "source": "mao.5ch.io", "title": "TOKYO MXアニメ実況★6987", "excerpt": "トップ アニメ 番組表 ※荒らしは厳禁 ※前スレ TOKYO MXアニメ実況★6986", "url": "https://mao.5ch.io/test/read.cgi/liveanime/1798123469", "sentiment": "neutral", "reach": 113829, "tags": ["mx", "sns"]}, {"id": "doc_034", "date": "2026-12-24", "platform": "掲示板", "source": "hayabusa9.5ch.io", "title": "【9ch】TOKYO MX年末年始特番・映画ラインナップ 竹馬散歩で年越し バンドリ！12時間特番・ラブライブ！・プリキュア映画地上波初放送 [征夷大将軍★]", "excerpt": "Scketto12/23 OKYO MXの年末年始特番・映画ラインナップが発表されました。年越しはパンサー尾形さんの竹馬散歩・江の島SP、元日夜はバンドリ！お正月特番が12時間、1月3日には映画キミとアイドルプリキュア♪が地上波初放送。開局30周年を迎えたTOKYO MXが、バラエティ・音楽・アニメ・映画と幅広いジャンルで豪華な年末年始を…", "url": "https://hayabusa9.5ch.io/test/read.cgi/mnewsplus/1798065919", "sentiment": "neutral", "reach": 128157, "tags": ["mx", "sns", "pr", "lineup", "shimazake"]}, {"id": "doc_035", "date": "2026-10-30", "platform": "掲示板", "source": "detail.chiebukuro.yahoo.co.jp", "title": "ニッポン放送の熊谷実帆アナウンサーが東京MXの5時に夢中!に出演。... - Yahoo!知恵袋", "excerpt": "ニッポン放送の熊谷実帆アナウンサーが東京MXの5時に夢中!に出演。\\n\\n率直な感想を聞きたいです。ラジオ局のアナウンサーがテレビでアナウンスって違和感？\\n", "url": "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13332459553", "sentiment": "neutral", "reach": 60852604, "tags": ["mx", "sns"]}, {"id": "doc_036", "date": "2026-12-23", "platform": "掲示板", "source": "girlschannel.net", "title": "【漫画】彼方からを語ろうPART3【アニメ放送中】 | ガールズちゃんねる - Girls Channel -", "excerpt": "2期予告きたよー TVアニメ『彼方から』本PV第2弾 | 第2クール2027.1.3 ON AIR!! youtu.be TVアニメ『彼方から』本PV第2弾公開！ 第2クールは2027年1月3日（日）より、TOKYO MX・AT-X・ABCテレビ・WOWOWにて順次放送・配信！ 第2クールのオープニング主題歌はONE N' ONLY「Li…", "url": "https://girlschannel.net/topics/6359869/1#comment396", "sentiment": "neutral", "reach": 126328, "tags": ["mx", "sns"]}, {"id": "doc_037", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "『溺愛』真白（吉田仁人）、樹（池田彪馬）と最後の死闘「悪役は、去り際がかっこよくないと」", "excerpt": "最終話あらすじ 俳優の吉田仁人（M!LK）が主演を務めるTOKYO MX金曜ドラマ『溺愛 ～ 実は、最強ヒーロー ～』（毎週金曜 後11：00）の第9話（最終話）が、きょう25日に放送される。それに先立って、あらすじと場面写真が公開された。 本作は、シリーズ累計3400万ダウンロードを突破した『実は私、溺愛されてました!? ～最低彼氏から…", "url": "https://news.yahoo.co.jp/articles/73d45d238e7ef13a5305c68196a3daae9273bab1", "sentiment": "neutral", "reach": 121048735, "tags": ["dekiai", "news"]}, {"id": "doc_038", "date": "2026-12-24", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "吉田仁人＆池田彪馬、桃月なしこらとのクリスマスショットに「女子ズにイジられてるw」＜溺愛 ～ 実は、最強ヒーロー ～＞", "excerpt": "M!LK・吉田仁人が主演を務めるドラマ「溺愛 ～ 実は、最強ヒーロー ～」(毎週金曜夜11:00-11:30ほか、TOKYO MXほか)の公式Instagramが12月24日に更新。吉田と、本作に出演する桃月なしこ、池田彪馬、日比茉鈴、西原亜希、野口チ優のオフショットを公開した。 ■吉田が連続ドラマ初主演を務める本作 本作はシリーズ累計3…", "url": "https://news.yahoo.co.jp/articles/84020dc809398d1e5f747e2d506c147b84bf573f", "sentiment": "positive", "reach": 121048735, "tags": ["dekiai", "news"]}, {"id": "doc_039", "date": "2026-12-25", "platform": "報道", "source": "オリコン  -  ORICON NEWS", "title": "『溺愛』真白(吉田仁人)、樹(池田彪馬)と最後の死闘「悪役は、去り際がかっこよくないと」", "excerpt": "俳優の 吉田仁人 ( M!LK )が主演を務めるTOKYO MX金曜ドラマ『溺愛 ～ 実は、最強ヒーロー ～』(毎週金曜 後11:00)の第9話(最終話)が、きょう25日に放送される。それに先立って、あらすじと場面写真が公開された。 本作は、シリーズ累計3400万ダウンロードを突破した『実は私、溺愛されてました!? ～最低彼氏から最強彼氏…", "url": "https://www.oricon.co.jp/news/2500875/", "sentiment": "positive", "reach": 37566893, "tags": ["dekiai", "news"]}, {"id": "doc_040", "date": "2026-12-23", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "吉田仁人、桃月なしこと“ヒーローポーズ”する2ショットに「顔似すぎ」「2人ともかわいすぎ」＜溺愛 ～ 実は、最強ヒーロー ～＞", "excerpt": "M!LK・吉田仁人が主演を務めるドラマ「溺愛 ～ 実は、最強ヒーロー ～」(毎週金曜夜11:00-11:30ほか、TOKYO MXほか)の公式Instagramが12月22日に更新。吉田と、本作に出演する桃月なしこのオフショットを公開した。 ■吉田が連続ドラマ初主演を務める本作 本作はシリーズ累計3400万部ダウンロードを突破したコミック…", "url": "https://news.yahoo.co.jp/articles/54353a6ba7f0ac4f2dbe00cb4b888884644a808f", "sentiment": "neutral", "reach": 121048735, "tags": ["dekiai", "news"]}, {"id": "doc_041", "date": "2026-12-24", "platform": "報道", "source": "smt.docomo.ne.jp", "title": "吉田仁人＆池田彪馬、桃月なしこらとのクリスマスショットに「女子ズにイジられてるw」＜溺愛 〜 実は、最強ヒーロー 〜＞", "excerpt": "「溺愛 〜 実は、最強ヒーロー 〜」公式Instagramが更新 / ※ザテレビジョン撮影 M!LK・吉田仁人が主演を務めるドラマ「溺愛 〜 実は、最強ヒーロー 〜」(毎週金曜夜11:00-11:30ほか、TOKYO MXほか)の公式Instagramが12月24日に更新。吉田と、本作に出演する桃月なしこ、池田彪馬、日比茉鈴、西原亜希、野…", "url": "https://topics.smt.docomo.ne.jp/article/thetv/entertainment/thetv-1471743", "sentiment": "positive", "reach": 23248518, "tags": ["dekiai", "news"]}, {"id": "doc_042", "date": "2026-12-23", "platform": "報道", "source": "smt.docomo.ne.jp", "title": "吉田仁人、桃月なしこと“ヒーローポーズ”する2ショットに「顔似すぎ」「2人ともかわいすぎ」＜溺愛 〜 実は、最強ヒーロー 〜＞", "excerpt": "「溺愛 〜 実は、最強ヒーロー 〜」公式Instagramが更新 / ※ザテレビジョン撮影 M!LK・吉田仁人が主演を務めるドラマ「溺愛 〜 実は、最強ヒーロー 〜」(毎週金曜夜11:00-11:30ほか、TOKYO MXほか)の公式Instagramが12月22日に更新。吉田と、本作に出演する桃月なしこのオフショットを公開した。 ■吉田…", "url": "https://topics.smt.docomo.ne.jp/article/thetv/entertainment/thetv-1471313", "sentiment": "neutral", "reach": 23248518, "tags": ["dekiai", "news"]}, {"id": "doc_043", "date": "2026-12-21", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "吉田仁人と161cm桃月なしこ身長差が理想的な“若き日のオフィスショット”に「前髪下ろしてるの幼く見える」「営業部時代若くてかわいい」「雰囲気違ってメロい」", "excerpt": "■黒スーツに前髪をおろした吉田とカジュアルルックの桃月の営業部時代ショット M!LKの吉田仁人が主演を務めるドラマ『溺愛 〜 実は、最強ヒーロー 〜』（TOKYO MXほか）の公式Xにて、ヒロイン役の桃月なしことの2ショットオフショットが公開された。 公開されたのは、第8話で描かれた「営業部時代の真白（吉田）と当時の皐月（桃月）」の回想シ…", "url": "https://news.yahoo.co.jp/articles/4fecc55fc0631391ffe172de3bf6aba053e3e395", "sentiment": "neutral", "reach": 121048735, "tags": ["dekiai", "news"]}, {"id": "doc_044", "date": "2026-12-19", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "M!LK・吉田仁人×超特急・草川拓弥、ドラマで兄弟役 オフショットに「美兄弟」「激アツ」の声", "excerpt": "M!LKの吉田仁人が主演する金曜ドラマ『溺愛 ～ 実は、最強ヒーロー ～』（TOKYO MXほか）の公式Instagramが19日、20日にオフショットを公開。吉田と草川拓弥（超特急）のツーショットに反響が集まっている。 本作は、シリーズ累計3400万ダウンロードを突破した大ヒットコミック『実は私、溺愛されてました！？ ～最低彼氏から最強…", "url": "https://news.yahoo.co.jp/articles/a12dc7bdd06867ae08aac975eab01e34708cb2f0", "sentiment": "neutral", "reach": 121048735, "tags": ["dekiai", "news"]}, {"id": "doc_045", "date": "2026-12-18", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "M!LK吉田仁人主演ドラマ『溺愛』最終話で真白（吉田）と皐月（桃月なしこ）が週末に初デート！あらすじ＆場面写真15点公開", "excerpt": "M!LKの吉田仁人が主演を務めるドラマ『溺愛 ～ 実は、最強ヒーロー ～』より、第9話（12月25日放送／最終話）の場面写真とあらすじが公開された。 ■苛立ちを募らせた樹の矛先は真白に 百合香（野口チ優）とあさ美（西原亜希）はいつもと違う感じに気づいていた。幸せオーラをまとって出社してくる真白（吉田仁人）と皐月（桃月なしこ）。週末に初デー…", "url": "https://news.yahoo.co.jp/articles/40a2d937acfe102e89ad85bda29a99a7c6bb1d38", "sentiment": "neutral", "reach": 121048735, "tags": ["dekiai", "news"]}, {"id": "doc_046", "date": "2026-12-17", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "吉田仁人、野口チ優＆西原亜希と晴れを喜ぶ楽しげショットを公開「かわいくて微笑ましい」＜溺愛 ～ 実は、最強ヒーロー ～＞", "excerpt": "M!LK・吉田仁人が主演を務めるドラマ「溺愛 ～ 実は、最強ヒーロー ～」(毎週金曜夜11:00-11:30ほか、TOKYO MXほか)の公式Instagramが12月17日に更新。吉田と、本作に出演する野口チ優、西原亜希とのオフショットを公開した。 ■吉田が連続ドラマ初主演を務める本作 本作はシリーズ累計3400万部ダウンロードを突破し…", "url": "https://news.yahoo.co.jp/articles/f2f8ecec8f6e20f0f63116b71cf75a30ed89e7c5", "sentiment": "positive", "reach": 121048735, "tags": ["dekiai", "news"]}, {"id": "doc_047", "date": "2026-12-15", "platform": "X", "source": "x.com", "title": "━━ ✦ ━ ⭐️.*･♥ﾟHappy Birthday°･♥*.⭐️ ━ ✦ ━━ 本日𝟏𝟐月𝟏𝟓日は、 実は、現場で…", "excerpt": "━━ ✦ ━ ⭐️.*･♥ﾟHappy Birthday°･♥*.⭐️ ━ ✦ ━━ 本日𝟏𝟐月𝟏𝟓日は、 実は、現場で皆さんにイジられがち🤭 我らが愛され座長❤️‍🩹 #吉田仁人 さんのお誕生日です🎂 おめでとうございます🎉 『溺愛 〜 実は、最強ヒーロー 〜』 第𝟖話𝟏𝟐月𝟏𝟖日(金)よる𝟏𝟏時 #ドラマ溺愛 #吉田仁人は27歳", "url": "https://x.com/dekiai_mx/status/2132672006554546659", "sentiment": "positive", "reach": 49766, "tags": ["dekiai", "sns"]}, {"id": "doc_048", "date": "2026-10-09", "platform": "X", "source": "x.com", "title": "⭐️本編映像解禁PR⭐️ 【𝟏𝟎月𝟑𝟎日(金)よる𝟏𝟏時スタート】 『溺愛 〜 実は、最強ヒーロー 〜』 アクション👊×…", "excerpt": "⭐️本編映像解禁PR⭐️ 【𝟏𝟎月𝟑𝟎日(金)よる𝟏𝟏時スタート】 『溺愛 〜 実は、最強ヒーロー 〜』 アクション👊×ラブストーリー❤️な予告スポットが遂に解禁🎥 TVerでは様々な動画を配信中📺 見逃しを防ぐお気に入り登録❤️‍🩹よろしくお願いいたします！ #ドラマ溺愛 #吉田仁人", "url": "https://x.com/dekiai_mx/status/2108482918628872622", "sentiment": "positive", "reach": 33193, "tags": ["dekiai", "sns"]}, {"id": "doc_049", "date": "2026-11-18", "platform": "X", "source": "x.com", "title": "本日発売の #anan 2520号にM!LKの #吉田仁人 さんが登場🍼💛 放送中の主演ドラマ『溺愛 〜 実は、最強ヒー…", "excerpt": "本日発売の #anan 2520号にM!LKの #吉田仁人 さんが登場🍼💛 放送中の主演ドラマ『溺愛 〜 実は、最強ヒーロー 〜』にちなんで、吉田さんにとっての「最強ヒーロー」に関するお話も。#無垢な純愛 と #ヒーローの黄昏 で構成した美麗なフォトグラビア、ぜひ本誌でチェックを🐼 #MILK #ドラマ溺愛 @dekiai_mx @Y_J…", "url": "https://x.com/anan_mag/status/2122895069871288698", "sentiment": "positive", "reach": 253485, "tags": ["dekiai", "sns"]}, {"id": "doc_050", "date": "2026-11-18", "platform": "X", "source": "x.com", "title": "M!LK #吉田仁人 さん anan撮影の模様をお届け 🍼 💛 本日発売のanan 2520号に、歌番組やバラエティなど…", "excerpt": "M!LK #吉田仁人 さん anan撮影の模様をお届け 🍼 💛 本日発売のanan 2520号に、歌番組やバラエティなど多方面で大活躍のM!LKのリーダー、吉田仁人さんが登場 🌟 誌面では、放送中の初主演ドラマ『溺愛 ～ 実は、最強ヒーロー ～』にちなみ、いま溺愛しているものや自身の最強ヒーローについて聞きました 🎤 🏈 @milk_in…", "url": "https://x.com/anan_mag/status/2122985889324253324", "sentiment": "positive", "reach": 253601, "tags": ["dekiai", "sns"]}, {"id": "doc_051", "date": "2026-12-18", "platform": "X", "source": "x.com", "title": "⭐️第𝟖話先出し #あなたもヒーロー🦸オフショット⭐ 真白(吉田仁人)のパーカーで真白の部屋にいる兄・悠斗(草川拓弥)😎…", "excerpt": "⭐️第𝟖話先出し #あなたもヒーロー🦸オフショット⭐ 真白(吉田仁人)のパーカーで真白の部屋にいる兄・悠斗(草川拓弥)😎いきなり部屋に現れた悠斗の目的とは…!? TVerは地上波同時刻配信です📺 『溺愛 〜 実は、最強ヒーロー 〜』 【第𝟖話 今夜𝟏𝟏時 #ドラマ溺愛】", "url": "https://x.com/dekiai_mx/status/2133759168188465369", "sentiment": "positive", "reach": 50019, "tags": ["dekiai", "sns"]}, {"id": "doc_052", "date": "2026-10-27", "platform": "X", "source": "x.com", "title": "◢◤M!LK吉田仁人が思考する「溺愛」 「俯瞰が入ってなきゃ怖い」 🔹自分自身の“好き”との距離感 「厳しい言葉が自分を…", "excerpt": "◢◤M!LK吉田仁人が思考する「溺愛」 「俯瞰が入ってなきゃ怖い」 🔹自分自身の“好き”との距離感 「厳しい言葉が自分を強くした」 🔹忘れられない母の言葉 ⏬記事・📸撮り下ろし #ドラマ溺愛 💛一番好きな喫茶店メニュー、レシピ、 銘菓etc.は？ 吉田仁人の溺愛リスト📋も", "url": "https://x.com/natalie_mu/status/2114998080437354959", "sentiment": "neutral", "reach": 1295323, "tags": ["dekiai", "sns"]}, {"id": "doc_053", "date": "2026-11-09", "platform": "X", "source": "x.com", "title": "⭐️#ドラマ溺愛❤️‍🩹第𝟐話オフショット⭐️ 真白(#吉田仁人)が家で愛用しているタオル👀 第𝟐話ではそのルーツが少し…", "excerpt": "⭐️#ドラマ溺愛❤️‍🩹第𝟐話オフショット⭐️ 真白(#吉田仁人)が家で愛用しているタオル👀 第𝟐話ではそのルーツが少しだけ明らかに…🦸 TVer・FODでは第𝟏話から見逃し配信中📺 『溺愛 〜 実は、最強ヒーロー 〜』 【第𝟑話𝟏𝟏月𝟏𝟑日(金)よる𝟏𝟏時】", "url": "https://x.com/dekiai_mx/status/2119626047926743239", "sentiment": "positive", "reach": 45854, "tags": ["dekiai", "sns"]}, {"id": "doc_054", "date": "2026-10-10", "platform": "X", "source": "x.com", "title": "QT @dekiai_mx: ⭐️アクション❤️‍🩹メイキング公開⭐️ 『溺愛 〜 実は、最強ヒーロー 〜』 【𝟏𝟎月𝟑…", "excerpt": "QT @dekiai_mx: ⭐️アクション❤️‍🩹メイキング公開⭐️ 『溺愛 〜 実は、最強ヒーロー 〜』 【𝟏𝟎月𝟑𝟎日(金)よる𝟏𝟏時スタート】 アクション練習中の #吉田仁人 さん& #池田彪馬 さんの様子を少しだけお届け🎥 物語の始まりがわかる予告PR60秒ver.も来週解禁予定です📺 コメントは #ドラマ溺愛 でお待ちしてます…", "url": "https://x.com/dekiai_mx/status/2108754536949338124", "sentiment": "positive", "reach": 34198, "tags": ["dekiai", "sns"]}, {"id": "doc_055", "date": "2026-12-11", "platform": "X", "source": "x.com", "title": "⭐️❤️‍🩹第𝟖話予告❤️‍🩹⭐️ 真白(#吉田仁人)の秘密を知る兄・悠斗(#草川拓弥)が 真のラスボス!?💥 そして、…", "excerpt": "⭐️❤️‍🩹第𝟖話予告❤️‍🩹⭐️ 真白(#吉田仁人)の秘密を知る兄・悠斗(#草川拓弥)が 真のラスボス!?💥 そして、真白が皐月(#桃月なしこ)を溺愛する理由が明らかに…🦸‍♂️ 【第𝟖話 𝟏𝟐月𝟏𝟖日(金)よる𝟏𝟏時】#ドラマ溺愛 『溺愛 〜 実は、最強ヒーロー 〜』", "url": "https://x.com/dekiai_mx/status/2131396085503426587", "sentiment": "neutral", "reach": 49458, "tags": ["dekiai", "sns"]}, {"id": "doc_056", "date": "2026-12-23", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "年末年始・お正月放送のアニメ・映画・声優の特別番組一覧【2026→2027】『薬屋のひとりごと』『Re:ゼロから始める異世界生活』の一挙配信や『名探偵コナン』などの映画作品、話題の番組が盛りだくさん！", "excerpt": "写真：アニメイトタイムズ編集部 今年も残すところあと僅か。年末年始の忙しさに追われている方も多いかと思います。私たちアニメファンにとってお正月の楽しみといえば、テレビの年末特番！ アニメの一挙放送や声優さん出演のバラエティ、youtubeなどの特別生配信などが盛り沢山です。 本稿では2026年～2027年に掛けて放送される見逃し厳禁な、ア…", "url": "https://article.yahoo.co.jp/detail/7383b51656d475be646e19d52d1d01833646e5b1", "sentiment": "neutral", "reach": 121048735, "tags": ["typemoon", "news", "sixfonia", "pr", "lineup"]}, {"id": "doc_057", "date": "2026-12-14", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "TYPE-MOONの特番「TYPE-MOON Project 大晦日TVスペシャル2026」がTOKYO MXで12月31日22時から放送決定", "excerpt": "TOKYO MX（東京メトロポリタンテレビジョン）は、12月31日22時から特別番組「TYPE-MOON Project 大晦日TVスペシャル2026」を放送する。 今年はスタジオにゲストを迎え、生放送を実施。MCは森遥香さん、トークゲストには川澄綾子さん、石谷春貴さん、梶原岳人さんが出演する。番組では、2026年に放送された「Fate/…", "url": "https://news.yahoo.co.jp/articles/9c230e1d526f17a2d283c4959ac70b8f41cfc5ac", "sentiment": "neutral", "reach": 121048735, "tags": ["typemoon", "news"]}, {"id": "doc_058", "date": "2026-12-13", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "『FGO』「大晦日TVスペシャル2026」は年末特番シリーズ初の生放送に！『Fate/EXTRA Record』『メルブラ』など6作品の情報やトークをお届け", "excerpt": "12月13日に行われた「Fate/Grand Order カルデア学園 ウィンターキャンプ 2026-2027 栃木会場」にて、スマホ向けRPG『Fate/Grand Order（FGO）』のゲーム外関連情報が公開されました。 本稿では「TYPE-MOON Project 大晦日TVスペシャル2026」の番組詳細や、「ウィンターキャンプ」…", "url": "https://news.yahoo.co.jp/articles/96dd8dabb890ef51b64bdc5fef84e82efa9f5b8d", "sentiment": "neutral", "reach": 121048735, "tags": ["typemoon", "news"]}, {"id": "doc_059", "date": "2026-12-15", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「TYPE-MOON」大晦日TVスペシャル、今年は川澄綾子ら出演で生放送", "excerpt": "「TYPE-MOON Project 大晦日 TV スペシャル 2026」が放送決定。TOKYO MX、BS11、群馬テレビ、とちぎテレビにて12月31日22時より放送されるほか、ニコニコ生放送、ABEMAでも同時刻より配信される。 今年はスタジオにゲストを迎えて生放送するほか、豪華アーティストによるTYPE-MOON作品の主題歌をはじめ…", "url": "https://news.yahoo.co.jp/articles/34f047cfbbc3d647325a45a6d62de33f85d08e61", "sentiment": "neutral", "reach": 121048735, "tags": ["typemoon", "news"]}, {"id": "doc_060", "date": "2026-12-20", "platform": "報道", "source": "Note", "title": "正月サーヴァント2027は誰が来る？本命はギャラハッド――歴代の「法則」から読み直した11年目マスターの予想", "excerpt": "前回のクリスマス記事で、正月サーヴァントの予想をざっくり書きました。今回はその続編として、正月に絞って本気で考え直します。先に結論を言うと、私の本命はギャラハッドです。理由は後で書きますが、その前に「正月サーヴァントの法則」から整理させてください。 なお、この記事を書いている12月20日時点で、正月サーヴァントは公式未発表です。発表は例年…", "url": "https://note.com/kikori_nenrin/n/n7fa6080279f1", "sentiment": "neutral", "reach": 58429815, "tags": ["typemoon", "news"]}, {"id": "doc_061", "date": "2026-12-14", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "＜TYPE-MOON＞大みそか特番は初の生放送 「Fate」「魔法使いの夜」「MELTY BLOOD」 豪華アーティストのスペシャルパフォーマンスも", "excerpt": "「Fate」シリーズなどで知られるゲームブランド「TYPE-MOON」の年末特番「TYPE-MOON Project 大晦日TVスペシャル2026」が12月31日午後10時からTOKYO MX、BS11ほかで放送される。 「TYPE-MOON」の年末特番では初めての生放送で、スタジオゲストとして声優の川澄綾子さん、石谷春貴さん、梶原岳人さ…", "url": "https://news.yahoo.co.jp/articles/2e19f1bcbba3a2fe88b8d9ae7bc67e6b614555bf", "sentiment": "neutral", "reach": 121048735, "tags": ["typemoon", "news"]}, {"id": "doc_062", "date": "2026-12-13", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「TYPE-MOON Project 大晦日TVスペシャル2026」12月31日に生放送、年越し配信も実施", "excerpt": "「TYPE-MOON Project 大晦日TVスペシャル2026」が12月31日22時よりTOKYO MX、BS11、群馬テレビ、とちぎテレビで放送、ニコニコ生放送、ABEMAで配信される。 TYPE-MOON関連作品の情報を届ける番組として年末恒例になっていた大晦日TVスペシャル。生放送となるのは今回が初めてだ。スタジオゲストには川澄…", "url": "https://news.yahoo.co.jp/articles/670d214e3f0ae54b5ec5d135790d600f2ab06674", "sentiment": "neutral", "reach": 121048735, "tags": ["typemoon", "news"]}, {"id": "doc_063", "date": "2026-12-14", "platform": "報道", "source": "Note", "title": "にちじょうにゅーす｜12月14日（月）夜版TYPE-MOON大晦日特番は初の生放送！『悪祓士のキヨシくん』アニメ化決定！ROF-MAO重大告知も！今夜はふたご座流星群など注目ニュース5選！", "excerpt": "2026年12月14日（月）の「にちじょうにゅーす」をお届けします。 本日は、TYPE-MOONの年末特番や週刊少年ジャンプ作品のアニメ化など、注目の情報が集まりました。 さらに、にじさんじのクリスマス特番や東方Projectの新作コラボグッズも発表されています。 そして今夜は、ふたご座流星群が見頃を迎えています。 それでは、本日のニュー…", "url": "https://note.com/dapper_allium186/n/n9362e0443bfe", "sentiment": "neutral", "reach": 58429815, "tags": ["typemoon", "news"]}, {"id": "doc_064", "date": "2026-09-30", "platform": "X", "source": "x.com", "title": "─────────── みんなで観よう！ TYPE-MOON × ufotable ─────────── #魔法使いの…", "excerpt": "─────────── みんなで観よう！ TYPE-MOON × ufotable ─────────── #魔法使いの夜 の劇場公開に向けて 両者が手掛けた過去作品を みんなで楽しむスペシャル企画！ 01｜見放題配信決定！ ✧劇場版『空の境界』 ✧劇場版『Fate/stay night[Heaven’s Feel]』 以上2シリーズの見…", "url": "https://x.com/mahoyo_movie/status/2105243758740599036", "sentiment": "positive", "reach": 119289, "tags": ["typemoon", "sns"]}, {"id": "doc_065", "date": "2026-12-13", "platform": "X", "source": "x.com", "title": "【カルデア広報局より】 「FGO カルデア学園 ウィンターキャンプ 2026-2027」栃木会場にて新情報を発表！ 合計…", "excerpt": "【カルデア広報局より】 「FGO カルデア学園 ウィンターキャンプ 2026-2027」栃木会場にて新情報を発表！ 合計3万リポストの達成により聖晶石6個をプレゼントいたします。 新規サーヴァント「★5(SSR)ジャンヌ･ダルク･オルタ･サンタ」「★4(SR)天草四郎〔サンタ〕」が登場！ そのほか「FGO カルデア学園 ウィンターキャンプ…", "url": "https://x.com/fgoproject/status/2132072177633759363", "sentiment": "neutral", "reach": 2195548, "tags": ["typemoon", "sns"]}, {"id": "doc_066", "date": "2026-12-13", "platform": "X", "source": "x.com", "title": "『TYPE-MOON Project 大晦日TVスペシャル2026』 に出演します✨ 🗓️12/31（木）22時～ TO…", "excerpt": "『TYPE-MOON Project 大晦日TVスペシャル2026』 に出演します✨ 🗓️12/31（木）22時～ TOKYO MX他にて 坂本真綾はTYPE MOON 作品の主題歌をはじめとした楽曲のスペシャルパフォーマンス映像パートで出演します（このパートは事前収録されたものです） 是非ご覧ください！ #FGO", "url": "https://x.com/maayas_official/status/2132056686085247484", "sentiment": "neutral", "reach": 29377, "tags": ["typemoon", "sns"]}, {"id": "doc_067", "date": "2026-10-01", "platform": "X", "source": "x.com", "title": "QT @mahoyo_movie: Heaven's_Feelが無料らしいからみんなで観るぞ〜 ; ──────────…", "excerpt": "QT @mahoyo_movie: Heaven's_Feelが無料らしいからみんなで観るぞ〜 ; ─────────── みんなで観よう！ TYPE-MOON × ufotable ─────────── #魔法使いの夜 の劇場公開に向けて 両者が手掛けた過去作品を みんなで楽しむスペシャル企画！ 01｜見放題配信決定！ ✧劇場版『空の…", "url": "https://x.com/Matou_Zouken/status/2105483179595612429", "sentiment": "positive", "reach": 313, "tags": ["typemoon", "sns"]}, {"id": "doc_068", "date": "2026-10-16", "platform": "X", "source": "x.com", "title": "─────────── TYPE-MOON × ufotable Information Card ──────────…", "excerpt": "─────────── TYPE-MOON × ufotable Information Card ─────────── 11月20日(金)の公開に向けて 両者の軌跡を辿るスペシャル企画。 10月17日(土)よりNo.50～No.56の配布が開始✨ 配布に先立ちNo.51のデザインを公開。 その他のデザインもぜひお楽しみに！ ✧配布条件…", "url": "https://x.com/mahoyo_movie/status/2111034424276004938", "sentiment": "neutral", "reach": 130540, "tags": ["typemoon", "sns"]}, {"id": "doc_069", "date": "2026-12-13", "platform": "X", "source": "x.com", "title": "QT @fgoproject: っっっっっっっっ！！！？ Ψ ◎ ▽ ◎ Ψ ; 【カルデア広報局より】 「FGO カル…", "excerpt": "QT @fgoproject: っっっっっっっっ！！！？ Ψ ◎ ▽ ◎ Ψ ; 【カルデア広報局より】 「FGO カルデア学園 ウィンターキャンプ 2026-2027」栃木会場にて新情報を発表！ 合計3万リポストの達成により聖晶石6個をプレゼントいたします。 新規サーヴァント「★5(SSR)ジャンヌ･ダルク･オルタ･サンタ」「★4(SR…", "url": "https://x.com/toyotist_satoc/status/2132123705077830045", "sentiment": "neutral", "reach": 38740, "tags": ["typemoon", "sns"]}, {"id": "doc_070", "date": "2026-12-24", "platform": "X", "source": "x.com", "title": "【カルデア広報局より】 2026年12月31日(木) 23:55から「TYPE-MOON Project 大晦日TVスペ…", "excerpt": "【カルデア広報局より】 2026年12月31日(木) 23:55から「TYPE-MOON Project 大晦日TVスペシャル2026 ～年越しアフタートーク～」を配信！ 12月31日(木)22:00からの「TYPE-MOON Project 大晦日TVスペシャル2026」を見た後は、配信番組で新年を一緒に迎えましょう。 出演:川澄綾子、…", "url": "https://x.com/fgoproject/status/2136050465930662210", "sentiment": "neutral", "reach": 2195969, "tags": ["typemoon", "sns"]}, {"id": "doc_071", "date": "2026-09-30", "platform": "X", "source": "x.com", "title": "─────────── みんなで観よう！ TYPE-MOON × ufotable ─────────── #魔法使いの…", "excerpt": "─────────── みんなで観よう！ TYPE-MOON × ufotable ─────────── #魔法使いの夜 の劇場公開に向けて 両者が手掛けた過去作品を みんなで楽しむスペシャル企画！ 03｜Fate/Zero コラボビジュアル公開！ ✧『Fate/Zero』放送15周年 ✧『魔法使いの夜』劇場公開 両作の節目を記念したコ…", "url": "https://x.com/mahoyo_movie/status/2105244262296109323", "sentiment": "positive", "reach": 119318, "tags": ["typemoon", "sns"]}, {"id": "doc_072", "date": "2026-12-24", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "《実は9カ月前から始まっていた》フワちゃん 『有吉ゼミ』で電撃復帰までに敷かれていた“3段階の復帰シナリオ”", "excerpt": "12月21日に放送されたバラエティ特番『有吉ゼミ×有吉の壁 合体年末4時間SP』（日本テレビ系）に、タレントで女子プロレスラーのフワちゃんが出演し、約2年4カ月ぶりに地上波キー局への復帰を果たした。 「番組の人気企画『チャレンジグルメ』に登場したフワちゃんは、かつてのタメ口キャラを封印。『前よりも礼儀をわきまえて帰ってまいりました』と深々…", "url": "https://news.yahoo.co.jp/articles/7966c993cde39ee8418d4a70542b48a7f79bd91c", "sentiment": "neutral", "reach": 121048735, "tags": ["yume", "news"]}, {"id": "doc_073", "date": "2026-12-22", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "フワちゃん、日テレ特番出演「なんだか素直に嬉しかった」激辛料理に挑戦「もしもまた調子に乗り出すことがあれば…」", "excerpt": "プロレスラーのフワちゃんが、21日放送の日本テレビ系バラエティー『有吉ゼミ×有吉の壁 合体年末4時間SP』（後7：00）に出演。放送後には自身のXで「なんだか素直に嬉しかったです」と喜びを投稿した。 約1年3ヶ月の休止期間を経て、女子プロレス団体・スターダムでプロレスラーデビューを果たしたフワちゃん。今年3月には、TOKYO MX『5時に…", "url": "https://news.yahoo.co.jp/articles/a675b6fbb12a0b62e4d3ac8a62ba7c85a89b0c29", "sentiment": "positive", "reach": 121048735, "tags": ["yume", "news"]}, {"id": "doc_074", "date": "2026-12-22", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「痩せてるしなんか顔が違う」フワちゃん、2年4か月ぶりキー局復帰で賛否も…驚きの“2つの変化”", "excerpt": "12月21日放送の『有吉ゼミ』（日本テレビ系）に、プロレスラーのフワちゃんが出演。約2年4か月ぶりとなる地上波キー局への復帰に賛否が寄せられる一方で、久々にその姿を目にした視聴者が驚いたのは、フワちゃんの“2つの変化”だった。 フワちゃんは2024年8月、お笑い芸人のやす子（28）に対するXでの不適切な投稿が問題となり、芸能活動を休止。2…", "url": "https://news.yahoo.co.jp/articles/7589ac02675b4af3e2069f0c15f0009b26cf5659", "sentiment": "neutral", "reach": 121048735, "tags": ["yume", "news"]}, {"id": "doc_075", "date": "2026-12-22", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "フワちゃん「有吉ゼミ」で２年４カ月ぶりキー局出演「礼儀をわきまえて帰ってきました」", "excerpt": "タレントからプロレスラーに転向したフワちゃんが、21日放送の日本テレビ系「有吉ゼミ×有吉の壁 合体年末4時間SP」（午後7時）に出演。2年4カ月ぶりのキー局出演となった。 フワちゃんは24年8月、SNSでお笑いタレントやす子に対する不適切投稿を行い、芸能活動を休止。その後プロレスラーに転身し、現在は女子プロレス団体「スターダム」に所属する…", "url": "https://news.yahoo.co.jp/articles/742a3cb011c3fdd241a35f6621a088b4c5b7f6ab", "sentiment": "neutral", "reach": 121048735, "tags": ["yume", "news"]}, {"id": "doc_076", "date": "2026-12-21", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "フワちゃん、約2年4カ月ぶりに地上波キー局出演も「もしもまた調子に乗り出すことがあれば…」", "excerpt": "プロレスラー・フワちゃんが21日放送の日本テレビ系「有吉ゼミ」（月曜後7・00）に出演。約2年4カ月ぶりの地上波キー局復帰を果たした。 フワちゃんは24年8月、お笑いタレント・やす子への不適切なSNS投稿を受け、活動を自粛。25年12月にプロレスラーとして再起し、スターダムのリングに立ち続けている。今年3月には、TOKYO MX「5時に夢…", "url": "https://news.yahoo.co.jp/articles/1fd6af15d2cddb1533fd1b48ebe837a23af8cfd2", "sentiment": "neutral", "reach": 121048735, "tags": ["yume", "news"]}, {"id": "doc_077", "date": "2026-12-20", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "高橋克典、10年ぶりの歌手活動でファンと交流 大みそかのテレビ東京系「年忘れにっぽんの歌」で藤原紀香とデュエットも発表", "excerpt": "俳優、高橋克典（62）が20日、東京・タワーレコード渋谷店でデュエットアルバム「with」の発売イベントを開催。250人のファンとふれあった。 歌手活動は約10年ぶりで「僕の芸能デビューは歌手からだったので初心に戻れた」と爽やかな笑顔。気心の知れた俳優仲間と昭和や平成の名曲をデュエットしたことには「60歳を過ぎて純粋に楽しいことをやりたい…", "url": "https://news.yahoo.co.jp/articles/4a019d3940ceaa8e6fbb20284eeff2ec2e49d6fb", "sentiment": "positive", "reach": 121048735, "tags": ["yume", "news"]}, {"id": "doc_078", "date": "2026-12-23", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "フワちゃん、活動休止中も支えられた恩人明かす「２年ずっと家族ぐるみで遊んでもらっている」プロレスデビュー前日には「ゲン担ぎで…」２年４か月ぶりキー局出演", "excerpt": "昨年末にプロレスラーへ転身したタレント・フワちゃんが、２１日に放送された日本テレビ系「有吉ゼミ」に出演。２０２４年８月の活動休止以来２年４か月ぶりの地上波キー局出演となった。 フワちゃんは激辛料理に挑戦する企画で登場すると「お久しぶりで～す。プロレスラーになったフワちゃんで～す」と元気いっぱいあいさつ。「前よりも礼儀をわきまえて帰ってきま…", "url": "https://news.yahoo.co.jp/articles/c81cfccbadb74220181a80910955c690803cb8e1", "sentiment": "neutral", "reach": 121048735, "tags": ["yume", "news"]}, {"id": "doc_079", "date": "2026-12-20", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "高橋克典、10年ぶり歌手活動で「初心に戻れた」 前日最終回の日テレ「俺たちの箱根駅伝」の反響にボヤキ", "excerpt": "俳優の高橋克典（62）が20日、都内で企画アルバム「with」の発売イベントを開催した。250人のファンと触れあい2ショット撮影会なども行った。 約10年ぶりの歌手活動。元々の芸能デビューは歌手だっただけに「初心に戻れた感じ」と新鮮な心持ちをのぞかせた。普段共演する俳優仲間や友人らとデュエットした1枚。「純粋に楽しいことができたかな」とは…", "url": "https://news.yahoo.co.jp/articles/78dea4875f472464e02463abc7354a9998228747", "sentiment": "neutral", "reach": 121048735, "tags": ["yume", "news"]}, {"id": "doc_080", "date": "2026-10-14", "platform": "X", "source": "x.com", "title": "【大ショックを語る】 何と！オファーが？！ あの事件の事（笑） Instagram開設一週間で アカウントがボンバー！ …", "excerpt": "【大ショックを語る】 何と！オファーが？！ あの事件の事（笑） Instagram開設一週間で アカウントがボンバー！ 本日、5時に夢中！ (TOKYO MX)で インタビューを受けさせていただきまし。 新アカウント復旧活動、 ありがとうございます！ そして、 母の90歳のお誕生日に たくさんのお祝いのメッセージを 本当にありがとうござい…", "url": "https://x.com/hiloko_m/status/2110136820847759783", "sentiment": "positive", "reach": 191054, "tags": ["yume", "sns"]}, {"id": "doc_081", "date": "2026-11-26", "platform": "X", "source": "x.com", "title": "マツコ・デラックスは高校の同級生に、片っ端から電話をかけた。 今は何の仕事をしているのか。 結婚はしたのか。 どんな暮ら…", "excerpt": "マツコ・デラックスは高校の同級生に、片っ端から電話をかけた。 今は何の仕事をしているのか。 結婚はしたのか。 どんな暮らしをしているのか。 60人以上の近況を聞き出し、一人で「幸せランキング」を作った。 自分より不幸な人間を 見つけたかった。 ところが、最下位にいたのは自分自身だった。 今やその毒舌で日本中を 笑わせる男が、20代の終わり…", "url": "https://x.com/nenshu_up/status/2125892298768884213", "sentiment": "neutral", "reach": 6399, "tags": ["yume", "sns"]}, {"id": "doc_082", "date": "2026-10-27", "platform": "X", "source": "x.com", "title": "5時に夢中！無事終わりました✨温かく迎えてくださった火曜チームのみなさま、そしてご覧いただいたみなさま本当にありがとうご…", "excerpt": "5時に夢中！無事終わりました✨温かく迎えてくださった火曜チームのみなさま、そしてご覧いただいたみなさま本当にありがとうございました！またラジオでお耳にかかれたら嬉しいです📻♡緊張と楽しさであっというまでした！#gojimu #垣花正ハッピー", "url": "https://x.com/kumagaimiho131/status/2115026750732394848", "sentiment": "positive", "reach": 18200, "tags": ["yume", "sns"]}, {"id": "doc_083", "date": "2026-10-28", "platform": "X", "source": "x.com", "title": "【５時に夢中！】10月30日(金) 今週金曜日の『中尾ミエの入湯！』シリーズに #中丸雄一 が登場♨️ 芸術の秋と温泉の…", "excerpt": "【５時に夢中！】10月30日(金) 今週金曜日の『中尾ミエの入湯！』シリーズに #中丸雄一 が登場♨️ 芸術の秋と温泉の秋を同時に楽しめる温泉宿で中丸雄一の芸術センスがきらりと光る！ #中尾ミエ との混浴シーンもお見逃しなく！！ #gojimu", "url": "https://x.com/gojimu/status/2115366711075516555", "sentiment": "positive", "reach": 74593, "tags": ["yume", "sns"]}, {"id": "doc_084", "date": "2026-11-10", "platform": "X", "source": "x.com", "title": "／ デビュー日にはたくさんの地域で デビューコメントが放送されます❤️💜💚💛 ＼ 11月11日(水)には、たくさんのロー…", "excerpt": "／ デビュー日にはたくさんの地域で デビューコメントが放送されます❤️💜💚💛 ＼ 11月11日(水)には、たくさんのローカル局でふぉ〜ゆ〜のデビューコメントが放送予定です！ デビュー当日、各地で盛り上がること間違いなしですね😊🎉 予定は以下の通りです！ お住まいの地域での放送はあるか、チェックしてみてください🌟 🐄北海道テレビ放送 6:0…", "url": "https://x.com/4U_dou/status/2120064248655351949", "sentiment": "neutral", "reach": 6375, "tags": ["yume", "sns"]}, {"id": "doc_085", "date": "2026-10-28", "platform": "X", "source": "x.com", "title": "「5時に夢中！」ありがとうございました！ #gojimu @gojimu", "excerpt": "「5時に夢中！」ありがとうございました！ #gojimu @gojimu", "url": "https://x.com/saorimasuda_/status/2115417288681861543", "sentiment": "positive", "reach": 44544, "tags": ["yume", "sns"]}, {"id": "doc_086", "date": "2026-10-20", "platform": "X", "source": "x.com", "title": "QT @gojimu: 来週10/27(火)の５時に夢中！に大島由香里さんの代打でおじゃまいたします🙇‍♀️リスナーのみ…", "excerpt": "QT @gojimu: 来週10/27(火)の５時に夢中！に大島由香里さんの代打でおじゃまいたします🙇‍♀️リスナーのみなさまどうかお力を貸してください…！ 今からドキドキしております🥺 #gojimu #垣花正ハッピー ; 顔バレ厳禁さんのお仕事㊙️事情👤 今回はコタツ記事ライターさんにインタビュー✒️ ご自宅へお邪魔し、一日のスケジュ…", "url": "https://x.com/kumagaimiho131/status/2112494794991923396", "sentiment": "positive", "reach": 18113, "tags": ["yume", "sns"]}, {"id": "doc_087", "date": "2026-10-02", "platform": "X", "source": "x.com", "title": "TOKYO-MX「5時に夢中！」📷 閣下がゲスト出演致します。 魔暦28年10月9日 (金) 17:00-18:00", "excerpt": "TOKYO-MX「5時に夢中！」📷 閣下がゲスト出演致します。 魔暦28年10月9日 (金) 17:00-18:00", "url": "https://x.com/seikima_ii40th/status/2105950415028363615", "sentiment": "neutral", "reach": 47699, "tags": ["yume", "sns"]}, {"id": "doc_088", "date": "2026-11-30", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "シクフォニが地上波初出演…特別番組「シクフォニ新春大決戦」1月3日に生放送決定 完全版が見られるSPWNでの有料生配信も同時刻に開催", "excerpt": "TOKYO MXが、6人組2.5次元タレントグループ・シクフォニ(SIXFONIA)が全編3Dで出演する特別番組「シクフォニ新春大決戦 ～ロクでもない!? 新年会～」を、2027年1月3日(日)夜6時より生放送する。シクフォニメンバー6人揃っての地上波出演は本番組が初となる。 ■新春特別番組「シクフォニ新春大決戦 〜ロクでもない!? 新年…", "url": "https://news.yahoo.co.jp/articles/6f1ca642154ded979956cec8d8047e5b5f07fc5c", "sentiment": "neutral", "reach": 125448306, "tags": ["sixfonia", "news"]}, {"id": "doc_089", "date": "2026-11-30", "platform": "報道", "source": "TBS NEWS DIG", "title": "大人気6人組2.5次元タレントグループ「シクフォニ」地上波初出演！新春特別番組『シクフォニ新春大決戦 ～ロクでもない!? 新年会～』2027年1月3日（日）午後6時30分より生放送決定！", "excerpt": "TOKYO MX TOKYO MX ～完全版が見られるSPWNでの有料生配信も同刻より開始！チケット好評販売中～ TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、大人気6人組2.5次元タレントグループ・シクフォニ（SIXFONIA）が全編3Dで出演する特別番組『シクフォニ新春大決戦 ～ロクでもない!? 新年会～』を、2027…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3121204?display=1", "sentiment": "neutral", "reach": 34532844, "tags": ["sixfonia", "news"]}, {"id": "doc_090", "date": "2026-11-30", "platform": "報道", "source": "TBS NEWS DIG", "title": "2.5次元タレントグループ「シクフォニ」、2027年1月3日に全編3Dの新春特別番組を開催！メンバー6人の地上波初出演＆地上波放送・有料配信が決定！", "excerpt": "株式会社Noark 株式会社Noark 全編3Dでお届けする新年会！TOKYO MX・公式YouTubeで冒頭30分を無料生放送、SPWNで有料配信も実施 2.5次元タレントグループ「シクフォニ」は、2027年1月3日（日）18:30より、新春特別番組「シクフォニ新春大決戦 ～ロクでもない!? 新年会～」を開催することをお知らせいたします…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3121244?display=1", "sentiment": "neutral", "reach": 34532844, "tags": ["sixfonia", "news"]}, {"id": "doc_091", "date": "2026-11-30", "platform": "報道", "source": "TBS NEWS DIG", "title": "大人気6人組2.5次元タレントグループ「シクフォニ」が地上波初出演！2027年1月3日(日)に全編3Dの新春特別番組を放送・配信！", "excerpt": "株式会社アニメイトホールディングス 株式会社アニメイトホールディングス ～SPWNで番組全編を有料生配信！冒頭30分はTOKYO MX・シクフォニ公式YouTubeでも無料で視聴可能～ 株式会社フロンティアワークス(アニメイトグループ)より新情報をお届けいたします！ 株式会社フロンティアワークス（本社：東京都板橋区 代表：辻 政英 以下：…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3121223?display=1", "sentiment": "neutral", "reach": 34532844, "tags": ["sixfonia", "news"]}, {"id": "doc_092", "date": "2026-11-30", "platform": "報道", "source": "PR TIMES", "title": "大人気6人組2.5次元タレントグループ「シクフォニ」地上波初出演！新春特別番組『シクフォニ新春大決戦 〜ロクでもない!? 新年会〜』2027年1月3日（日）午後6時30分より生放送決定！", "excerpt": "TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、大人気6人組2.5次元タレントグループ・シクフォニ（SIXFONIA）が全編3Dで出演する特別番組『シクフォニ新春大決戦 ～ロクでもない!? 新年会～』を、2027年1月3日（日）18:30より生放送いたします。 シクフォニメンバー6人揃っての地上波出演は本番組が初めて。冒頭3…", "url": "https://prtimes.jp/main/html/rd/p/000000346.000122205.html", "sentiment": "neutral", "reach": 28439761, "tags": ["sixfonia", "news"]}, {"id": "doc_093", "date": "2026-11-30", "platform": "報道", "source": "毎日新聞", "title": "大人気6人組2.5次元タレントグループ「シクフォニ」地上波初出演！新春特別番組『シクフォニ新春大決戦 ～ロクでもない!? 新年会～』2027年1月3日（日）午後6時30分より生放送決定！（PR TIMES）", "excerpt": "～完全版が見られるSPWNでの有料生配信も同刻より開始！チケット好評販売中～ TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、大人気6人組2.5次元タレントグループ・シクフォニ（SIXFONIA）が全編3Dで出演する特別番組『シクフォニ新春大決戦 ～ロクでもない!? 新年会～』を、2027年1月3日（日）18:30より生放送…", "url": "https://mainichi.jp/articles/20261130/pr2/00m/020/511000c", "sentiment": "neutral", "reach": 12688898, "tags": ["sixfonia", "news"]}, {"id": "doc_094", "date": "2026-11-30", "platform": "報道", "source": "毎日新聞", "title": "大人気6人組2.5次元タレントグループ「シクフォニ」が地上波初出演！2027年1月3日(日)に全編3Dの新春特別番組を放送・配信！（PR TIMES）", "excerpt": "～SPWNで番組全編を有料生配信！冒頭30分はTOKYO MX・シクフォニ公式YouTubeでも無料で視聴可能～ 株式会社ClaN Entertainment（本社：東京都千代田区、代表取締役社長：太田 正仁、以下ClaN）は、6人組2.5次元タレントグループ・シクフォニ（SIXFONIA）が出演する全編3Dの新春特別番組「シクフォニ新春…", "url": "https://mainichi.jp/articles/20261130/pr2/00m/020/524000c", "sentiment": "neutral", "reach": 12688898, "tags": ["sixfonia", "news"]}, {"id": "doc_095", "date": "2026-12-17", "platform": "X", "source": "x.com", "title": "＼🎊新春特大号 表紙解禁！🎊／ 12/28（月）発売📣 週刊TVガイド 新春特大号🎍 表紙＆巻頭は Hey! Sɑy! …", "excerpt": "＼🎊新春特大号 表紙解禁！🎊／ 12/28（月）発売📣 週刊TVガイド 新春特大号🎍 表紙＆巻頭は Hey! Sɑy! JUMP✨ 20周年イヤーに突入した7人が 華やかなタキシード姿で登場！ 📸新春付録 STARTOスター57人の 「推しの生写真BOOK」 自撮りだからこその “素顔＆距離感”をお届けします！ timelesz SixT…", "url": "https://x.com/weekly_tvguide/status/2133472666464268432", "sentiment": "neutral", "reach": 315014, "tags": ["sixfonia", "sns"]}, {"id": "doc_096", "date": "2026-12-22", "platform": "X", "source": "x.com", "title": "📸シクフォニ新年会の舞台裏をチラ見せ！👀 1/3の新春特別番組に向けて、 リハーサル中の6人をパシャリ！✨ 準備中からす…", "excerpt": "📸シクフォニ新年会の舞台裏をチラ見せ！👀 1/3の新春特別番組に向けて、 リハーサル中の6人をパシャリ！✨ 準備中からすでに大盛り上がり！？ 本番では一体何が起こるのか…！ オフショットと一緒に、当日をお楽しみに🎍 ▼番組詳細・チケットはこちら ［ #シクフォニ #シクフォニ新春大決戦", "url": "https://x.com/clan_vtuber/status/2135208709336846824", "sentiment": "positive", "reach": 75418, "tags": ["sixfonia", "sns"]}, {"id": "doc_097", "date": "2026-11-29", "platform": "X", "source": "x.com", "title": "QT @sixfonia_info: 地上波でシクフォニ特番！！！ どうしよう！！噛んだら！！！ ; ◆#シクフォニ 地…", "excerpt": "QT @sixfonia_info: 地上波でシクフォニ特番！！！ どうしよう！！噛んだら！！！ ; ◆#シクフォニ 地上波放送決定◆ #TOKYOMX にて 『シクフォニ新春大決戦〜ロクでもない!? 新年会〜』 地 上 波 生 放 送 。 ▼放送日 27年1月3日(日) 18:30～ シクフォニ公式YouTube、SPWNで同時生放送！…", "url": "https://x.com/suchi_paint/status/2127034778612547936", "sentiment": "neutral", "reach": 150904, "tags": ["sixfonia", "sns"]}, {"id": "doc_098", "date": "2026-11-29", "platform": "X", "source": "x.com", "title": "QT @sixfonia_info: 遂にシクフォニがテレビに出演させていただけることになりました。 これからも活動頑張…", "excerpt": "QT @sixfonia_info: 遂にシクフォニがテレビに出演させていただけることになりました。 これからも活動頑張ります🔥 ; ◆#シクフォニ 地上波放送決定◆ #TOKYOMX にて 『シクフォニ新春大決戦〜ロクでもない!? 新年会〜』 地 上 波 生 放 送 。 ▼放送日 27年1月3日(日) 18:30～ シクフォニ公式You…", "url": "https://x.com/lanlanutau/status/2127034172745420876", "sentiment": "neutral", "reach": 113381, "tags": ["sixfonia", "sns"]}, {"id": "doc_099", "date": "2026-12-09", "platform": "X", "source": "x.com", "title": "💬シクフォニからのメッセージ① 本日から3回に分けて、メンバーからのコメントをお届け！✨ トップバッターは、暇72＆こさ…", "excerpt": "💬シクフォニからのメッセージ① 本日から3回に分けて、メンバーからのコメントをお届け！✨ トップバッターは、暇72＆こさめ！🍍☔ 1/3の新春特別番組に向けて、 2人からみんなへメッセージが届いたよ！ 気になるコメントは画像をチェック👀 ▼番組詳細・チケットはこちら 【 #シクフォニ #シクフォニ新春大決戦", "url": "https://x.com/clan_vtuber/status/2130497686692397313", "sentiment": "positive", "reach": 75391, "tags": ["sixfonia", "sns"]}, {"id": "doc_100", "date": "2026-11-29", "platform": "X", "source": "x.com", "title": "QT @sixfonia_info: 地上波で特番やらせていただきます！ 正月から俺らがぶっちぎりで行こうぜ。 ; ◆#…", "excerpt": "QT @sixfonia_info: 地上波で特番やらせていただきます！ 正月から俺らがぶっちぎりで行こうぜ。 ; ◆#シクフォニ 地上波放送決定◆ #TOKYOMX にて 『シクフォニ新春大決戦〜ロクでもない!? 新年会〜』 地 上 波 生 放 送 。 ▼放送日 27年1月3日(日) 18:30～ シクフォニ公式YouTube、SPWN…", "url": "https://x.com/illmaill/status/2127034350474863007", "sentiment": "neutral", "reach": 112744, "tags": ["sixfonia", "sns"]}, {"id": "doc_101", "date": "2026-12-10", "platform": "X", "source": "x.com", "title": "💬シクフォニからのメッセージ② 本日は、いるま＆LANのメッセージをお届け！📢🌸 1/3の新春特別番組に向けて、 2人か…", "excerpt": "💬シクフォニからのメッセージ② 本日は、いるま＆LANのメッセージをお届け！📢🌸 1/3の新春特別番組に向けて、 2人からみんなへメッセージが届いたよ！🎍 気になるコメントは画像をチェック👀 ▼番組詳細・チケットはこちら 【 #シクフォニ #シクフォニ新春大決戦", "url": "https://x.com/clan_vtuber/status/2130860060012114255", "sentiment": "positive", "reach": 75463, "tags": ["sixfonia", "sns"]}, {"id": "doc_102", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "CLASS SEVEN、冠クリスマス特番で素顔全開「結成2年、これが本当のスタート」", "excerpt": "CLASS SEVENのクリスマス特番「CLASS SEVENのCHRISTMAS SEVEN！」が12月25日にTOKYO MX(17:00-17:30放送／TVerにて見逃し配信)にて放送される。メンバー7人がこたつを囲むクリスマスパーティー形式で、2026年の振り返りトークや、共演経験のある芸人に聞いたグループイメージ当てクイズ、プ…", "url": "https://news.yahoo.co.jp/articles/c571575efc734e07e8e652adb8b4297af948c0b6", "sentiment": "neutral", "reach": 121048735, "tags": ["classseven", "news"]}, {"id": "doc_103", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "ＣＬＡＳＳ ＳＥＶＥＮ 学びの１年土台に２７年の飛躍誓う 幅広く挑戦する七つの原石 ２５日から冠番組ＴＯＫＹＯ ＭＸで", "excerpt": "昨年７月にデビューした、芸能事務所「ＴＯＢＥ」に所属する７人組・ＣＬＡＳＳ ＳＥＶＥＮの冠番組「ＣＬＡＳＳ ＳＥＶＥＮのＣＨＲＩＳＴＭＡＳ ＳＥＶＥＮ！」が２５日午後５時からＴＯＫＹＯ ＭＸで放送される。番組ではトークも歌も詰め込んだクリスマスパーティーを開催。７人は番組への思いとともに、１年間を総括した。 １年の集大成が詰まった冠番組の…", "url": "https://news.yahoo.co.jp/articles/2141129995986f2a74dd8a83cbf0e524f1a471f8", "sentiment": "neutral", "reach": 121048735, "tags": ["classseven", "news"]}, {"id": "doc_104", "date": "2026-12-24", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "CLASS SEVENがクリスマスにちなんで7人の素顔紹介！ 2027年にファンに届けたい「プレゼント」は？", "excerpt": "TOKYO MXでは、12月25日に特別番組「CLASS SEVENのCHRISTMAS SEVEN！」（午後5：00）を放送する。2025年7月に配信デビューした7人組グループ・CLASS SEVENが、同局初の冠番組でトークあり、歌ありのクリスマスパーティーを繰り広げる。 初めて自分たちが中心となるライブを開催するなど、飛躍の一年とな…", "url": "https://news.yahoo.co.jp/articles/ab96978fdde41e2128389f03d056a5610ff6dc1c", "sentiment": "positive", "reach": 121048735, "tags": ["classseven", "news"]}, {"id": "doc_105", "date": "2026-12-23", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "CLASS SEVEN 「ファンの方々に恩返しを」 デビュー3年目で飛躍誓う 夢は東京ドーム", "excerpt": "滝沢秀明氏（44）が率いる「TOBE」の男性7人組「CLASS SEVEN」がデビュー3年目を迎える来年の飛躍を誓った。最年長の大東立樹（22）は「ファンの方々に恩返しをするためにも高く飛び立つ」と覚悟を示した。 思いを強くしたのは9、10日に行われた先輩ユニット「Number＿i」の東京ドーム公演。多くの観客を魅了する先輩の姿は輝いてい…", "url": "https://news.yahoo.co.jp/articles/21ad08f4197986ef8a7c19a8fc00067be61b47c3", "sentiment": "positive", "reach": 121048735, "tags": ["classseven", "news"]}, {"id": "doc_106", "date": "2026-12-25", "platform": "報道", "source": "Au one ニュース", "title": "CLASS SEVEN 学びの1年土台に27年の飛躍誓う 幅広く挑戦する七つの原石 25日から冠番組TOKYO MXで", "excerpt": "CLASS SEVENの（左から）中澤漣、横田大雅、高田憐、大東立樹、高野秀侑、近藤大海、星慧音 昨年7月にデビューした、芸能事務所「TOBE」に所属する7人組・CLASS SEVENの冠番組「CLASS SEVENのCHRISTMAS SEVEN！」が25日午後5時からTOKYO MXで放送される。番組ではトークも歌も詰め込んだクリスマ…", "url": "https://article.auone.jp/ac32ad2d-e9a8-4b7a-9f51-a052fab597b2", "sentiment": "neutral", "reach": 4799667, "tags": ["classseven", "news"]}, {"id": "doc_107", "date": "2026-12-24", "platform": "報道", "source": "Infoseekニュース", "title": "CLASS SEVENからサンタさんへリアルなお願い!? “こたつでぎゅうぎゅう”なクリスマス特番収録を振り返り！", "excerpt": "「CLASS SEVENのCHRISTMAS SEVEN！」の収録を終えた7人に、番組の見どころを語っていただきました。（左上から時計回りに）横田大雅さん、中澤漣さん、星慧音さん、近藤大海さん、髙野秀侑さん、大東立樹さん、高田憐さん 12月25日17時より、クリスマス特番「CLASS SEVENのCHRISTMAS SEVEN！」（TOK…", "url": "https://news.infoseek.co.jp/article/oshiraku_32955/", "sentiment": "positive", "reach": 2323458, "tags": ["classseven", "news"]}, {"id": "doc_108", "date": "2026-12-21", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「CDTVライブ！ライブ！年越しFes.」出演者は＝LOVE、KEY TO LIT、HANA、ミセス、M!LKら70組以上", "excerpt": "12月31日23:45よりTBS系で生放送される音楽特番「CDTVライブ！ライブ！年越しカウントダウンFes.2026→2027」の出演アーティストが発表された。 「CDTVライブ！ライブ！」では12月に3回にわたり“3大Fes.”企画を放送中。そのフィナーレを飾るのが大晦日の「年越しカウントダウンFes.2026→2027」だ。今年も進…", "url": "https://news.yahoo.co.jp/articles/0a478cf8012f3375097f4f8b6c584a6f85d4b05c", "sentiment": "neutral", "reach": 121048735, "tags": ["classseven", "news"]}, {"id": "doc_109", "date": "2026-12-17", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「CLASS SEVENのCHRISTMAS SEVEN！」、こたつでの和気あいあいとした場面写真＆収録後コメント公開", "excerpt": "TOKYO MXが、12月25日(金)17:00より、7人組グループ・CLASS SEVENが出演する特別番組「CLASS SEVENのCHRISTMAS SEVEN！」を放送する。このたび、メンバーがこたつで和気あいあいとする場面写真と、収録後コメントが公開された。 ■特別番組「CLASS SEVENのCHRISTMAS SEVEN！」…", "url": "https://news.yahoo.co.jp/articles/b2d57062530c0379cb2e138bdfab343bc5492ed8", "sentiment": "neutral", "reach": 121048735, "tags": ["classseven", "news"]}, {"id": "doc_110", "date": "2026-11-25", "platform": "X", "source": "x.com", "title": "══ #CLASSSEVEN_INFO ══ TOKYO MX1にてクリスマス特番 「CLASS SEVENのCHRIS…", "excerpt": "══ #CLASSSEVEN_INFO ══ TOKYO MX1にてクリスマス特番 「CLASS SEVENのCHRISTMAS SEVEN！」 の放送が決定しました💫 🗓️12月25日(金) 17:00-17:30 ※TVerにて見逃し配信予定 ▷ ぜひご覧ください✨ #CLASSSEVEN", "url": "https://x.com/c_7_official/status/2125515354051088677", "sentiment": "neutral", "reach": 20718, "tags": ["classseven", "sns"]}, {"id": "doc_111", "date": "2026-12-23", "platform": "X", "source": "x.com", "title": "══ #CLASSSEVEN_INFO ══ ꊛᱸ❅ 𝐌𝐞𝐫𝐫𝐲 𝐂𝐡𝐫𝐢𝐬𝐭𝐦𝐚𝐬 ❅ꊛᱸ CLASS SEVEN -…", "excerpt": "══ #CLASSSEVEN_INFO ══ ꊛᱸ❅ 𝐌𝐞𝐫𝐫𝐲 𝐂𝐡𝐫𝐢𝐬𝐭𝐦𝐚𝐬 ❅ꊛᱸ CLASS SEVEN - White Love (Dance Performance Video)公開✨ 🎥 素敵なクリスマスになりますように🎅🎄 #CLASSSEVEN #CLASSSEVEN_WhiteLove", "url": "https://x.com/c_7_official/status/2135661723336294896", "sentiment": "positive", "reach": 20684, "tags": ["classseven", "sns"]}, {"id": "doc_112", "date": "2026-12-16", "platform": "X", "source": "x.com", "title": "🎅クリスマスは…🎄 『CLASS SEVENのCHRISTMAS SEVEN！』 こたつを囲んで“クリスマスパーティー”…", "excerpt": "🎅クリスマスは…🎄 『CLASS SEVENのCHRISTMAS SEVEN！』 こたつを囲んで“クリスマスパーティー”開催🎁 お見送り芸人しんいち(中の人)のツッコミで7人の素顔が――！ 📺12/25(金) 17:00～ OA ＼番宣動画が解禁✨／", "url": "https://x.com/TOKYOMX/status/2133125585283276956", "sentiment": "neutral", "reach": 103799, "tags": ["classseven", "sns"]}, {"id": "doc_113", "date": "2026-12-23", "platform": "X", "source": "x.com", "title": "══ #CLASSSEVEN_INFO ══ クリスマス特番 「CLASS SEVENのCHRISTMAS SEVEN！…", "excerpt": "══ #CLASSSEVEN_INFO ══ クリスマス特番 「CLASS SEVENのCHRISTMAS SEVEN！」 放送まであと2日💫 📺 TOKYO MX1 🗓️ 12月25日(金) 17:00-17:30 ※TVerにて見逃し配信予定 ▷ ぜひご覧ください✨ #CLASSSEVEN", "url": "https://x.com/c_7_official/status/2135639514911764505", "sentiment": "neutral", "reach": 20684, "tags": ["classseven", "sns"]}, {"id": "doc_114", "date": "2026-11-25", "platform": "X", "source": "x.com", "title": "CLASS SEVEN、クリスマス特番 『CHRISTMAS SEVEN！』放送決定🎄 ⠀ クイズ企画&プレゼント交換会…", "excerpt": "CLASS SEVEN、クリスマス特番 『CHRISTMAS SEVEN！』放送決定🎄 ⠀ クイズ企画&プレゼント交換会も お見送り芸人しんいちが進行役🎅 ⠀ #CLASSSEVEN", "url": "https://x.com/oricon/status/2125517607176687837", "sentiment": "neutral", "reach": 1983733, "tags": ["classseven", "sns"]}, {"id": "doc_115", "date": "2026-12-24", "platform": "X", "source": "x.com", "title": "══ #CLASSSEVEN_INFO ══ クリスマス特番 「CLASS SEVENのCHRISTMAS SEVEN！…", "excerpt": "══ #CLASSSEVEN_INFO ══ クリスマス特番 「CLASS SEVENのCHRISTMAS SEVEN！」 @TOKYOMX 放送まであと1日💫 📺 TOKYO MX1 🗓️ 12月25日(金) 17:00-17:30 ※TVerにて見逃し配信予定 ▷ ぜひご覧ください✨ #クリスマスセブン #CLASSSEVEN", "url": "https://x.com/c_7_official/status/2136016530479755425", "sentiment": "neutral", "reach": 20682, "tags": ["classseven", "sns"]}, {"id": "doc_116", "date": "2026-11-25", "platform": "X", "source": "x.com", "title": "CLASS SEVENがトークあり・歌ありのクリスマスパーティーを開催！TOKYO MXクリスマス特番『CLASS SE…", "excerpt": "CLASS SEVENがトークあり・歌ありのクリスマスパーティーを開催！TOKYO MXクリスマス特番『CLASS SEVENのCHRISTMAS...", "url": "https://x.com/PRTIMES_ETM/status/2125516691769815204", "sentiment": "neutral", "reach": 31519, "tags": ["classseven", "sns"]}, {"id": "doc_117", "date": "2026-12-19", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "新制度「こどもNISA」のメリットと落とし穴…引き出し条件に注意！預貯金との賢い使い分けとは？", "excerpt": "TOKYO MX（地上波9ch）の報道・情報生番組「堀潤 Live Junction」（毎週月～金曜19:57～）。家計に関するお金のニュースを深掘りする「家計Lab」のコーナーでは、新制度「こどもNISA」の仕組みや注意点について取り上げました。 大学学費489万円をシミュレーション！ 運用のメリットとは ◆新制度「こどもNISA」…こ…", "url": "https://news.yahoo.co.jp/articles/f2e55fa17676c00022b5e615d016300cc880216f", "sentiment": "neutral", "reach": 121048735, "tags": ["horijun", "news"]}, {"id": "doc_118", "date": "2026-12-13", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "\"4年で60万ポイント獲得の猛者も！ PayPay・楽天ペイ・d払い…ポイ活専門家が徹底比較する「還元率」と「経済圏」\"", "excerpt": "{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[@data-ual-view-type='detail']//node()[self::p|self::h3|self::p[contains(@class,'sc-ksXiki')]|self::h2] | //ar…", "url": "https://news.yahoo.co.jp/articles/d4b7c3fbb1249408d9ce5c4638e8d1002074ca2b", "sentiment": "neutral", "reach": 121048735, "tags": ["horijun", "news"]}, {"id": "doc_119", "date": "2026-12-20", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "昨今の風潮に反し「飲み会は絶対に必要！」と訴える企業が力説するそのワケ", "excerpt": "TOKYO MX（地上波9ch）の報道・情報生番組「堀潤激論サミット」（毎週金曜20:57～）。今回の放送では、会食の専門家yuuuさんをゲストに迎え、企業における“飲み会のあり方”、“酒席でのリスク”について徹底議論。番組後半では、会社飲み会を推奨する企業を紹介しつつ、最後に議論の参加者たちが提言を発表しました。 ◆いまや飲み会は誰もが…", "url": "https://news.yahoo.co.jp/articles/8e212c41b2a4aaa9ada4bcd5c80cf4a678ceec54", "sentiment": "neutral", "reach": 121048735, "tags": ["horijun", "news"]}, {"id": "doc_120", "date": "2026-12-20", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "上司も部下も気を遣う令和の「会社飲み会」…減少の背景とリスク回避術を専門家が解説", "excerpt": "TOKYO MX（地上波9ch）の報道・情報生番組「堀潤激論サミット」（毎週金曜20:57～）。今回の放送では、会食の専門家yuuuさんをゲストに迎え、企業における“飲み会のあり方”、“酒席でのリスク”について徹底議論。番組前半では、近年、企業が設けている飲み会のルールや新たな飲み会の形などについて取り上げました。 ◆会社の飲み会は必要か…", "url": "https://news.yahoo.co.jp/articles/8691ee35dfbc693269c861f5bd2240235630dbff", "sentiment": "neutral", "reach": 121048735, "tags": ["horijun", "news"]}, {"id": "doc_121", "date": "2026-12-06", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "家賃7万5500円でも満室状態！進化する「イマドキの学生寮」人気の秘密とは", "excerpt": "TOKYO MX（地上波9ch）の報道・情報生番組「堀潤 Live Junction」（毎週月～金曜19:57～）。家計に関するお金のニュースを深掘りする「家計Lab」のコーナーでは、「進化するイマドキの学生寮」に注目しました。 ◆ジムに防音室、シアタールームも完備する「イマドキの学生寮」 今年4月、JR国分寺駅から徒歩7分の場所にオープ…", "url": "https://news.yahoo.co.jp/articles/49f10a9c05d74f2121cdda247bd3bdc77270a020", "sentiment": "positive", "reach": 125448306, "tags": ["horijun", "news"]}, {"id": "doc_122", "date": "2026-12-25", "platform": "報道", "source": "NEWS jp", "title": "奇抜な封筒だけじゃない！ 保険料滞納を減らすための自治体の知恵と有識者の提言", "excerpt": "TOKYO MX（地上波9ch）の報道・情報生番組「堀潤激論サミット」（毎週金曜20:57～）。今回の放送では、自治体の公金回収を支援する「NPO法人ローカルガバメント・ネットワーク」の顧問・堀博晴さんをゲストに迎え、“保険料滞納問題対策”について徹底議論。番組後半では、保険料の滞納者へのさまざまなサポート、さらには全国的な課題となってい…", "url": "https://news.jp/i/1508951983645049582", "sentiment": "neutral", "reach": 3471202, "tags": ["horijun", "news"]}, {"id": "doc_123", "date": "2026-12-05", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "約300万人が「アルコール使用障害」の疑い…「酒に強い」過信と1人飲みに潜むリスク", "excerpt": "TOKYO MX（地上波9ch）の報道・情報生番組「堀潤 Live Junction」（毎週月～金曜19:57～）。番組では、アルコール使用障害の現状について取り上げました。 ◆年末年始に向け飲酒量が増加…「一時多量飲酒」に注意 忘年会や新年会などお酒を飲む機会が増える時期を前に、東京都が新宿区でアルコール関連問題の啓発イベントを開催しま…", "url": "https://news.yahoo.co.jp/articles/6a5824e80cbd62973288c3295dc833038a01fbb5", "sentiment": "negative", "reach": 125448306, "tags": ["horijun", "news"]}, {"id": "doc_124", "date": "2026-12-15", "platform": "報道", "source": "Ameba Blog", "title": "講演会 @岐阜→ホノルルマラソンへ", "excerpt": "先日は商工中金岐阜支店主催の講演会で リーダーシップ論についてお話をさせて頂きました。 この画像をシェア 岐阜の皆さま、ありがとうございました！ MX『堀潤 live junction』にて。 この画像をシェア 読売テレビ『テッパン朝ライブ じゅーっと！』にて。 この画像をシェア そして！先週金曜からハワイに来ています。 役員を務める会社…", "url": "https://ameblo.jp/megumi-227/entry-12987568042.html", "sentiment": "neutral", "reach": 28145476, "tags": ["horijun", "news"]}, {"id": "doc_125", "date": "2026-11-09", "platform": "X", "source": "x.com", "title": "いきなり寒いですね〜💦 岐阜から東京に戻ってます。20時からMX「堀潤Live Junction」です。どうぞよろしくお…", "excerpt": "いきなり寒いですね〜💦 岐阜から東京に戻ってます。20時からMX「堀潤Live Junction」です。どうぞよろしくお願いします🙇‍♀️", "url": "https://x.com/satokoito73/status/2119689924706455613", "sentiment": "positive", "reach": 14928, "tags": ["horijun", "sns"]}, {"id": "doc_126", "date": "2026-11-14", "platform": "X", "source": "x.com", "title": "QT @gojimu: ありがとうございました🌼😆 ; 本日は中尾ミエさんがお休みのためWゲスト 堀潤さんと中川安奈さん…", "excerpt": "QT @gojimu: ありがとうございました🌼😆 ; 本日は中尾ミエさんがお休みのためWゲスト 堀潤さんと中川安奈さん👏 NHK出身の3名がゴジムに集合‼️ ケントくんもワクワクするほど、局のあるあるトークが盛り上がりました✨️ 第8回藤井貴彦グランプリ🏆 堀潤🆚青井実のコメント対決！ 忌憚のない審査の中川さんに堀さんが謝罪に追い込まれ…", "url": "https://x.com/annakagawa1022/status/2121358824225566979", "sentiment": "positive", "reach": 29903, "tags": ["horijun", "sns"]}, {"id": "doc_127", "date": "2026-11-13", "platform": "X", "source": "x.com", "title": "本日は中尾ミエさんがお休みのためWゲスト 堀潤さんと中川安奈さん👏 NHK出身の3名がゴジムに集合‼️ ケントくんもワク…", "excerpt": "本日は中尾ミエさんがお休みのためWゲスト 堀潤さんと中川安奈さん👏 NHK出身の3名がゴジムに集合‼️ ケントくんもワクワクするほど、局のあるあるトークが盛り上がりました✨️ 第8回藤井貴彦グランプリ🏆 堀潤🆚青井実のコメント対決！ 忌憚のない審査の中川さんに堀さんが謝罪に追い込まれる場面も！ この後19:57～放送 堀潤Live Jun…", "url": "https://x.com/gojimu/status/2121189675746632148", "sentiment": "positive", "reach": 74766, "tags": ["horijun", "sns"]}, {"id": "doc_128", "date": "2026-10-01", "platform": "X", "source": "x.com", "title": "🪑MEGAMAX×東日印刷📰 ／ メガ盛り＆彩り！✨ 秋のコラボキャンペーン🍁 ＼ 🍁4日目🍁 昨日のTOKYO MX「…", "excerpt": "🪑MEGAMAX×東日印刷📰 ／ メガ盛り＆彩り！✨ 秋のコラボキャンペーン🍁 ＼ 🍁4日目🍁 昨日のTOKYO MX「堀潤 Live Junction」に #彩のきくらげ が紹介されました📺 CPでは乾燥と佃煮味をプレゼント。ぜひ話題のきくらげをゲットしてくださいね🎯 1️⃣ @MEGAMAXofficialと @TONICHIPR の…", "url": "https://x.com/TONICHIPR/status/2105417404906184722", "sentiment": "neutral", "reach": 16751, "tags": ["horijun", "sns"]}, {"id": "doc_129", "date": "2026-10-01", "platform": "X", "source": "x.com", "title": "🪑MEGAMAX×東日印刷📰 ／ メガ盛り＆彩り！✨ 秋のコラボキャンペーン🍁 ＼ 抽選で5名様に！🎯 ・トートバッグ＆…", "excerpt": "🪑MEGAMAX×東日印刷📰 ／ メガ盛り＆彩り！✨ 秋のコラボキャンペーン🍁 ＼ 抽選で5名様に！🎯 ・トートバッグ＆アクスタ ・「彩のきくらげ」＆「つつむ」浮世絵柄 🍁4日目🍁 昨日のTOKYO MX「堀潤 Live Junction」に #彩のきくらげ が紹介されました📺 CPでは乾燥と佃煮味をプレゼント。ぜひ話題のきくらげをゲット…", "url": "https://x.com/MEGAMAXofficial/status/2105420753730748602", "sentiment": "neutral", "reach": 11512, "tags": ["horijun", "sns"]}, {"id": "doc_130", "date": "2026-10-01", "platform": "X", "source": "x.com", "title": "🪑MEGAMAX×東日印刷📰 ／ メガ盛り＆彩り！✨ 秋のコラボキャンペーン🍁 ＼ 🍁4日目🍁 昨日のTOKYO MX「…", "excerpt": "🪑MEGAMAX×東日印刷📰 ／ メガ盛り＆彩り！✨ 秋のコラボキャンペーン🍁 ＼ 🍁4日目🍁 昨日のTOKYO MX「堀潤 Live Junction」に #彩のきくらげ が紹介されました📺 CPでは乾燥と佃煮味をプレゼント。ぜひ話題のきくらげをゲットしてくださいね🎯 1️⃣ @MEGAMAXofficialと @TONICHIPR の…", "url": "https://x.com/TONICHIPR/status/2105568402932670897", "sentiment": "neutral", "reach": 16760, "tags": ["horijun", "sns"]}, {"id": "doc_131", "date": "2026-12-02", "platform": "X", "source": "x.com", "title": "QT @ssimtok: じゃあ、女性乳がん患者の人権と尊厳を傷つけた自分の発言の説明をできますよね。 #激論サミット …", "excerpt": "QT @ssimtok: じゃあ、女性乳がん患者の人権と尊厳を傷つけた自分の発言の説明をできますよね。 #激論サミット #TokyoMX ; 「夜に散歩できるんだね」「1階に住む選択肢があるんだね」と友人に言われたとき、男性であることで向き合わなくて済む不安があるのだと気づかされた。ジェンダーに基づく暴カ」がある。この事実をまず認識し、特…", "url": "https://x.com/hNW7xLv4NwOcOIn/status/2128127508726034921", "sentiment": "negative", "reach": 1567, "tags": ["horijun", "sns"]}, {"id": "doc_132", "date": "2026-10-26", "platform": "X", "source": "x.com", "title": "QT @livejunctionmx: 先週の金曜日に親知らずを抜き、まだ少し腫れています😱いつもに増して丸顔で天気お伝…", "excerpt": "QT @livejunctionmx: 先週の金曜日に親知らずを抜き、まだ少し腫れています😱いつもに増して丸顔で天気お伝えします！よろしくお願いします！お煎餅を食べられるくらいには元気です！(⚪︎^^⚪︎) ; 10月26日（月）よる7時57分から 『 堀潤Live Junction 』 コメンテーターは #池田健三郎 さん #宮野淳子 …", "url": "https://x.com/izawasakino/status/2114657232705167709", "sentiment": "positive", "reach": 3143, "tags": ["horijun", "sns"]}, {"id": "doc_133", "date": "2026-12-23", "platform": "報道", "source": "東洋経済オンライン", "title": "TOKYO MX年末年始の特別番組・映画ラインナップ総ざらい！『竹馬散歩』で年越し後はバラエティ特番が目白押し、さらに『バンドリ！』『ラブライブ！』『プリキュア』映画を地上波初放送！", "excerpt": "～番組オリジナルグッズやギフトカードなどが当たる「みなさまに感謝のお年玉キャンペーン」開催～ TOKYO MX（東京メトロポリタンテレビジョン株式会社）より、年末年始の特別番組・映画ラインナップをお知らせいたします。さらに、特別番組・映画の一部では、日頃より番組をご覧いただいているみなさまへのプレゼント企画、「TOKYO MX みなさまに…", "url": "https://toyokeizai.net/ud/pressrelease/6b2b8759126217c67b0000dd", "sentiment": "positive", "reach": 9519606, "tags": ["pr"]}, {"id": "doc_134", "date": "2026-12-03", "platform": "報道", "source": "東洋経済オンライン", "title": "TOKYO MX『NTTジャパンラグビー リーグワン2026-27』D1 第4節-第10節の放送試合が決定！東京SG・B武蔵・BR東京の注目カードを当日夜に放送！", "excerpt": "東京サントリーサンゴリアス（東京SG）、東芝ブレイブルーパス武蔵（B武蔵）、リコーブラックラムズ東京（BR東京） TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、NTTジャパンラグビー リーグワン2026-27において、東京近郊を拠点とする東京サントリーサンゴリアス（東京SG）、東芝ブレイブルーパス武蔵（B武蔵）、リコーブラ…", "url": "https://toyokeizai.net/ud/pressrelease/6b113774126217db83000056", "sentiment": "neutral", "reach": 8889436, "tags": ["pr"]}, {"id": "doc_135", "date": "2026-10-04", "platform": "報道", "source": "Mapion", "title": "ももクロ×藤井聡のインフラバラエティ『ももいろインフラーZ』3度目となる公開収録イベントの開催が決定！テーマは「鉄道最前線！」2026年11月12日（木）有楽町よみうりホール", "excerpt": "10月4日（日）12:00よりFC先行抽選受付開始！ TOKYO MX（東京メトロポリタンテレビジョン株式会社、本社：東京都千代田区）は、偶数月第1日曜11:00～11:55にレギュラー放送中のインフラバラエティ『ももいろインフラーZ』の公開収録イベントを、2026年11月12日（木）に有楽町よみうりホールにて開催することを決定いたしまし…", "url": "https://www.mapion.co.jp/news/release/000000284.000122205-all/", "sentiment": "neutral", "reach": 4937337, "tags": ["pr"]}, {"id": "doc_136", "date": "2026-09-28", "platform": "報道", "source": "Mapion", "title": "中国ドラマ『惜花芷～星が照らす道～』 地上波初放送2026年10月20日（火）より放送開始＆TVer配信 「月に咲く花の如く」「明蘭」に続く、ロマンス時代劇の新たなる傑作が誕生！", "excerpt": "落ちぶれた名門一家の女性たちが聡明なヒロインを中心に、数々の困難を乗り越え前向きに生き抜いていく、愛と成長の物語！ TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、中国ドラマ『惜花芷（せきかし）～星が照らす道～』を2026年10月20日（火）より毎週月曜～木曜 午前9:00～10:00に放送いたします。本作はTOKYO MX…", "url": "https://www.mapion.co.jp/news/release/000000266.000122205-all/", "sentiment": "neutral", "reach": 4937337, "tags": ["pr"]}, {"id": "doc_137", "date": "2026-10-01", "platform": "報道", "source": "Mapion", "title": "キャイ～ン天野ひろゆき、松澤ネキがMC！パチエヴァ好きが集結！特別番組『第1回 全国ホール対抗 パチエヴァ知識王』10月10日・17日25時30分～放送決定！", "excerpt": "全国約6500店舗の頂点を決める、白熱のクイズバトル！ TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、2026年10月10日（土）および17日（土）25:30より、特別番組『第1回 全国ホール対抗 パチエヴァ知識王 The 1st Pachinko EVANGELION Knowledge Championship ～全国…", "url": "https://www.mapion.co.jp/news/release/000000285.000122205-all/", "sentiment": "positive", "reach": 4937337, "tags": ["pr"]}, {"id": "doc_138", "date": "2026-10-02", "platform": "報道", "source": "Mapion", "title": "吉田仁人（M!LK）主演！新金曜ドラマ『溺愛 ～ 実は、最強ヒーロー ～』ドラマの世界観が凝縮されたキービジュアルついに解禁！さらに追加キャスト発表！", "excerpt": "【追加キャスト】西原亜希、日比茉鈴、野口チ優の出演が決定！ TOKYO MX（東京メトロポリタンテレビジョン株式会社、本社：東京都千代田区）は、吉田仁人（M!LK）が主演を務める新金曜ドラマ『溺愛 ～ 実は、最強ヒーロー ～』を、2026年10月30日（金）から放送いたします。このたび、本作のキービジュアルを公開いたしました。また、物語を…", "url": "https://www.mapion.co.jp/news/release/000000286.000122205-all/", "sentiment": "neutral", "reach": 4937337, "tags": ["pr"]}, {"id": "doc_139", "date": "2026-10-07", "platform": "報道", "source": "Mapion", "title": "ヒコロヒー×お散歩×アートの特別番組『ヒコロヒーと、 八重洲で写真みる』2026年10月16日（金）深夜25時 放送決定！", "excerpt": "～都市型国際写真フェスティバル「T3 PHOTO FESTIVAL TOKYO 2026」を歩く～ TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、2026年10月16日（金）25:00より特別番組『ヒコロヒーと、 八重洲で写真みる』を放送いたします。 [画像1: ] 休日の午後、ふらっと出かけるような、気だるくも心地よいテ…", "url": "https://www.mapion.co.jp/news/release/000000288.000122205-all/", "sentiment": "neutral", "reach": 4937337, "tags": ["pr"]}, {"id": "doc_140", "date": "2026-10-02", "platform": "報道", "source": "Mapion", "title": "2週連続！“ととのい”ゲストに、元格闘家の武尊！勝ち筋を悟った“元暴走族”の母の言葉「ピンチはチャンス」＆「那須川天心戦」敗北を経て変わった人生観に迫る！『サバンナ高橋の、サウナの神さま』あす夕方6時", "excerpt": "あす10月3日（土）夕方6時！サウナで“ととのった”後だからこそ聞ける、貴重なトークをお見逃しなく！ TOKYO MX（東京メトロポリタンテレビジョン株式会社／東京エリア：地上波9ch）で放送中の『サバンナ高橋の、サウナの神さま』（隔週土曜18:00～18:30）は、サウナ好きで知られるサバンナ・高橋茂雄が、各界のトップランナーをサウナに…", "url": "https://www.mapion.co.jp/news/release/000000287.000122205-all/", "sentiment": "neutral", "reach": 4937337, "tags": ["pr"]}, {"id": "doc_141", "date": "2026-09-30", "platform": "報道", "source": "Mapion", "title": "2025年「カフネ」で第22回本屋大賞受賞の阿部暁子さんによる珠玉の青春小説が待望のアニメーション映画化！ 特別番組 映画『どこよりも遠い場所にいる君へ』公開記念SP！10月3日（土）21時放送決定！", "excerpt": "石橋陽彩、永瀬アンナ、土屋神葉、玉木宏ら豪華キャストと共に、美しくも切ない物語の魅力に迫るー！ TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、10月9日（金）に全国ロードショーを迎える映画『どこよりも遠い場所にいる君へ』の魅力に迫る特別番組 映画『どこよりも遠い場所にいる君へ』公開記念SP！を、2026年10月3日（土）2…", "url": "https://www.mapion.co.jp/news/release/000000282.000122205-all/", "sentiment": "neutral", "reach": 4937337, "tags": ["pr"]}, {"id": "doc_142", "date": "2026-10-30", "platform": "報道", "source": "Mapion", "title": "【TOKYO MX×UAEアブダビ環境庁 共同制作】国境を越えたハヤブサ保護ドキュメンタリー『One Sky～日本とアブダビのハヤブサ物語～』2026年11月15日（日）夜7時 放送決定！", "excerpt": "TOKYO MX（東京メトロポリタンテレビジョン株式会社）とUAE（アラブ首長国連邦）・アブダビ環境庁は、ハヤブサの保護をテーマにした共同制作ドキュメンタリー番組『One Sky～日本とアブダビのハヤブサ物語～』を、2026年11月15日（日）19:00より放送いたします。 [画像1: ] 誰もが一度はその名前を聞いたことがある鳥、ハヤブ…", "url": "https://www.mapion.co.jp/news/release/000000305.000122205-all/", "sentiment": "neutral", "reach": 4692813, "tags": ["pr"]}, {"id": "doc_143", "date": "2026-10-16", "platform": "報道", "source": "Mapion", "title": "“ととのい”ゲストに、銀杏BOYZの峯田和伸！破天荒なステージ秘話から俳優活動での苦悩まで、峯田和伸の人生観に迫る！『サバンナ高橋の、サウナの神さま』あす10月17日（土）夕方6時", "excerpt": "サウナで“ととのった”後だからこそ聞ける、貴重なトークをお見逃しなく！ TOKYO MX（東京メトロポリタンテレビジョン株式会社／東京エリア：地上波9ch）で放送中の『サバンナ高橋の、サウナの神さま』（隔週土曜18:00～18:30）は、サウナ好きで知られるサバンナ・高橋茂雄が、各界のトップランナーをサウナに迎え、心身ともに“ととのった”…", "url": "https://www.mapion.co.jp/news/release/000000298.000122205-all/", "sentiment": "neutral", "reach": 4692813, "tags": ["pr"]}, {"id": "doc_144", "date": "2026-10-13", "platform": "報道", "source": "Mapion", "title": "約5,000人が来場したネコフェスが2027年も開催決定！TOKYO MXが新たに共同主催として参画し、4日間にパワーアップ「THE CAT’S ISSUE FES 2027」", "excerpt": "イベントを一緒に盛り上げてくださる協賛‧スポンサー企業募集中！2027年2月20日（土）～23日（火・祝）HOME/WORK VILLAGE TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、2027年2月20日（土）から23日（火・祝）までの4日間、HOME/WORK VILLAGE（旧池尻中学校跡地）にて、株式会社SUND…", "url": "https://www.mapion.co.jp/news/release/000000294.000122205-all/", "sentiment": "neutral", "reach": 4692813, "tags": ["pr"]}, {"id": "doc_145", "date": "2026-12-23", "platform": "報道", "source": "朝日新聞", "title": "TOKYO MX年末年始の特別番組・映画ラインナップ総ざらい！『竹馬散歩』で年越し後はバラエティ特番が目白押し、さらに『バンドリ！』『ラブライブ！』『プリキュア』映画を地上波初放送！", "excerpt": "～番組オリジナルグッズやギフトカードなどが当たる「みなさまに感謝のお年玉キャンペーン」開催～ TOKYO MX（東京メトロポリタンテレビジョン株式会社）より、年末年始の特別番組・映画ラインナップをお知らせいたします。さらに、特別番組・映画の一部では、日頃より番組をご覧いただいているみなさまへのプレゼント企画、「TOKYO MX みなさまに…", "url": "https://www.asahi.com/and/pressrelease/17158147", "sentiment": "positive", "reach": 21886604, "tags": ["pr", "lineup", "takeuma", "shimazake"]}, {"id": "doc_146", "date": "2026-12-22", "platform": "報道", "source": "TBS NEWS DIG", "title": "TOKYO MX年末年始の映画ラインナップ発表！『劇場版 おいしい給食』3部作や『グランツーリスモ』地上波初放送など豪華全10作品をお届け！", "excerpt": "TOKYO MX TOKYO MX ～Amazonギフトカード5000円分が当たるお年玉キャンペーン開催！～ TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、年末年始の映画ラインナップを発表いたします。 『劇場版 おいしい給食』3部作や地上波初放送となる『グランツーリスモ』など、全10作品をお届け。詳細は映画放送ラインナップ…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3175484?display=1", "sentiment": "neutral", "reach": 31193490, "tags": ["pr", "lineup"]}, {"id": "doc_147", "date": "2026-12-22", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "市原隼人主演「劇場版 おいしい給食」3作品がTOKYO MXで一挙放送、1月2日に計6時間", "excerpt": "市原隼人が主演を務める「劇場版 おいしい給食」シリーズ3作品が、TOKYO MX1で1月2日に一挙放送決定。「劇場版 おいしい給食 Final Battle」「劇場版 おいしい給食 卒業」「おいしい給食 Road to イカメシ」が、計6時間にわたってオンエアされる。 市原扮する給食マニアの教師・甘利田幸男と生徒による“どちらがおいしく給…", "url": "https://news.yahoo.co.jp/articles/aee37fd5efe6579edd0a52b1dd2bf9db1c3331c0", "sentiment": "neutral", "reach": 121048735, "tags": ["pr", "lineup"]}, {"id": "doc_148", "date": "2026-12-22", "platform": "報道", "source": "毎日新聞", "title": "TOKYO MX年末年始の映画ラインナップ発表！『劇場版 おいしい給食』3部作や『グランツーリスモ』地上波初放送など豪華全10作品をお届け！（PR TIMES）", "excerpt": "～Amazonギフトカード5000円分が当たるお年玉キャンペーン開催！～ TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、年末年始の映画ラインナップを発表いたします。 『劇場版 おいしい給食』3部作や地上波初放送となる『グランツーリスモ』など、全10作品をお届け。詳細は映画放送ラインナップHP（ ■映画『シング・フォー・ミー…", "url": "https://mainichi.jp/articles/20261222/pr2/00m/020/709000c", "sentiment": "neutral", "reach": 12037796, "tags": ["pr", "lineup"]}, {"id": "doc_149", "date": "2026-12-24", "platform": "報道", "source": "4Gamer.net", "title": "そうだ アニメ，見よう：第275回は年末年始の特別版。TYPE-MOON特番やMAPPA作品の72時間放送，物語シリーズ最新作「かれんオウガ」が登場", "excerpt": "「映画ちいかわ 人魚の島のひみつ」 や 「超かぐや姫！」 など，異色のアニメ作品が世間をにぎわせた2026年も残すところあとわずか。年末年始は，人気アニメの一挙放送や劇場版のテレビ初放送，特別番組など，アニメファンにとって見逃せない番組が目白押しだ。 「超かぐや姫！」 「映画ちいかわ 人魚の島のひみつ」 というわけで， 「そうだ アニメ，…", "url": "https://www.4gamer.net/games/338/G033856/20261222031/", "sentiment": "neutral", "reach": 1610503, "tags": ["pr", "lineup"]}, {"id": "doc_150", "date": "2026-12-17", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「シャンフロ」3rd Season、メインPV公開 OPテーマはポルノグラフィティ、EDテーマはHALVES", "excerpt": "テレビアニメ「シャングリラ・フロンティア」3rd Season・第1クールのオープニング主題歌が「ポルノグラフィティ」の楽曲「THE WAY OF THE WOLF」、エンディング主題歌が双子アーティスト「HALVES」による「Laggy」に決定した。HALVESは同曲でメジャーデビューを果たす。あわせて、メインPV（ 硬梨菜氏による原作…", "url": "https://news.yahoo.co.jp/articles/5857840257b944942f49e1f6bbf905ad273e1c1e", "sentiment": "neutral", "reach": 121048735, "tags": ["pr", "lineup"]}, {"id": "doc_151", "date": "2026-12-23", "platform": "報道", "source": "株式会社サードイノベーション", "title": "TOKYO MXが年末年始に贈る特別番組や映画ラインナップの全貌", "excerpt": "TOKYO MXが年末年始に贈る特別番組や映画ラインナップの全貌 TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、2023年年末年始の特別番組や映画の豊富なラインナップを発表しました。視聴者への感謝の気持ちを込めて、「TOKYO MXみなさまに感謝のお年玉キャンペーン」も同時に実施します。 年越し特番の目玉 年越し特番として…", "url": "https://news.3rd-in.co.jp/article/b4591680-feaf-11f1-ae56-9ca3ba09c411", "sentiment": "positive", "reach": 133525, "tags": ["pr", "lineup"]}, {"id": "doc_152", "date": "2026-12-23", "platform": "報道", "source": "株式会社サードイノベーション", "title": "TOKYO MX年末年始特別番組が盛りだくさん！楽しみがいっぱいの正月特番情報をお届け", "excerpt": "年末年始を楽しむ！TOKYO MXの特別番組ラインナップ TOKYO MXでは、年末年始の特別番組や映画のラインナップが発表され、視聴者を楽しませる準備が整いました。年の瀬から新年にかけて、楽しいバラエティやアニメの特番が目白押しで、ぜひ見逃せない視聴機会となっています。 年越し特番のハイライト 年越しは『パンサー尾形の竹馬散歩 年越しか…", "url": "https://news.3rd-in.co.jp/article/ebc68d0e-fea1-11f1-827c-9ca3ba09c411", "sentiment": "positive", "reach": 133525, "tags": ["pr", "lineup"]}, {"id": "doc_153", "date": "2026-12-22", "platform": "X", "source": "x.com", "title": "『映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！』2027年1月3日朝10時より地上波初放送 タ…", "excerpt": "『映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！』2027年1月3日朝10時より地上波初放送 タイムスリップと「アイドル」というテーマを絡めたストーリーが秀逸。観たあとはサブタイトルの「お待たせ！」の言葉に胸が熱くなる名作。 『ひろプリ』『わんぷり』のプリキュアたちの客演にもご注目ください。", "url": "https://x.com/famitsu/status/2135210326727774504", "sentiment": "positive", "reach": 1422779, "tags": ["pr", "precure"]}, {"id": "doc_154", "date": "2026-12-22", "platform": "X", "source": "x.com", "title": "【キラッキランラン♪】『映画キミとアイドルプリキュア♪』2027年1月3日にTOKYO MXで地上波初放送 不思議な島で…", "excerpt": "【キラッキランラン♪】『映画キミとアイドルプリキュア♪』2027年1月3日にTOKYO MXで地上波初放送 不思議な島で開催される“宇宙1”のアイドルフェスに出演するプリキュアたちの活躍を描く。「わんだふるぷりきゅあ！」「ひろがるスカイ！プリキュア」のキャラたちも登場。", "url": "https://x.com/livedoornews/status/2135138992895164900", "sentiment": "neutral", "reach": 2213089, "tags": ["pr", "precure"]}, {"id": "doc_155", "date": "2026-12-21", "platform": "Instagram", "source": "instagram.com", "title": ". 地上波初放送決定！ 2027年1月3日（日）10:00〜11:20 「映画キミとアイドルプリキュア♪ お待たせ！キミ…", "excerpt": ". 地上波初放送決定！ 2027年1月3日（日）10:00〜11:20 「映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！」（TOKYO MX1） 出演：佐久間大介 Snow Man・佐久間大介も声の出演「映画キミとアイドルプリキュア♪」1/3に地上波放送！ #SnowMan #すのぐらむ #スノーマン #佐久間大介…", "url": "https://www.instagram.com/p/DhM3rXWyeFG/", "sentiment": "neutral", "reach": 224189, "tags": ["pr", "precure"]}, {"id": "doc_156", "date": "2026-12-24", "platform": "X", "source": "x.com", "title": "QT @famitsu: TOKYO MXって気にしたことなかったけど 想像以上に狭くてビックリ 関東全域は観れるように…", "excerpt": "QT @famitsu: TOKYO MXって気にしたことなかったけど 想像以上に狭くてビックリ 関東全域は観れるようになったらいいのにね ; 『映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！』2027年1月3日朝10時より地上波初放送 タイムスリップと「アイドル」というテーマを絡めたストーリーが秀逸。観たあとはサ…", "url": "https://x.com/sero_pan/status/2135761464233538043", "sentiment": "positive", "reach": 311, "tags": ["pr", "precure"]}, {"id": "doc_157", "date": "2026-12-21", "platform": "X", "source": "x.com", "title": "『映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！』、2027年1月3日10時からTOKYO MX…", "excerpt": "『映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！』、2027年1月3日10時からTOKYO MXで地上波初放送📺 『わんだふるぷりきゅあ！』『ひろがるスカイ！プリキュア』のプリキュアたちも登場 #プリキュア #アイプリ", "url": "https://x.com/mj_hobby/status/2134900773071028498", "sentiment": "positive", "reach": 19724, "tags": ["pr", "precure"]}, {"id": "doc_158", "date": "2026-12-24", "platform": "X", "source": "x.com", "title": "QT @famitsu: 金曜ロードショーみたいな枠に入れてもいいんじゃないですかねえ。特にこの映画はそこに入れていいレ…", "excerpt": "QT @famitsu: 金曜ロードショーみたいな枠に入れてもいいんじゃないですかねえ。特にこの映画はそこに入れていいレベルですよ。 ; 『映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！』2027年1月3日朝10時より地上波初放送 タイムスリップと「アイドル」というテーマを絡めたストーリーが秀逸。観たあとはサブタイ…", "url": "https://x.com/syarisyariii/status/2136013029905211591", "sentiment": "positive", "reach": 351, "tags": ["pr", "precure"]}, {"id": "doc_159", "date": "2026-12-22", "platform": "X", "source": "x.com", "title": "QT @famitsu: TOKYO MXを地上波と呼ぶな定期 ; 『映画キミとアイドルプリキュア♪ お待たせ！キミに届…", "excerpt": "QT @famitsu: TOKYO MXを地上波と呼ぶな定期 ; 『映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！』2027年1月3日朝10時より地上波初放送 タイムスリップと「アイドル」というテーマを絡めたストーリーが秀逸。観たあとはサブタイトルの「お待たせ！」の言葉に胸が熱くなる名作。 『ひろプリ』『わんぷり…", "url": "https://x.com/arizigokusecond/status/2135278276356788650", "sentiment": "positive", "reach": 1676, "tags": ["pr", "precure"]}, {"id": "doc_160", "date": "2026-12-22", "platform": "X", "source": "x.com", "title": "「映画キミとアイドルプリキュア♪」地上波初放送！ 1月3日に不思議な島に隠された秘密を解き明かそう【TOKYO MX】 …", "excerpt": "「映画キミとアイドルプリキュア♪」地上波初放送！ 1月3日に不思議な島に隠された秘密を解き明かそう【TOKYO MX】 #precure ＃キミプリ", "url": "https://x.com/AnimeAnime_jp/status/2135193710870872567", "sentiment": "neutral", "reach": 195289, "tags": ["pr", "precure"]}, {"id": "doc_161", "date": "2026-12-23", "platform": "X", "source": "x.com", "title": "QT @famitsu: 「「アイドル」が「アイドル」としていられる時間をアイドルやそのファンはどう受け入れて生きていく…", "excerpt": "QT @famitsu: 「「アイドル」が「アイドル」としていられる時間をアイドルやそのファンはどう受け入れて生きていくか」 「抗いようのない進み続ける時間とその中でのかけがえのない「別れ」と「出会い」」 がメインテーマな映画です。 プリキュアを知らなくても大丈夫 「アイドル」が好きな人には全員刺さります ; 『映画キミとアイドルプリキュ…", "url": "https://x.com/HASUTAMANTA/status/2135702361645666390", "sentiment": "positive", "reach": 189, "tags": ["pr", "precure"]}, {"id": "doc_162", "date": "2026-12-23", "platform": "X", "source": "x.com", "title": "QT @famitsu: キミプリ見てなくてもいい 最悪プリキュアすら知らなくていい 推しがいる人は全員見て欲しい その…", "excerpt": "QT @famitsu: キミプリ見てなくてもいい 最悪プリキュアすら知らなくていい 推しがいる人は全員見て欲しい そのくらいこのキミプリ映画は神作品なんだよ ; 『映画キミとアイドルプリキュア♪ お待たせ！キミに届けるキラッキライブ！』2027年1月3日朝10時より地上波初放送 タイムスリップと「アイドル」というテーマを絡めたストーリー…", "url": "https://x.com/84HLoLcxhUJpaaP/status/2135708597535568181", "sentiment": "positive", "reach": 353, "tags": ["pr", "precure"]}, {"id": "doc_163", "date": "2026-12-24", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "他局が特番で競う大みそかにTOKYO MXはパンサー・尾形の「竹馬散歩」で勝負 次回はハワイ進出を熱望「僕はTOKYO MXを信じています」", "excerpt": "パンサー・尾形貴弘が竹馬に乗ってロケを行うTOKYO MXの新感覚街ブラバラエティ「竹馬散歩」が1年ぶりに帰ってくる。しかも今回は12月31日(木)夜11:55-1:00という年またぎの放送、繰り出したのは、神奈川の観光名所・江の島だ。ニッチすぎる番組だがファンも多く、放送は今回で21回目。バラエティ界隈ではちょっとした有名番組になってい…", "url": "https://news.yahoo.co.jp/articles/5d4abbc9d8990b5c64e84653e35ffad462d7b7f9", "sentiment": "neutral", "reach": 121048735, "tags": ["pr", "takeuma"]}, {"id": "doc_164", "date": "2026-12-22", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "パンサー尾形が異色の冠特番で年またぎ 「思い切って俺にベットしてくれた。期待に応えたい」", "excerpt": "お笑いトリオ、パンサーの尾形貴弘（49）が、大みそかから来年元日にかけ、TOKYO MXで1時間5分放送する、異色の冠番組を務めることが決まった。TOKYO MXが22日、発表した。 番組名は「パンサー尾形の竹馬散歩 年越しから竹馬に乗りすぎて乙！江の島SP！」で、大みそか午後11時55分から元日午前1時まで放送。尾形は「自分の冠番組で『…", "url": "https://news.yahoo.co.jp/articles/3e35438d53f6adff4e58edd9e709415f9e4e0792", "sentiment": "positive", "reach": 121048735, "tags": ["pr", "takeuma"]}, {"id": "doc_165", "date": "2026-12-22", "platform": "報道", "source": "TBS NEWS DIG", "title": "年越し特番『パンサー尾形の竹馬散歩 年越しから竹馬に乗りすぎて乙！江の島SP！』場面写真＆パンサー尾形からのコメント到着！～2026年12月31日（木）23:55～25:00放送～", "excerpt": "TOKYO MX TOKYO MX 「TOKYO MXさんが思い切って俺にベットしてくれた。期待に応えるロケを全力でやってきました！」 TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、2026年12月31日（木）23:55より、『パンサー尾形の竹馬散歩 年越しから竹馬に乗りすぎて乙！江の島SP！』を放送いたします。このたび、…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3175132?display=1", "sentiment": "neutral", "reach": 31193490, "tags": ["pr", "takeuma"]}, {"id": "doc_166", "date": "2026-12-22", "platform": "報道", "source": "毎日新聞", "title": "年越し特番『パンサー尾形の竹馬散歩 年越しから竹馬に乗りすぎて乙！江の島SP！』場面写真＆パンサー尾形からのコメント到着！～2026年12月31日（木）23:55～25:00放送～（PR TIMES）", "excerpt": "「TOKYO MXさんが思い切って俺にベットしてくれた。期待に応えるロケを全力でやってきました！」 TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、2026年12月31日（木）23:55より、『パンサー尾形の竹馬散歩 年越しから竹馬に乗りすぎて乙！江の島SP！』を放送いたします。このたび、場面写真および出演者・尾形貴弘（パン…", "url": "https://mainichi.jp/articles/20261222/pr2/00m/020/601000c", "sentiment": "neutral", "reach": 12037796, "tags": ["pr", "takeuma"]}, {"id": "doc_167", "date": "2026-12-22", "platform": "報道", "source": "TRILL", "title": "パンサー尾形、竹馬で江の島を駆け巡る！冠番組初の年越し特番に「期待に応えるロケを全力でやってきました！」", "excerpt": "TOKYO MXでは12月31日（木）午後11時55分から、『パンサー尾形の竹馬散歩 年越しから竹馬に乗りすぎて乙！江の島SP！』を放送する。このたび、番組の場面写真とパンサー・尾形貴弘のコメントが公開された。 不定期特番としてこれまで20回にわたり放送されてきた街ブラ番組『竹馬散歩』が、約1年ぶりに復活。番組初の年越し特番となる今回は、…", "url": "https://trilltrill.jp/articles/5280228", "sentiment": "neutral", "reach": 21760132, "tags": ["pr", "takeuma"]}, {"id": "doc_168", "date": "2026-12-12", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "カズレーザー「超面白いっすよね。大好きだわ～」お気に入りのバラエティー番組告白 自身の“特技”に関連", "excerpt": "お笑いコンビ「メイプル超合金」のカズレーザー（42）が11日放送のSBSラジオ「週刊！しゃべレーザー」（金曜後11・00）に出演。大好きだというバラエティー番組を明かす場面があった。 カズレーザーはクイズ以外でアマチュアが集まった場合に優勝できそうなものを問われ「竹馬」と即答。「竹馬俺マジでうまいんすよ」と声を弾ませた。 「竹馬で、普通に…", "url": "https://news.yahoo.co.jp/articles/7be29a57b097ab34d5abffaa1bb919624d36c7cd", "sentiment": "positive", "reach": 121048735, "tags": ["pr", "takeuma"]}, {"id": "doc_169", "date": "2026-11-26", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「パンサー尾形の竹馬散歩」が年越し特番に！「MXグランプリ」王者の池城どんぐし＆虹の黄昏も参加", "excerpt": "パンサー尾形のロケ番組「パンサー尾形の竹馬散歩」（TOKYO MX1）の年越し特番「パンサー尾形の竹馬散歩 元旦から竹馬に乗りすぎて乙！年越し江の島SP！」が12月31日（木）に放送され、池城どんぐし、虹の黄昏がゲスト出演する。 「パンサー尾形の竹馬散歩」は「竹馬から降りられない」というルールのもと、尾形が竹馬で街を巡る番組。池城どんぐし…", "url": "https://news.yahoo.co.jp/articles/41142eda8ef04974b4de3a88159b50a07658c881", "sentiment": "neutral", "reach": 125448306, "tags": ["pr", "takeuma"]}, {"id": "doc_170", "date": "2026-11-26", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "“竹馬から降りられない”過酷ロケで江の島を駆け巡る年越し特番「パンサー尾形の竹馬散歩」放送決定…2026年は初の年越し特番", "excerpt": "TOKYO MXが、12月31日(木)夜11時55分から深夜1時にかけて、「パンサー尾形の竹馬散歩 元旦から竹馬に乗りすぎて乙！年越し江の島SP！」を放送する。 ■2026年は番組初の年越し特番 本番組は、パンサー・尾形貴弘が竹馬に乗って商店街を訪れ、その魅力を全力で発掘し、商店街を盛り上げるべく奮闘する前代未聞の“街ブラ番組”。不定期特…", "url": "https://news.yahoo.co.jp/articles/955696227277b4702129bd1620a450c9928e797b", "sentiment": "positive", "reach": 125448306, "tags": ["pr", "takeuma"]}, {"id": "doc_171", "date": "2026-12-21", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "八丈島・新島・青ヶ島…東京の離島を巡る 魂の“島酒”ドキュメンタリー「東京の島酒を求めて〜黒潮の島々、造り手たちの物語」放送決定", "excerpt": "TOKYO MXが、2027年1月1日(金)18:00より、報道特別番組「東京の島酒を求めて〜黒潮の島々、造り手たちの物語〜」を放送する。 ■魂の“島酒”ドキュメンタリー「東京の島酒を求めて〜黒潮の島々、造り手たちの物語」 離島という地理的な制約がある中でも、豊かな自然を生かし、知恵を重ね、独自の食文化を育んできた島の人々。人口減少や担い…", "url": "https://news.yahoo.co.jp/articles/2286907dd48dfe6fba7e92fc316fd24b33a4f6ee", "sentiment": "neutral", "reach": 121048735, "tags": ["pr", "shimazake"]}, {"id": "doc_172", "date": "2026-12-21", "platform": "報道", "source": "TBS NEWS DIG", "title": "《年始報道特番》八丈島・新島・青ヶ島…東京の離島を巡る 魂の“島酒”ドキュメンタリー『東京の島酒を求めて～黒潮の島々、造り手たちの物語～』2027年1月1日（金・祝）18:00～19:00放送", "excerpt": "TOKYO MX TOKYO MX 2024年、地域の伝統や特性に結びついた産品を保護する国の制度「地理的表示（GI）」に指定された「東京島酒」。ふるさとの文化を未来へとつなごうと奮闘する造り手たちの姿を見つめます。 TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、2027年1月1日（金・祝）18:00より、 報道特別番組『…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3172570?display=1", "sentiment": "neutral", "reach": 31193490, "tags": ["pr", "shimazake"]}, {"id": "doc_173", "date": "2026-12-21", "platform": "報道", "source": "毎日新聞", "title": "《年始報道特番》八丈島・新島・青ヶ島…東京の離島を巡る 魂の“島酒”ドキュメンタリー『東京の島酒を求めて～黒潮の島々、造り手たちの物語～』2027年1月1日（金・祝）18:00～19:00放送（PR TIMES）", "excerpt": "2024年、地域の伝統や特性に結びついた産品を保護する国の制度「地理的表示（GI）」に指定された「東京島酒」。ふるさとの文化を未来へとつなごうと奮闘する造り手たちの姿を見つめます。 TOKYO MX（東京メトロポリタンテレビジョン株式会社）は、2027年1月1日（金・祝）18:00より、 報道特別番組『東京の島酒を求めて～黒潮の島々、造り…", "url": "https://mainichi.jp/articles/20261221/pr2/00m/020/568000c", "sentiment": "neutral", "reach": 12037796, "tags": ["pr", "shimazake"]}, {"id": "doc_174", "date": "2026-12-21", "platform": "報道", "source": "[アメーバニュース]", "title": "八丈島・新島・青ヶ島…東京の離島を巡る魂の“島酒”ドキュメンタリー「東京の島酒を求めて〜黒潮の島々、造り手たちの物語」放送決定", "excerpt": "魂の“島酒”ドキュメンタリー「東京の島酒を求めて〜黒潮の島々、造り手たちの物語」/※提供画像 【写真】こだわりの一本…太陽に照らされる“島酒” TOKYO MXが、2027年1月1日(金)18:00より、報道特別番組「東京の島酒を求めて〜黒潮の島々、造り手たちの物語〜」を放送する。 ■魂の“島酒”ドキュメンタリー「東京の島酒を求めて〜黒潮…", "url": "https://news.ameba.jp/entry/20261221-34530953/", "sentiment": "neutral", "reach": 227663, "tags": ["pr", "shimazake"]}, {"id": "doc_175", "date": "2026-12-21", "platform": "X", "source": "x.com", "title": "八丈島・新島・青ヶ島… 東京の離島を巡る 魂の“島酒”ドキュメンタリー 「東京の島酒を求めて〜黒潮の島々、造り手たちの物…", "excerpt": "八丈島・新島・青ヶ島… 東京の離島を巡る 魂の“島酒”ドキュメンタリー 「東京の島酒を求めて〜黒潮の島々、造り手たちの物語」放送決定 ▼記事の続きはこちら", "url": "https://x.com/thetvjp/status/2134929159277388210", "sentiment": "neutral", "reach": 624777, "tags": ["pr", "shimazake"]}, {"id": "doc_176", "date": "2026-12-21", "platform": "報道", "source": "30min", "title": "《年始報道特番》八丈島・新島・青ヶ島…東京の離島を巡る 魂の\"島酒\"ドキュメンタリー『東京の島酒を求めて～黒潮の島々、造り手たちの物語～』2027年1月1日(金・祝)18:00～19:00放送", "excerpt": "2024年、地域の伝統や特性に結びついた産品を保護する国の制度「地理的表示(GI)」に指定された「東京島酒」。ふるさとの文化を未来へとつなごうと奮闘する造り手たちの姿を見つめます。 TOKYO MX(東京メトロポリタンテレビジョン株式会社)は、2027年1月1日(金・祝)18:00より、 報道特別番組『東京の島酒を求めて～黒潮の島々、造り…", "url": "https://30min.jp/release/prtimes/detail/881408", "sentiment": "neutral", "reach": 102072, "tags": ["pr", "shimazake"]}, {"id": "doc_177", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "『西部警察 PART-Ⅰ』40年ぶり地上波で全話連続放送 tvkで来年1月17日スタート、TVer配信も", "excerpt": "1979年に放送がスタートしたポリスアクションドラマ『西部警察 PART-Ⅰ』が、約40年ぶりに地上波で全話連続放送されることが25日、発表された。テレビ神奈川（tvk）で2027年1月17日より放送される。放送時間は午後7時から。放送終了後の午後7時55分からは、TVerで無料見逃し配信も行われる。 同作は、警視庁西部警察署捜査課の大門…", "url": "https://news.yahoo.co.jp/articles/2df1f1dbfa9142ca32b348d81ef09b269dac3643", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_178", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "石原裕次郎さん×渡哲也さん「西部警察 PART-Ⅰ」約40年ぶりの地上波全話連続放送決定 TVer見逃し配信も", "excerpt": "渡哲也、寺尾聰、舘ひろし、石原裕次郎らが出演する「西部警察PART-I」が、開局55周年を迎えるテレビ神奈川にて、約40年ぶりに地上波全話連続放送されることが決まった。2027年1月17日(日)夜7時から放送をスタートし、放送終了後にはTVerで無料見逃し配信される。放送に先駆け、石原音楽出版社よりコメントも寄せられた。 ■「西部警察」と…", "url": "https://news.yahoo.co.jp/articles/35b2681f8acd4ba85cc3f1c599873552452e7c35", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_179", "date": "2026-12-24", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "「三浦春馬さんの最後の映画」 『天外者』地上波初放送の独立局にネット「グッジョブ！」「やるじゃねぇかTVK」", "excerpt": "2020年公開、主演を務めた最後の劇場公開作 俳優の三浦春馬さんが主演した映画『天外者』が、テレビ神奈川で2027年1月1日午後6時55分に地上波で初放送される。同局の公式Xが放送を告知すると「待ってました」などの反響を呼んでいる。 「2027年1月1日よる6時55分 映画の時間『天外者』 【天外者（てんがらもん）＝並外れた才能を持つ者】…", "url": "https://news.yahoo.co.jp/articles/832ce86a8cdce089cd13db8ba9a1734d7890f9f5", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_180", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "河合郁人、MC務める「LIONS CHANNEL」降板 テレビ埼玉が発表・番組は今後も放送継続", "excerpt": "【モデルプレス＝2026/12/25】テレビ埼玉（テレ玉）は12月25日、公式X（旧Twitter）を更新。同局で放送中の「LIONS CHANNEL」（毎週月曜よる10時～）でMCを務める河合郁人が降板することを発表した。 ◆河合郁人「LIONS CHANNEL」降板 同局は「『LIONS CHANNEL』MCの河合郁人氏について、関係…", "url": "https://news.yahoo.co.jp/articles/526b9d5a470a3596e4b57a8c1263cee247442a43", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_181", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "河合郁人、テレビ埼玉『LIONS CHANNEL』MC降板「関係者とも協議した結果」 21日放送回は出演見送り", "excerpt": "テレビ埼玉は25日公式Xで『LIONS CHANNEL』のMCを務める元A.B.C-Zのメンバーでタレントの河合郁人について、MCを降板すると発表した。 「『LIONS CHANNEL』MCの河合郁人氏について、関係者とも協議した結果、MCを降板することになりました。なお『LIONS CHANNEL』は今後も放送を継続してまいります」と伝…", "url": "https://news.yahoo.co.jp/articles/1820a9a9e53b6bb385aab96eac4ab4f6cad3d3ac", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_182", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "河合郁人、テレ玉西武応援番組MCから降板…重大なコンプラ違反契約解除から８日", "excerpt": "テレ玉（テレビ埼玉）のプロ野球・西武ライオンズの応援番組「LIONS CHANNEL」（月曜午後10時）は25日、公式サイトで、17日未明にSTARTO ENTERTAINMENTから重大なコンプライアンス違反が確認されたことを受け、契約を解除されたMCの河合郁人（39）の降板を発表した。同局と番組の公式サイトで文書を発表。「『LIONS…", "url": "https://news.yahoo.co.jp/articles/b375d6e83e88881bda05582360f2341c72121acc", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_183", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "河合郁人のＭＣ降板相次ぐ事態 テレ玉の西武応援番組の降板決定 岩手の生放送ＭＣも既に降板", "excerpt": "テレビ埼玉は２５日にＸを更新し、タレントの河合郁人が「重大なコンプライアンス違反が確認された」ことを理由に１６日付でＳＴＡＲＴＯ ＥＮＴＥＲＴＡＩＮＭＥＮＴ社と専属契約を解除されたことを受け、「ＬＩＯＮＳ ＣＨＡＮＮＥＬ」（ライオンズチャンネル）のＭＣ降板を発表した。 コンプラ違反で事務所を契約解除となってから９日。河合は岩手めんこいテレ…", "url": "https://news.yahoo.co.jp/articles/4bcf6d7a8d468630095b75de3776f3553ec8d902", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_184", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "ロッテ・西川がＣＭ初出演「とても緊張しました」株式会社レオコーポレーション、１２月末から千葉テレビで放映", "excerpt": "ロッテは２５日、西川史礁外野手が株式会社レオコーポレーションのＣＭに起用されたと発表した。同社は千葉県船橋市に本社を置く不動産会社です。西川は今年５月にレオコーポレーションが展開する分譲住宅ブランド「レオガーデン」のブランドアンバサダーとして契約をしていた。 ＣＭにはスーツ姿でレオコーポレーションの社員に扮している西川選手も登場する。１２…", "url": "https://news.yahoo.co.jp/articles/7e30b9ea6f51d9389d6d60ffb119ab8b84405968", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_185", "date": "2026-12-25", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "【ロッテ】西川史礁が不動産会社のＣＭ出演 スーツで接客に「とても緊張しました」１２月末から千葉テレビで放映予定", "excerpt": "ロッテは２５日、西川史礁外野手（２３）が株式会社レオ・コーポレーションのＣＭに起用されと発表した。 株式会社レオ・コーポレーションは千葉県船橋市に本社を置く不動産会社。西川は５月に同社が展開する分譲住宅ブランド「レオガーデン」のブランドアンバサダーとして契約をしていた。ＣＭにはスーツ姿でレオ・コーポレーションの社員に扮している西川も登場す…", "url": "https://news.yahoo.co.jp/articles/64a3d8803e13928459aff33723a097a63bb94a32", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}, {"id": "doc_186", "date": "2026-12-24", "platform": "報道", "source": "Yahoo!ニュース Japan", "title": "ことし1年の出来事や話題を映像と写真で振り返る恒例の「報道展」 神戸・三宮で／兵庫県", "excerpt": "ことし1年の出来事や話題を映像と写真で振り返る恒例の「報道展」が、神戸・三宮のさんちかホールで始まりました。 動画▶ことし1年の出来事や話題を映像と写真で振り返る「報道展」 この報道展は、近畿を中心に取材する新聞社やテレビ局など67社が加盟する「関西写真記者協会」が毎年開いているもので、今回で69回目。 協会の業務見直しのため、会場での展…", "url": "https://news.yahoo.co.jp/articles/9d16f234083cb31328862512bdc6295d6d201ce0", "sentiment": "neutral", "reach": 121048735, "tags": ["peer"]}]};
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function sentBadge(s) {
+  if (s === "positive") return '<span class="badge pos">ポジティブ</span>';
+  if (s === "negative") return '<span class="badge neg">ネガティブ</span>';
+  return '<span class="badge neu">中立</span>';
+}
+function renderCard(d) {
+  return '<div class="ev-card">' +
+    '<div class="ev-meta">' +
+      '<span class="badge blue">' + esc(d.platform) + '</span>' +
+      sentBadge(d.sentiment) +
+      '<span>' + esc(d.date) + '</span>' +
+      '<span>' + esc(d.source) + '</span>' +
+    '</div>' +
+    '<div class="ev-title">' + esc(d.title) + '</div>' +
+    '<div class="ev-excerpt">' + esc(d.excerpt) + '</div>' +
+    '<a class="ev-link" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">原文ソースを開く ↗</a>' +
+  '</div>';
+}
+function openModal(tag, title) {
+  const matched = DATA.docs.filter(d => tag === "all" ? true : d.tags.includes(tag)).sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById("modalTitle").textContent = title + "（" + matched.length + "件表示）";
+  const body = document.getElementById("modalBody");
+  if (!matched.length) {
+    body.innerHTML = '<p style="font-size:13px;color:#64748b;">該当する収録投稿がありません。</p>';
+  } else {
+    body.innerHTML = '<div class="modal-count">Meltwater MCPで取得した実在記事・投稿（新しい順）</div>' + matched.slice(0, 30).map(renderCard).join("");
+  }
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+function renderEvidence(tag) {
+  const matched = DATA.docs.filter(d => d.tags.includes(tag)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 14);
+  document.getElementById("evGrid").innerHTML = matched.map(renderCard).join("");
+}
+document.getElementById("filterBar").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderEvidence(btn.dataset.tag);
+});
+renderEvidence("mx");
+
+Chart.defaults.font.family = '"Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+Chart.defaults.color = "#475569";
+const fmt = v => Number(v).toLocaleString("ja-JP");
+
+new Chart(document.getElementById("trendChart"), {
+  type: "line",
+  data: {
+    labels: DATA.daily.map(d => d.date.slice(5)),
+    datasets: [
+      { label: "SNS・掲示板等（件）", data: DATA.daily.map(d => d.sns), borderColor: "#0b5cad", backgroundColor: "rgba(11, 92, 173, 0.10)", borderWidth: 2, pointRadius: 1.2, pointHoverRadius: 5, fill: true, tension: 0.25 },
+      { label: "報道（件）", data: DATA.daily.map(d => d.news), borderColor: "#f59e0b", backgroundColor: "rgba(245, 158, 11, 0.10)", borderWidth: 2, pointRadius: 1.2, pointHoverRadius: 5, fill: false, tension: 0.25, yAxisID: "y2" }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: () => openModal("mx", "TOKYO MX全体：90日間の主要報道・SNS"),
+    plugins: { legend: { display: true, position: "top" }, tooltip: { mode: "index", intersect: false, callbacks: { label: c => c.dataset.label + "：" + fmt(c.parsed.y) } } },
+    scales: {
+      x: { ticks: { maxTicksLimit: 12 } },
+      y: { beginAtZero: true, grid: { color: "#f1f5f9" }, title: { display: true, text: "SNS・掲示板等" } },
+      y2: { beginAtZero: true, position: "right", grid: { display: false }, title: { display: true, text: "報道" } }
+    }
+  }
+});
+
+new Chart(document.getElementById("progChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.programs.map(p => p.name),
+    datasets: [
+      { label: "報道（件）", data: DATA.programs.map(p => p.news), backgroundColor: "#1e293b", borderRadius: 4 },
+      { label: "SNS等（件）", data: DATA.programs.map(p => p.sns), backgroundColor: "#0b5cad", borderRadius: 4 }
+    ]
+  },
+  options: {
+    indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => { if (els.length) { const p = DATA.programs[els[0].index]; openModal(p.key, p.name + "：根拠記事・投稿"); } },
+    plugins: { legend: { position: "top" }, tooltip: { callbacks: { label: c => c.dataset.label + "：" + fmt(c.parsed.x) } } },
+    scales: { x: { stacked: true, type: "logarithmic", grid: { color: "#f1f5f9" } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } } }
+  }
+});
+
+new Chart(document.getElementById("progSentChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.programs.map(p => p.name),
+    datasets: [
+      { label: "ポジティブ", data: DATA.programs.map(p => 100 * p.pos / p.count), backgroundColor: "#059669", borderRadius: 3 },
+      { label: "中立", data: DATA.programs.map(p => 100 * p.neu / p.count), backgroundColor: "#94a3b8", borderRadius: 3 },
+      { label: "ネガティブ", data: DATA.programs.map(p => 100 * p.neg / p.count), backgroundColor: "#dc2626", borderRadius: 3 }
+    ]
+  },
+  options: {
+    indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => { if (els.length) { const p = DATA.programs[els[0].index]; openModal(p.key, p.name + "：根拠記事・投稿"); } },
+    plugins: { legend: { position: "top" }, tooltip: { callbacks: { label: c => c.dataset.label + "：" + c.parsed.x.toFixed(1) + "%" } } },
+    scales: { x: { stacked: true, max: 100, ticks: { callback: v => v + "%" }, grid: { color: "#f1f5f9" } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } } }
+  }
+});
+
+const palette = { dekiai: "#0b5cad", typemoon: "#7c3aed", yume: "#059669", sixfonia: "#db2777", classseven: "#f59e0b", horijun: "#475569" };
+new Chart(document.getElementById("progTrendChart"), {
+  type: "line",
+  data: {
+    labels: DATA.daily.map(d => d.date.slice(5)),
+    datasets: DATA.programs.map(p => ({ label: p.name, data: DATA.pdaily[p.key].map(v => v === 0 ? null : v), borderColor: palette[p.key], backgroundColor: palette[p.key], borderWidth: 1.8, pointRadius: 0, pointHoverRadius: 4, tension: 0.25, spanGaps: false }))
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => { if (els.length) { const p = DATA.programs[els[0].datasetIndex]; openModal(p.key, p.name + "：根拠記事・投稿"); } },
+    plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } }, tooltip: { mode: "index", intersect: false } },
+    scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { type: "logarithmic", grid: { color: "#f1f5f9" }, title: { display: true, text: "日次言及数（対数目盛）" } } }
+  }
+});
+
+new Chart(document.getElementById("prWeekChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.prWeek.map(w => w[0]),
+    datasets: [{ label: "TOKYO MX発信リリースの転載件数（週次）", data: DATA.prWeek.map(w => w[1]), backgroundColor: DATA.prWeek.map((w, i) => i >= 9 ? "#0b5cad" : "#94a3b8"), borderRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: () => openModal("pr", "TOKYO MX発信プレスリリースの転載記事"),
+    plugins: { legend: { position: "top" } },
+    scales: { y: { beginAtZero: true, grid: { color: "#f1f5f9" } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+  }
+});
+
+new Chart(document.getElementById("peerChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.peers.map(p => p.name),
+    datasets: [
+      { label: "報道（件）", data: DATA.peers.map(p => p.news), backgroundColor: "#1e293b", borderRadius: 4 },
+      { label: "SNS等（件）", data: DATA.peers.map(p => p.sns), backgroundColor: DATA.peers.map(p => p.key === "mx" ? "#0b5cad" : "#93c5fd"), borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => { if (els.length) { const p = DATA.peers[els[0].index]; openModal(p.key === "mx" ? "mx" : "peer", p.name + "：根拠記事・投稿"); } },
+    plugins: { legend: { position: "top" }, tooltip: { callbacks: { label: c => c.dataset.label + "：" + fmt(c.parsed.y) } } },
+    scales: { x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }, y: { stacked: true, grid: { color: "#f1f5f9" } } }
+  }
+});
+
+new Chart(document.getElementById("peerSentChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.peers.map(p => p.name),
+    datasets: [
+      { label: "ポジティブ比率（%）", data: DATA.peers.map(p => 100 * p.pos / p.count), backgroundColor: "#059669", borderRadius: 3 },
+      { label: "ネガティブ比率（%）", data: DATA.peers.map(p => 100 * p.neg / p.count), backgroundColor: "#dc2626", borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => { if (els.length) { const p = DATA.peers[els[0].index]; openModal(p.key === "mx" ? "mx" : "peer", p.name + "：根拠記事・投稿"); } },
+    plugins: { legend: { position: "top" }, tooltip: { callbacks: { label: c => c.dataset.label + "：" + c.parsed.y.toFixed(1) + "%" } } },
+    scales: { x: { grid: { display: false }, ticks: { font: { size: 11 } } }, y: { beginAtZero: true, ticks: { callback: v => v + "%" }, grid: { color: "#f1f5f9" } } }
+  }
+});
+<\/script>
+</body>
+</html>
