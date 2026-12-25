@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teva Japan様 ブランド＆商品反響分析レポート（90日間）| Meltwater MCP</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --teva-teal: #0f766e;
+    --teva-teal-dark: #115e59;
+    --teva-teal-soft: #f0fdfa;
+    --teva-amber: #c2410c;
+    --teva-amber-soft: #fff7ed;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-600: #475569;
+    --muted: #64748b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --line: #e2e8f0;
+    --pos: #059669;
+    --pos-bg: #ecfdf5;
+    --neg: #dc2626;
+    --neg-bg: #fef2f2;
+    --neu: #475569;
+    --neu-bg: #f1f5f9;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--slate-800); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%);
+    color: #fff; padding: 36px 24px 32px; border-bottom: 4px solid #f59e0b;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+  }
+  .badge.accent { background: rgba(245, 158, 11, 0.25); border-color: rgba(251, 191, 36, 0.55); color: #fef3c7; }
+  .hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; line-height: 1.35; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.88); max-width: 920px; margin-bottom: 16px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 12.5px; color: rgba(255,255,255,0.85); }
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 0 24px;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav a {
+    white-space: nowrap; text-decoration: none; color: var(--muted);
+    font-size: 12.5px; font-weight: 700; padding: 12px 10px; border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+  }
+  .nav a:hover { color: var(--teva-teal); border-bottom-color: var(--teva-teal); }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 68px; }
+  section { margin-bottom: 36px; scroll-margin-top: 64px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .sec-title { font-size: 18.5px; font-weight: 800; color: var(--slate-900); display: inline-flex; align-items: center; gap: 10px; }
+  .sec-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--teva-teal); color: #fff; font-size: 11px; font-weight: 800;
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.04em;
+  }
+  .sec-note { font-size: 12px; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  }
+  .clickable { cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease; }
+  .clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); border-color: #99f6e4; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teva-teal); }
+  .kpi-card.amber::before { background: var(--teva-amber); }
+  .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .kpi-val { font-size: 28px; font-weight: 800; color: var(--slate-900); line-height: 1.15; margin-bottom: 6px; }
+  .kpi-val span { font-size: 14px; font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .kpi-sub { font-size: 12px; color: var(--slate-600); line-height: 1.5; }
+  .kpi-hint { margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--teva-teal); }
+  .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .insight-box {
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--teva-teal);
+    border-radius: 10px; padding: 15px 16px;
+  }
+  .insight-box.amber { border-left-color: var(--teva-amber); }
+  .insight-box h3 { font-size: 13.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 6px; }
+  .insight-box p { font-size: 12.5px; color: var(--slate-600); }
+  .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart-wrap { position: relative; height: 295px; width: 100%; }
+  .chart-wrap.tall { height: 320px; }
+  .card-title { font-size: 14.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 4px; }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 10px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 11.5px; font-weight: 800; color: var(--muted); background: #f8fafc; white-space: nowrap; }
+  tr.row-click { cursor: pointer; transition: background .12s; }
+  tr.row-click:hover { background: var(--teva-teal-soft); }
+  tr.highlight-row { background: #f0fdfa; font-weight: 700; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pill.pos { background: var(--pos-bg); color: var(--pos); }
+  .pill.neg { background: var(--neg-bg); color: var(--neg); }
+  .pill.neu { background: var(--neu-bg); color: var(--neu); }
+  .pill.teal { background: var(--teva-teal-soft); color: var(--teva-teal); }
+  .ss-banner {
+    margin-top: 16px; background: linear-gradient(135deg, #f0fdfa 0%, #fff7ed 100%);
+    border: 1px solid #99f6e4; border-radius: var(--radius); padding: 18px 20px;
+  }
+  .ss-banner h3 { font-size: 15px; font-weight: 800; color: var(--teva-teal-dark); margin-bottom: 10px; }
+  .ss-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ss-item { background: rgba(255,255,255,0.88); border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 14px; }
+  .ss-item strong { display: block; font-size: 13px; color: var(--slate-900); margin-bottom: 5px; }
+  .ss-item p { font-size: 12px; color: var(--slate-600); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--slate-600);
+    padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all .14s;
+  }
+  .filter-btn:hover { border-color: var(--teva-teal); color: var(--teva-teal); }
+  .filter-btn.active { background: var(--teva-teal); border-color: var(--teva-teal); color: #fff; }
+  .ev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ev-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 14px 15px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .ev-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); }
+  .ev-title { font-size: 13px; font-weight: 700; color: var(--slate-900); text-decoration: none; line-height: 1.45; }
+  .ev-title:hover { color: var(--teva-teal); text-decoration: underline; }
+  .ev-snip { font-size: 12px; color: var(--slate-600); line-height: 1.55; }
+  .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .prompt-card {
+    background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 15px 16px;
+    border: 1px solid #1e293b;
+  }
+  .prompt-card .p-tag { font-size: 11px; font-weight: 700; color: #5eead4; margin-bottom: 5px; }
+  .prompt-card p { font-size: 12.5px; line-height: 1.6; color: #f1f5f9; }
+  footer {
+    max-width: 1180px; margin: 0 auto; padding: 20px 24px 44px;
+    border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(3px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; max-width: 820px; width: 100%; max-height: 84vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,0.28);
+  }
+  .modal-head {
+    padding: 16px 20px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f8fafc;
+  }
+  .modal-title { font-size: 15px; font-weight: 800; color: var(--slate-900); }
+  .modal-close {
+    border: 1px solid var(--line); background: #fff; color: var(--slate-600);
+    border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .modal-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 960px) {
+    .kpi-grid, .insight-grid, .grid-2, .grid-2-eq, .ss-grid, .ev-grid, .prompt-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badges">
+      <span class="badge">Meltwater MCP 実測レポート</span>
+      <span class="badge accent">Teva 単体分析（製薬・他ブランドノイズ完全除外）</span>
+      <span class="badge">報道ネガティブ 0.0%</span>
+      <span class="badge">春夏（SS）施策接続ガイド収録</span>
+    </div>
+    <h1>Teva Japan様 ブランド＆商品反響分析レポート（直近90日間）</h1>
+    <p class="hero-sub">デッカーズジャパン合同会社 Tevaご担当者様向けに、過去90日間の国内オンライン報道・SNSにおける「Teva」単体の反響構造、秋冬主力＆新作モデル評価、主要アウトドアサンダル4ブランド比較、および春夏（SS）商品プロモーションに向けた活用示唆を整理しました。</p>
+    <div class="hero-meta">
+      <span>対象期間：2026年9月27日〜12月25日（JST）</span>
+      <span>対象言語：日本語（全媒体）</span>
+      <span>クリック根拠データ：実在記事・投稿 153件収録</span>
+      <span>作成：Meltwater Japan</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#sec-summary">01 エグゼクティブサマリー</a>
+    <a href="#sec-trend">02 日次推移・媒体構成</a>
+    <a href="#sec-products">03 モデル・シリーズ別反響</a>
+    <a href="#sec-themes">04 生活者ボイス＆春夏施策示唆</a>
+    <a href="#sec-comp">05 競合4ブランド比較</a>
+    <a href="#sec-evidence">06 根拠記事＆MCPプロンプト例</a>
+  </div>
+</nav>
+
+<main>
+  <section id="sec-summary">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">01</span>エグゼクティブサマリー</h2>
+      <span class="sec-note">各カード・グラフ・表の行をクリックすると根拠記事・SNS投稿を確認できます</span>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card clickable" onclick="openModal('teva', 'Teva全体：過去90日間の主要報道・SNS')">
+        <div class="kpi-label">Teva全体 言及数（90日間）</div>
+        <div class="kpi-val">785<span>件</span></div>
+        <div class="kpi-sub">推定リーチ <strong>31.3億</strong>（製薬・手羽先・他ブランド除外済）</div>
+        <div class="kpi-hint">クリックして根拠を表示 →</div>
+      </div>
+      <div class="kpi-card clickable" onclick="openModal('news', 'Teva オンライン報道（239件）の主要記事')">
+        <div class="kpi-label">オンライン報道露出</div>
+        <div class="kpi-val">239<span>件</span></div>
+        <div class="kpi-sub">報道比率 <strong>30.4%（4社首位）</strong>／報道ネガティブ <strong>0.0%（0件）</strong></div>
+        <div class="kpi-hint">クリックして報道記事を表示 →</div>
+      </div>
+      <div class="kpi-card clickable" onclick="openModal('social', 'Teva SNS・生活者投稿（546件）')">
+        <div class="kpi-label">SNS・生活者投稿</div>
+        <div class="kpi-val">546<span>件</span></div>
+        <div class="kpi-sub">全体ポジティブ <strong>14.3%</strong>（112件） vs ネガティブ <strong>1.1%</strong>（9件）</div>
+        <div class="kpi-hint">クリックしてSNS投稿を表示 →</div>
+      </div>
+      <div class="kpi-card amber clickable" onclick="openModal('reember', 'ReEmber / モック・スリッポン系（159件）')">
+        <div class="kpi-label">秋冬牽引：ReEmber系</div>
+        <div class="kpi-val">159<span>件</span></div>
+        <div class="kpi-sub">ポジティブ <strong>33.3%（53件）</strong>・ネガティブ <strong>0件</strong>で最高好意度</div>
+        <div class="kpi-hint">クリックしてReEmber反響を表示 →</div>
+      </div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-box">
+        <h3>1. 報道比率30.4%は競合4社中トップ</h3>
+        <p>Yahoo!ニュース、ORICON、MonoMax、メンズノンノ、BE-PAL等の有力メディアで239件掲載（SHAKAの1.66倍）。しかも<strong>報道ネガティブは0件（0.0%）</strong>と極めて質の高い編集露出を獲得しています。</p>
+      </div>
+      <div class="insight-box">
+        <h3>2. 秋冬新作が「通年ブランド化」を牽引</h3>
+        <p>定番「ReEmber Camp」（159件・好意度33.3%）に加え、GORE-TEX搭載「Hurricane Trailsetter GTX」、復刻スニーカー「NeoGamma LTR」、新作「メリージェーン」がサンダル以外の認知を広げています。</p>
+      </div>
+      <div class="insight-box amber">
+        <h3>3. 春夏（SS）に向けた最大の伸びしろはSNS波及</h3>
+        <p>秋冬期でも全体の<strong>69.9%（549件）</strong>がサンダル文脈と自然想起される強い資産を持つ一方、X・Instagram発話量はKEEN・SHAKAを下回っており、SS期は編集露出→UGC波及の設計が鍵となります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-trend">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">02</span>90日間 日次推移＆媒体構成</h2>
+      <span class="sec-note">10/20（30件）・10/30（44件）のリリース＆編集記事掲載が明確なスパイクを形成</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">日次言及数推移（全体 vs オンライン報道）</div>
+        <div class="card-sub">9/27〜12/25 JST／10/20 ブラウンスニーカー露出、10/30 ReEmber Campホリデーギフト、11月末 Trailsetter GTX集中掲載</div>
+        <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">媒体別シェア（全785件）</div>
+        <div class="card-sub">オンライン報道（30.4%）とX・Bluesky・Instagramのバランス構成</div>
+        <div class="chart-wrap"><canvas id="platformChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-products">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">03</span>主要モデル・シリーズ別反響</h2>
+      <span class="sec-note">複数モデル併記を含む重複集計／各行クリックで該当モデルの記事・投稿を表示</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="card-title">シリーズ別 言及数＆論調内訳</div>
+        <div class="card-sub">ReEmber系・Hurricane系・NeoGamma LTR・メリージェーンが露出を牽引</div>
+        <div class="chart-wrap tall"><canvas id="productChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">モデル別パフォーマンス詳細</div>
+        <div class="card-sub">秋冬主力と春夏基幹シリーズのオフシーズン残存想起を一覧化</div>
+        <table>
+          <thead>
+            <tr><th>モデル / シリーズ</th><th class="num">言及数</th><th class="num">ポジティブ</th><th>特徴・反響ポイント</th></tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-themes">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">04</span>生活者ボイス＆春夏（SS）プロモーションへの示唆</h2>
+      <span class="sec-note">「街履き」「旅行・アウトドア」「履き心地」のどの文脈が好意度を高めているかを可視化</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="card-title">生活者ボイス 5大テーマ別言及数</div>
+        <div class="card-sub">バーをクリックすると該当テーマの根拠記事・投稿を表示します</div>
+        <div class="chart-wrap"><canvas id="themeChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">テーマ別の好意度と生活者の評価ポイント</div>
+        <div class="card-sub">履き心地・機能性（ポジティブ23.5%）とアウトドア・旅行（20.6%）がネガティブ0件</div>
+        <table>
+          <thead>
+            <tr><th>テーマ</th><th class="num">件数</th><th class="num">好意度</th><th>主な生活者ボイス</th></tr>
+          </thead>
+          <tbody id="themeTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ss-banner">
+      <h3>春夏（SS）商品プロモーションに向けた Meltwater 活用イメージ（1/13お打ち合わせ向け先行整理）</h3>
+      <div class="ss-grid">
+        <div class="ss-item">
+          <strong>① 3〜4月「靴下合わせ」からの早期立ち上げ可視化</strong>
+          <p>秋冬に好評だった「メリージェーン×靴下」「街履きコーデ」の文脈が、春先のハリケーン・ユニバーサル等のサンダル立ち上げ期にどう接続するかを週次でトラッキングできます。</p>
+        </div>
+        <div class="ss-item">
+          <strong>② 利用シーン別の自然想起シェア比較</strong>
+          <p>街履き・旅行・フェス・アウトドア・水辺など、どのシーンでTevaが選ばれ、どのシーンでKEENやSHAKAに先を越されているかを定量比較し、SS訴求軸を最適化できます。</p>
+        </div>
+        <div class="ss-item">
+          <strong>③ メディア露出→Instagram / X 波及の歩留まり計測</strong>
+          <p>強みである編集記事（報道比率30.4%）の公開後に、SNS上でどのモデル・カラー・履き心地ポイントがUGCとして再拡散されたかをリアルタイムで把握できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-comp">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">05</span>アウトドアサンダル主要4ブランド 競合ベンチマーク</h2>
+      <span class="sec-note">同一条件（日本語・直近90日・フットウェア文脈限定・ノイズ除外）で4ブランドを比較</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="card-title">4ブランド 言及数比較（報道 vs SNS）</div>
+        <div class="card-sub">棒グラフクリックで各ブランドの根拠記事・投稿を確認可能</div>
+        <div class="chart-wrap"><canvas id="compChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">競合ベンチマーク詳細表（計6,219件）</div>
+        <div class="card-sub">Tevaは報道件数2位・報道比率30.4%で首位。X・Instagramでの発話拡大がSS期の焦点</div>
+        <table>
+          <thead>
+            <tr><th>ブランド</th><th class="num">総言及</th><th class="num">SOV</th><th class="num">報道(比率)</th><th class="num">X / IG</th><th class="num">ポジ / ネガ</th></tr>
+          </thead>
+          <tbody id="compTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-evidence">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">06</span>根拠記事・SNS投稿ライブラリ＆Meltwater MCP活用例</h2>
+      <span class="sec-note">すべてMeltwater APIから取得した実在URL・実データ（計153件）</span>
+    </div>
+    <div class="card">
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-tag="teva">Teva全体</button>
+        <button class="filter-btn" data-tag="news">オンライン報道</button>
+        <button class="filter-btn" data-tag="social">SNS・生活者投稿</button>
+        <button class="filter-btn" data-tag="reember">ReEmber系</button>
+        <button class="filter-btn" data-tag="hurricane">Hurricane系</button>
+        <button class="filter-btn" data-tag="neogamma">NeoGamma</button>
+        <button class="filter-btn" data-tag="maryjane">メリージェーン</button>
+        <button class="filter-btn" data-tag="comp">競合（KEEN/SHAKA/Chaco）</button>
+      </div>
+      <div class="ev-grid" id="evGrid"></div>
+
+      <div style="margin-top:24px;">
+        <div class="card-title">Meltwater MCP × 生成AI（Claude / ChatGPT等）での実務プロンプト例</div>
+        <div class="card-sub">日々のレポート作成や春夏キャンペーンの振り返りを自然言語で即時実行できます</div>
+        <div class="prompt-grid">
+          <div class="prompt-card">
+            <div class="p-tag">PROMPT 01｜春夏サンダル シーン別反響分析</div>
+            <p>「直近30日間の日本のSNS・報道で、Tevaのハリケーン・オリジナルユニバーサルが『街履き・旅行・フェス・アウトドア』のどのシーンで語られているか集計し、好評ポイントとサイズ感の懸念点を要約して」</p>
+          </div>
+          <div class="prompt-card">
+            <div class="p-tag">PROMPT 02｜プレスリリース・編集記事のSNS波及チェック</div>
+            <p>「先週配信したTeva春夏新色のプレスリリース以降、Webニュース掲載数とInstagram/XでのUGC推移を日別で比較し、反響が大きかった記事・投稿トップ10をURL付きで一覧化して」</p>
+          </div>
+          <div class="prompt-card">
+            <div class="p-tag">PROMPT 03｜競合（KEEN / SHAKA）との定点ベンチマーク</div>
+            <p>「今月のTeva・KEEN・SHAKAの日本国内SOVと論調を比較し、他社で伸びているコラボやキャンペーン文脈、Tevaが勝っている報道テーマの差分を3点でまとめて」</p>
+          </div>
+          <div class="prompt-card">
+            <div class="p-tag">PROMPT 04｜次期クリエイティブ・訴求コピー抽出</div>
+            <p>「TevaのReEmber Campやメリージェーンに関するポジティブ投稿から、生活者が実際に使っている『履き心地・コーデ表現』の言い回しを抽出し、春夏LPやSNS広告のコピー案を5本作成して」</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Meltwater MCP 実測レポート｜対象：Teva Japan（デッカーズジャパン合同会社様）｜集計期間：2026-09-27〜2026-12-25 JST</div>
+  <div>※製薬（テバ製薬・武田テバ）・ゲーム・食品・他ブランド記事を除外した独自Boolean条件による参考集計値です</div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">根拠記事・投稿</div>
+      <button class="modal-close" onclick="closeModal()">閉じる (Esc)</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"period":"2026年9月27日〜12月25日（90日間・JST）","summary":{"total":785,"reach":3127188891,"news":239,"newsPct":30.4,"newsReach":3112182276,"newsPos":31,"newsNeg":0,"social":546,"socialPct":69.6,"pos":112,"posPct":14.3,"neu":664,"neuPct":84.6,"neg":9,"negPct":1.1},"daily":[{"date":"2026-09-27","total":14,"news":6,"social":8},{"date":"2026-09-28","total":18,"news":6,"social":12},{"date":"2026-09-29","total":17,"news":4,"social":13},{"date":"2026-09-30","total":20,"news":5,"social":15},{"date":"2026-10-01","total":8,"news":5,"social":3},{"date":"2026-10-02","total":18,"news":3,"social":15},{"date":"2026-10-03","total":16,"news":2,"social":14},{"date":"2026-10-04","total":10,"news":3,"social":7},{"date":"2026-10-05","total":7,"news":4,"social":3},{"date":"2026-10-06","total":12,"news":0,"social":12},{"date":"2026-10-07","total":5,"news":1,"social":4},{"date":"2026-10-08","total":18,"news":6,"social":12},{"date":"2026-10-09","total":13,"news":3,"social":10},{"date":"2026-10-10","total":10,"news":3,"social":7},{"date":"2026-10-11","total":16,"news":7,"social":9},{"date":"2026-10-12","total":5,"news":0,"social":5},{"date":"2026-10-13","total":9,"news":0,"social":9},{"date":"2026-10-14","total":3,"news":0,"social":3},{"date":"2026-10-15","total":3,"news":0,"social":3},{"date":"2026-10-16","total":15,"news":4,"social":11},{"date":"2026-10-17","total":5,"news":1,"social":4},{"date":"2026-10-18","total":2,"news":0,"social":2},{"date":"2026-10-19","total":5,"news":0,"social":5},{"date":"2026-10-20","total":30,"news":17,"social":13},{"date":"2026-10-21","total":22,"news":15,"social":7},{"date":"2026-10-22","total":10,"news":1,"social":9},{"date":"2026-10-23","total":11,"news":4,"social":7},{"date":"2026-10-24","total":3,"news":0,"social":3},{"date":"2026-10-25","total":7,"news":2,"social":5},{"date":"2026-10-26","total":11,"news":3,"social":8},{"date":"2026-10-27","total":2,"news":2,"social":0},{"date":"2026-10-28","total":7,"news":2,"social":5},{"date":"2026-10-29","total":7,"news":0,"social":7},{"date":"2026-10-30","total":44,"news":27,"social":17},{"date":"2026-10-31","total":6,"news":4,"social":2},{"date":"2026-11-01","total":6,"news":4,"social":2},{"date":"2026-11-02","total":13,"news":5,"social":8},{"date":"2026-11-03","total":7,"news":2,"social":5},{"date":"2026-11-04","total":7,"news":3,"social":4},{"date":"2026-11-05","total":5,"news":1,"social":4},{"date":"2026-11-06","total":12,"news":4,"social":8},{"date":"2026-11-07","total":8,"news":4,"social":4},{"date":"2026-11-08","total":11,"news":3,"social":8},{"date":"2026-11-09","total":7,"news":4,"social":3},{"date":"2026-11-10","total":3,"news":3,"social":0},{"date":"2026-11-11","total":9,"news":1,"social":8},{"date":"2026-11-12","total":7,"news":5,"social":2},{"date":"2026-11-13","total":4,"news":1,"social":3},{"date":"2026-11-14","total":4,"news":2,"social":2},{"date":"2026-11-15","total":6,"news":1,"social":5},{"date":"2026-11-16","total":6,"news":3,"social":3},{"date":"2026-11-17","total":3,"news":2,"social":1},{"date":"2026-11-18","total":7,"news":1,"social":6},{"date":"2026-11-19","total":4,"news":2,"social":2},{"date":"2026-11-20","total":9,"news":2,"social":7},{"date":"2026-11-21","total":11,"news":1,"social":10},{"date":"2026-11-22","total":9,"news":4,"social":5},{"date":"2026-11-23","total":17,"news":4,"social":13},{"date":"2026-11-24","total":8,"news":3,"social":5},{"date":"2026-11-25","total":16,"news":5,"social":11},{"date":"2026-11-26","total":15,"news":7,"social":8},{"date":"2026-11-27","total":2,"news":0,"social":2},{"date":"2026-11-28","total":7,"news":5,"social":2},{"date":"2026-11-29","total":7,"news":3,"social":4},{"date":"2026-11-30","total":4,"news":1,"social":3},{"date":"2026-12-01","total":9,"news":2,"social":7},{"date":"2026-12-02","total":3,"news":2,"social":1},{"date":"2026-12-03","total":6,"news":1,"social":5},{"date":"2026-12-04","total":2,"news":0,"social":2},{"date":"2026-12-05","total":3,"news":0,"social":3},{"date":"2026-12-06","total":5,"news":2,"social":3},{"date":"2026-12-07","total":6,"news":0,"social":6},{"date":"2026-12-08","total":0,"news":0,"social":0},{"date":"2026-12-09","total":11,"news":0,"social":11},{"date":"2026-12-10","total":3,"news":0,"social":3},{"date":"2026-12-11","total":11,"news":0,"social":11},{"date":"2026-12-12","total":9,"news":0,"social":9},{"date":"2026-12-13","total":9,"news":0,"social":9},{"date":"2026-12-14","total":10,"news":1,"social":9},{"date":"2026-12-15","total":2,"news":0,"social":2},{"date":"2026-12-16","total":11,"news":1,"social":10},{"date":"2026-12-17","total":1,"news":1,"social":0},{"date":"2026-12-18","total":6,"news":0,"social":6},{"date":"2026-12-19","total":7,"news":0,"social":7},{"date":"2026-12-20","total":0,"news":0,"social":0},{"date":"2026-12-21","total":10,"news":0,"social":10},{"date":"2026-12-22","total":8,"news":1,"social":7},{"date":"2026-12-23","total":0,"news":0,"social":0},{"date":"2026-12-24","total":8,"news":0,"social":8},{"date":"2026-12-25","total":2,"news":2,"social":0}],"platforms":[{"name":"オンライン報道","count":239,"reach":3112182276,"tag":"news","color":"#0f766e"},{"name":"Bluesky","count":223,"reach":18820,"tag":"social","color":"#0284c7"},{"name":"X (Twitter)","count":219,"reach":3541933,"tag":"social","color":"#1e293b"},{"name":"Instagram","count":52,"reach":10492781,"tag":"social","color":"#db2777"},{"name":"Pinterest","count":27,"reach":2768,"tag":"social","color":"#dc2626"},{"name":"YouTube","count":11,"reach":25936,"tag":"social","color":"#ea580c"},{"name":"掲示板・ブログ・他","count":14,"reach":950313,"tag":"social","color":"#64748b"}],"products":[{"key":"reember","name":"ReEmber / モック・スリッポン系","count":159,"pos":53,"neu":106,"neg":0,"posPct":33.3,"note":"秋冬定番「ReEmber Camp」がホリデーギフト・街履き・キャンプの3文脈で最高評価（ネガティブ0件）"},{"key":"waterproof","name":"防水・GORE-TEX・トレイル／ブーツ系","count":119,"pos":7,"neu":111,"neg":1,"posPct":5.9,"note":"「Hurricane Trailsetter GTX」を中心に雨天・平地対応の高機能モデルとして報道拡大"},{"key":"hurricane","name":"Hurricane（ハリケーン系）","count":87,"pos":14,"neu":73,"neg":0,"posPct":16.1,"note":"夏の定番サンダル想起に加え、GORE-TEX搭載の新作トレイルモデルが通年ブランド化を牽引"},{"key":"maryjane","name":"Mary Jane（メリージェーン新作）","count":52,"pos":1,"neu":51,"neg":0,"posPct":1.9,"note":"「スニーカー感覚」「冬は靴下合わせ」でYahoo!ニュース・スタイリスト紹介が集中"},{"key":"neogamma","name":"NeoGamma LTR（復刻スニーカー）","count":45,"pos":5,"neu":40,"neg":0,"posPct":11.1,"note":"2000年代復刻×ブラウンカラーで「Teva＝サンダルだけではない」新認知を開拓"},{"key":"ss_sandal","name":"Original Universal / Midform系","count":16,"pos":2,"neu":14,"neg":0,"posPct":12.5,"note":"秋冬オフシーズンでも根強い定番指名。春夏商戦（SS）立ち上げ時の基幹シリーズ"}],"themes":[{"key":"ss_sandal","name":"春夏サンダル・スポサン自然想起","count":549,"sharePct":69.9,"pos":56,"posPct":10.2,"neg":9,"desc":"秋冬期であっても全体の約7割がサンダル文脈と結びついて語られる圧倒的なカテゴリー資産。"},{"key":"fashion","name":"街履き・ファッションコーデ","count":257,"sharePct":32.7,"pos":44,"posPct":17.1,"neg":1,"desc":"「靴下合わせ」「ブラウンカラー」「オフィス〜街歩き」など都市生活でのスタイリング提案が好調。"},{"key":"outdoor","name":"アウトドア・キャンプ・旅行","count":257,"sharePct":32.7,"pos":53,"posPct":20.6,"neg":0,"desc":"「冬キャンプのセカンドシューズ」「軽井沢・旅行の持ち物」など実用シーンでの高評価（ネガ0件）。"},{"key":"gift","name":"ギフト・購入・定番評価","count":245,"sharePct":31.2,"pos":36,"posPct":14.7,"neg":0,"desc":"ホリデーギフト訴求や「2026年買ってよかったもの」「家族でお揃い」など購買推奨ボイスが安定。"},{"key":"comfort","name":"履き心地・機能性（2WAY・撥水）","count":238,"sharePct":30.3,"pos":56,"posPct":23.5,"neg":0,"desc":"かかとを踏める2WAY着脱、疲れにくさ、暖かさ、撥水・GORE-TEX性能への満足度が全テーマ中トップ。"}],"competitors":[{"key":"keen","name":"KEEN","total":3448,"sov":55.4,"news":950,"newsPct":27.6,"social":2498,"x":1626,"ig":371,"posPct":25.8,"negPct":2.1},{"key":"shaka","name":"SHAKA","total":1798,"sov":28.9,"news":144,"newsPct":8,"social":1654,"x":1437,"ig":125,"posPct":18.2,"negPct":0.3},{"key":"teva","name":"Teva","total":785,"sov":12.6,"news":239,"newsPct":30.4,"social":546,"x":219,"ig":52,"posPct":14.3,"negPct":1.1},{"key":"chaco","name":"Chaco","total":188,"sov":3,"news":13,"newsPct":6.9,"social":175,"x":111,"ig":37,"posPct":52.1,"negPct":1.6}],"docs":[{"id":"doc_21","date":"2026-12-25","platform":"オンライン報道","source":"Shoesmaster","title":"Teva New Model “NeoGamma LTG” Selling well","snippet":"via SHOES MASTER Vol.46 280-281_page CLOSE UP “BRAND” NEW ITEMS Photo: Masataka Nakada(CLOCK) Text: Fumihito Kouzu 本誌秋冬号で掲載した テバのニューモデル、 ネオガンマ LTRが好調なセールスを記録。 只今絶賛発売中。 NeoGamma LTG Black, Br…","url":"https://www.shoesmaster.jp/news/2026/12/teva-new-model-neogamma-ltg-selling-well.html","sentiment":"positive","reach":1223,"tags":["teva","news","neogamma","comfort"]},{"id":"doc_25","date":"2026-12-25","platform":"オンライン報道","source":"Shoesmaster","title":"Teva “ReEmber Camp” Selling well","snippet":"via SHOES MASTER Vol.46 280-281_page CLOSE UP “BRAND” NEW ITEMS Photo: Masataka Nakada(CLOCK) Text: Fumihito Kouzu テバでもうひとつ。 昨年の登場以来、 好セールスを記録している リエンバー キャンプも只今絶賛発売中。 （サイズによってはソールドアウト） ReEmb…","url":"https://www.shoesmaster.jp/news/2026/12/teva-reember-camp-selling-well.html","sentiment":"neutral","reach":1223,"tags":["teva","news","reember","comfort","outdoor"]},{"id":"doc_124","date":"2026-12-25","platform":"オンライン報道","source":"TRILL","title":"1枚あると頼れる【白タートルネックの着まわしコーデ3選】 菊池亜希子さんの大人の重ね着術","snippet":"リンネル 冬の重ね着に一枚あると頼れる、白のタートルネック。 ニットやベスト、アウターのインナーに合わせるだけで、顔まわりが明るくなり、ほどよい抜け感も生まれます。菊池亜希子さんが提案する、いつもの冬服を新鮮に楽しむ着まわしスタイルをご紹介します。 着まわすのはこの一着 リンネル 折り返さず、すっきりと着られる首もとがポイント。¥33,000／オダカ（エスアンドティ） STYL…","url":"https://trilltrill.jp/articles/5278968","sentiment":"neutral","reach":21760132,"tags":["comp","keen"]},{"id":"doc_126","date":"2026-12-25","platform":"オンライン報道","source":"TRILL","title":"smart2月号が付録の域完全に超えてる！大容量で高機能！SHAKAの高見えボストンバッグ","snippet":"『smart』2月号の雑誌付録をチェック！今回のスペシャルアイテムは、大人気ブランド「SHAKA」のボストンバッグが付いてきます。1泊旅行も余裕のビッグサイズに、便利な3ポケット＆カラビナ付きで機能性も抜群です。2,000円以下でゲットできるとは思えない注目アイテムを、michill編集部がご紹介します。 12月24日発売 SHAKA ビッグボストンバッグ michill 『s…","url":"https://trilltrill.jp/articles/5285223","sentiment":"neutral","reach":21760132,"tags":["comp","shaka"]},{"id":"doc_59","date":"2026-12-24","platform":"YouTube","source":"GEN | 旅と持ち物","title":"2026年、買ってよかったもの13選！","snippet":"2026年、買ってよかったもの13選！今年はあまりモノを増やさず、本当に必要なものだけを選んで暮らしていました。そんな中でも、実際に使ってみて「これは買ってよかった！」と心から思えるアイテムをご紹介します。 21Lのバックパック「ABLE CARRY Daily Plus」から、5,000円台で買えるカシオロワイヤル、DJI Osmo Pocket 4P、ワークマンの防寒アイテ…","url":"https://www.youtube.com/watch?v=ljX7KVxuA8o","sentiment":"neutral","reach":951,"tags":["teva","social","waterproof","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_63","date":"2026-12-24","platform":"X (Twitter)","source":"🍀50%以上OFFセール速報🍀","title":"🍀 Teva ｜ 💴 ¥9,460 → 実質 ¥3,190（66%OFF）🍀 ⭐ ポイント：1%（32pt） 💰 実質価格：¥3,190…","snippet":"🍀 Teva ｜ 💴 ¥9,460 → 実質 ¥3,190（66%OFF）🍀 ⭐ ポイント：1%（32pt） 💰 実質価格：¥3,190 https://t.co/yf2APXBh0e #PR #セール #Teva #サンダル #スポーツ","url":"https://x.com/sale_select_jp/status/2135916084297605462","sentiment":"neutral","reach":83,"tags":["teva","social","ss_sandal"]},{"id":"doc_65","date":"2026-12-24","platform":"Bluesky","source":"🍀50%以上OFFセール速報🍀","title":"🍀 Teva ｜ 💴 ¥12,100 → ¥3,905（68%OFF）🍀 📏 サイズ：22.0 cm 💰 現在価格：¥3,905 ht…","snippet":"🍀 Teva ｜ 💴 ¥12,100 → ¥3,905（68%OFF）🍀 📏 サイズ：22.0 cm 💰 現在価格：¥3,905 https://www.amazon.co.jp/dp/B0C7K4HHTT?th=1&psc=1&tag=saleselect50o-b-22 #PR #セール #Teva #サンダル #スポーツ","url":"https://bsky.app/profile/sale-select-jp.bsky.social/post/3n5exljnbwn22","sentiment":"neutral","reach":79,"tags":["teva","social","ss_sandal"]},{"id":"doc_66","date":"2026-12-24","platform":"Bluesky","source":"🍀50%以上OFFセール速報🍀","title":"🍀 Teva ｜ 💴 ¥17,600 → 実質 ¥5,390（69%OFF）🍀 ⭐ ポイント：1%（54pt） 💰 実質価格：¥5,39…","snippet":"🍀 Teva ｜ 💴 ¥17,600 → 実質 ¥5,390（69%OFF）🍀 ⭐ ポイント：1%（54pt） 💰 実質価格：¥5,390 https://www.amazon.co.jp/dp/B0B34F4Z5Y?th=1&psc=1&tag=saleselect50o-b-22 #PR #セール #Teva #サンダル #スポーツ","url":"https://bsky.app/profile/sale-select-jp.bsky.social/post/3n5exu2hawv2y","sentiment":"neutral","reach":79,"tags":["teva","social","ss_sandal"]},{"id":"doc_67","date":"2026-12-24","platform":"Bluesky","source":"🍀50%以上OFFセール速報🍀","title":"🍀 Teva ｜ 💴 ¥9,460 → 実質 ¥3,190（66%OFF）🍀 ⭐ ポイント：1%（32pt） 💰 実質価格：¥3,190…","snippet":"🍀 Teva ｜ 💴 ¥9,460 → 実質 ¥3,190（66%OFF）🍀 ⭐ ポイント：1%（32pt） 💰 実質価格：¥3,190 https://www.amazon.co.jp/dp/B0C7K8RFPK?th=1&psc=1&tag=saleselect50o-b-22 #PR #セール #Teva #サンダル #スポーツ","url":"https://bsky.app/profile/sale-select-jp.bsky.social/post/3n5extoyydn2v","sentiment":"neutral","reach":79,"tags":["teva","social","ss_sandal"]},{"id":"doc_68","date":"2026-12-24","platform":"Bluesky","source":"🍀50%以上OFFセール速報🍀","title":"⚠️ 残り1点！ 🍀 Teva ｜ 💴 ¥6,380 → ¥1,980（69%OFF）🍀 📏 サイズ：13.0 cm D 💰 現在価格…","snippet":"⚠️ 残り1点！ 🍀 Teva ｜ 💴 ¥6,380 → ¥1,980（69%OFF）🍀 📏 サイズ：13.0 cm D 💰 現在価格：¥1,980 https://www.amazon.co.jp/dp/B0B34HJMPK?th=1&psc=1&tag=saleselect50o-b-22 #PR #セール #Teva #サンダル #スポーツ","url":"https://bsky.app/profile/sale-select-jp.bsky.social/post/3n5exydwr6b2p","sentiment":"neutral","reach":79,"tags":["teva","social","ss_sandal"]},{"id":"doc_69","date":"2026-12-24","platform":"Bluesky","source":"🍀50%以上OFFセール速報🍀","title":"🍀 Teva ｜ 💴 ¥6,380 → ¥1,980（69%OFF）🍀 💰 現在価格：¥1,980 https://www.amazon…","snippet":"🍀 Teva ｜ 💴 ¥6,380 → ¥1,980（69%OFF）🍀 💰 現在価格：¥1,980 https://www.amazon.co.jp/dp/B0B34HJMPK?th=1&psc=1&tag=saleselect50o-b-22 #PR #セール #Teva #サンダル #スポーツ","url":"https://bsky.app/profile/sale-select-jp.bsky.social/post/3n5exiskivt2v","sentiment":"neutral","reach":79,"tags":["teva","social","ss_sandal"]},{"id":"doc_111","date":"2026-12-24","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"あなたのシューズに、次の一歩を。シューズの循環を促進する「RE.KEEN」でエンドユーザーという概念が消える!?","snippet":"終わりなき廃棄物削減への挑戦 KEEN（キーン）がシューズに新たな価値を生み出す循環型プログラム「RE.KEEN（リ・キーン）」をスタートさせました。 注目イベントの全貌を一気に見る “Consciously Created:地球と人にやさしいツクリカタ”の理念のもと、廃棄物の再利用、エシカルな素材調達、PFAS-Freeの徹底、長持ちするシューズの製造など、環境に配慮したもの…","url":"https://news.yahoo.co.jp/articles/7d286a74b05f7e638d00865f9ba9646c374203fd","sentiment":"neutral","reach":121048735,"tags":["comp","keen"]},{"id":"doc_131","date":"2026-12-24","platform":"オンライン報道","source":"ROCKET NEWS 24","title":"【1本46円】サンガリアの炭酸水（500ml）24本セットが1564円 → 1101円 / Amazonタイムセール","snippet":"毎日お得な タイムセール を開催している Amazon 。飲料・アパレル・食品など、さまざまなカテゴリーのアイテムを特別価格で手に入れるチャンスだ。 さて本日は、 サンガリア の 炭酸水（500ml） 24本セットをピックアップ！ いまなら 1本あたり46円 と超お買い得である。気になる人はぜひチェックしてみてくれ。 そのほかにも「これは！」と思う掘り出し物を厳選してご紹介。そ…","url":"https://rocketnews24.com/2026/12/24/2885675/","sentiment":"neutral","reach":2505240,"tags":["comp","shaka"]},{"id":"doc_139","date":"2026-12-24","platform":"X (Twitter)","source":"TREASURE JAPAN OFFICIAL","title":"RT @smart_twjp: ／ 「smart」2月号 本日発売‼️ ＼ 最新号の表紙にはTREASUREから、YOSHIさん、ASAHIさん…","snippet":"RT @smart_twjp: ／ 「smart」2月号 本日発売‼️ ＼ 最新号の表紙にはTREASUREから、YOSHIさん、ASAHIさん、HARUTOさんが登場！ 特別付録のSHAKA ビッグボストンバッグは、年末年始の帰省や小旅行のお供にもピッタリです。 全国の書店、コンビニ、オンライン書店でお求めください！ 🔽詳細はコチラから🔽 https://t.co/fgo…","url":"https://x.com/yg_treasure_jp/status/2136025833777344688","sentiment":"neutral","reach":594213,"tags":["comp","shaka"]},{"id":"doc_146","date":"2026-12-24","platform":"Instagram","source":"wacochaco","title":"🎀 HIME × CHACO NEW YEAR SPECIAL SET 🎀 新しい一年のはじまりに、 お気に入りのリボンアクセサリーを♡ 姫…","snippet":"🎀 HIME × CHACO NEW YEAR SPECIAL SET 🎀 新しい一年のはじまりに、 お気に入りのリボンアクセサリーを♡ 姫さんとのコラボアイテムから、 新春だけの特別なペアセットが登場します！ 今回は8cm・15cm・25cmの3サイズ。 それぞれ2点セットで、通常価格よりもお得にお迎えいただけます♡ 🎀 NEW YEAR SPECIAL PRICE ・…","url":"https://www.instagram.com/p/DhVC5R1GuM_/","sentiment":"positive","reach":20353,"tags":["comp","chaco"]},{"id":"doc_112","date":"2026-12-23","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"「履きやすくてかわいいのでお気に入り」ニューバランスの“定番”スニーカーが高評価。「長く歩いても疲れにくい」「いろいろな服に合わせやすい」","snippet":"快適な履き心地と、クラシックなものから最新トレンドを取り入れたものまでデザイン性の高さも人気のニューバランス（new balance）のスニーカー。今回は、定番モデルとして男女問わず幅広く支持されている一足「574」を紹介します。 ●ニューバランス 574 ニューバランスの「574」は、1980年代に誕生したオフロード用ランニングシューズを受け継ぐ、ブランドを代表する定番スニー…","url":"https://news.yahoo.co.jp/articles/111b2a0d12b2a68ff09f18f284cc28eefaae95cb","sentiment":"positive","reach":121048735,"tags":["comp","keen"]},{"id":"doc_114","date":"2026-12-23","platform":"ブログ","source":"ブログ","title":"킨 하우저3 여성 슬라이드 겨울 퍼 로우컷슬리퍼 1032609 카키 셰르파 옐로우 일본판","snippet":"KEEN キーン レディース ハウザースリースライド HOWSER III SLIDE スニーカー スリッポン ローカット 歩きやすい イエロー 黄色 KEEN 킨 레이디스 하우저 쓰리 슬라이드 HOWSER III SLIDE 스니커즈 슬립온 로우 컷 걷기 쉬운 옐로우 (카키 쉐르파) 릴랙스 슈즈의 진화형. 편안하고 따뜻하며 옷과도 잘 어울려 언제나 여유로…","url":"https://blog.naver.com/dylansmall/224528799769?fromRss=true&trackingCode=rss","sentiment":"neutral","reach":37968809,"tags":["comp","keen"]},{"id":"doc_28","date":"2026-12-22","platform":"X (Twitter)","source":"ゆえ@お得情報","title":"QT @underdog_yue: #ad 楽天市場 広告 購入してたtevaのスリッポン届きました🥰 https://t.co/cqzEqj…","snippet":"QT @underdog_yue: #ad 楽天市場 広告 購入してたtevaのスリッポン届きました🥰 https://t.co/cqzEqjXf5J ↑ これです、これです。 嬉しい誤算！！！ オレンジ色かな？って思ってたらキャメルぽい色味でした🥹💕 めちゃくちゃ可愛いし、履き心地最高 さすがteva crocsの出番が減りそうだ🤣w https://t.co/ftV…","url":"https://x.com/underdog_yue/status/2135224631246434523","sentiment":"positive","reach":11621,"tags":["teva","social","reember","comfort"]},{"id":"doc_113","date":"2026-12-22","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"「おろしたてで丸一日歩いても本当に楽」 “靴紐なしでサッと履けるKEENの防水スエード調スニーカー”が高評価「立ったまま履けて楽」「オフィスカジュアルにも使える」","snippet":"キーンの「TTS MOC WP」は、靴ひものない手軽なスリッポン仕様と防水機能を兼ね備えたモックシューズです。 今回は、そんな人気シューズの魅力と実際の購入者の声、おすすめポイントを紹介します！ ●キーン「TTS MOC WP」とは キーンの「TTS MOC WP」は、アウトドアブランドならではの機能性と日常の服装になじむシンプルなデザインを両立した、防水仕様のスリッポンシュー…","url":"https://news.yahoo.co.jp/articles/b0c4660800ae8d38d8eb49f3d16f6f108d81360d","sentiment":"neutral","reach":121048735,"tags":["comp","keen"]},{"id":"doc_115","date":"2026-12-22","platform":"オンライン報道","source":"ITmediaビジネスオンライン","title":"「おろしたてで丸一日歩いても本当に楽」 “靴紐なしでサッと履けるKEENの防水スエード調スニーカー”が高評価「かかと部・甲部の痛みゼロ」「オフィスカジュアルにも使える」","snippet":"画像：amazon.co.jp キーンの「TTS MOC WP」は、靴ひものない手軽なスリッポン仕様と防水機能を兼ね備えたモックシューズです。 今回は、そんな人気シューズの魅力と実際の購入者の声、おすすめポイントを紹介します！ [KEEN] [キーン] スニーカー TTS MOC WP メンズ BLACK/BLACK 27.0 cm ￥18,700 2026/12/22 16:…","url":"https://nlab.itmedia.co.jp/research/articles/4161680/","sentiment":"neutral","reach":23496506,"tags":["comp","keen"]},{"id":"doc_117","date":"2026-12-22","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"《機能性スニーカー》で、50代の冬を快適に「雨雪でもアクティブに動ける」「疲れにくい」","snippet":"【New Balance】M2002RX 雨や雪の日の通勤やお出かけには、水の浸入を抑えながら快適に歩けるスニーカーがあると心強いですよね。黒以外の洗練されたカラーを選べば、重たくなりがちな冬のコーディネートにも軽やかさをプラスできます。今回はUSAGI ONLINE(ウサギオンライン)から、編集部がセレクトした、50代の大人女子におすすめのスニーカーを紹介します。 ※身体のお…","url":"https://article.yahoo.co.jp/detail/b23b1328b486ea9398349d806b8254ae7876c29c","sentiment":"neutral","reach":121048735,"tags":["comp","keen"]},{"id":"doc_128","date":"2026-12-22","platform":"オンライン報道","source":"ファッションプレス","title":"シャカ、ブラウン×カーキの“厚底”モカシンブーツやタッセル付きミュール","snippet":"シャカ (SHAKA)から、2026年秋冬のブラウンシューズコレクションが登場。 深みブラウンのモカシンシューズや厚底ブーツ モックミュールタッセルスウェード 18,920円、チェルシーブーティーエヴォルチャンキー 14,960円、トレックチェルシーLE AT 20,900円、トレイルチロルモックEX 19,910円、ジップモカシンブーティーEX 20,900円 シャカが202…","url":"https://www.fashion-press.net/news/154982","sentiment":"neutral","reach":4072680,"tags":["comp","shaka"]},{"id":"doc_136","date":"2026-12-22","platform":"X (Twitter)","source":"Fashion Press","title":"シャカ、ブラウン×カーキの“厚底”サイドゴアブーツやタッセル付きミュール - https://t.co/pPZwqucMnE https://t…","snippet":"シャカ、ブラウン×カーキの“厚底”サイドゴアブーツやタッセル付きミュール - https://t.co/pPZwqucMnE https://t.co/hwwrIdBmys","url":"https://x.com/fashionpressnet/status/2135389923738075196","sentiment":"neutral","reach":3388684,"tags":["comp","shaka"]},{"id":"doc_148","date":"2026-12-22","platform":"Instagram","source":"lafarfa_jp","title":"🌼⌇おさむ&ごりちゃん×アクセサリーブランド『CHACO』コラボアクセサリー発売 i_am_osamu gori_riiin ﹉﹉﹉﹉﹉﹉﹉﹉…","snippet":"🌼⌇おさむ&ごりちゃん×アクセサリーブランド『CHACO』コラボアクセサリー発売 i_am_osamu gori_riiin ﹉﹉﹉﹉﹉﹉﹉﹉﹉﹉﹉ <販売期間> 12/22（火）21:00〜12/28（月）23:59まで🏃‍♀️💓 お見逃しなく！！ ⁡ ハッピーマインドなモノづくりが 大人気のアクセサリーブランド 「CHACO」 wacochaco と おさむ＆ごりちゃ…","url":"https://www.instagram.com/p/DhPrmbEnwMZ/","sentiment":"neutral","reach":19261,"tags":["comp","chaco"]},{"id":"doc_142","date":"2026-12-21","platform":"オンライン報道","source":"Mi-Mollet","title":"「チェック柄ジャケット」「キルトスカート」大人のトラッドを今っぽく着こなすコツは？","snippet":"パリ在住歴30年を越え、スタイリスト、コーディネーター、そして 「ルレアッシュ」 のブランドディレクターとしても活躍される“チャコさん”こと鈴木ひろこさんのおしゃれ連載。今季は“トラッドスタイル”が気分、というチャコさんに最新スタイルを披露していただきました。 「チェック柄ジャケット」はスニーカーで少し崩して着るのが気分です 「今季はトラッドなアイテムが気になっています。秋冬の…","url":"https://mi-mollet.com/articles/-/62346","sentiment":"positive","reach":2005717,"tags":["comp","chaco"]},{"id":"doc_38","date":"2026-12-20","platform":"X (Twitter)","source":"登山・キャンプ・アウトドア激安他情報","title":"65%オフクーポン再開!! 12/24 1:59迄 女性用 #防寒ブーツ 主力モデル KAMIK モーメンタム3 24/26cm 更に大幅値下げ…","snippet":"65%オフクーポン再開!! 12/24 1:59迄 女性用 #防寒ブーツ 主力モデル KAMIK モーメンタム3 24/26cm 更に大幅値下げし30%オフからで衝撃の5565円!!!! https://t.co/Vo4DeA4i0u 大定番サンダル TEVA ハリケーンXLT 23/25cm 2097円送料無料!!!!～→→https://t.co/S0DjY3bY16 ht…","url":"https://x.com/balearicker/status/2134798908434141597","sentiment":"neutral","reach":1830,"tags":["teva","social","hurricane","waterproof","gift","ss_sandal"]},{"id":"doc_123","date":"2026-12-20","platform":"ブログ","source":"ブログ","title":"킨 하우저2 여성 슬라이드 겨울 퍼 로우컷슬리퍼 1029731 버치 커리 일본판","snippet":"KEEN キーン レディース HOWSER II ハウザー ツー スニーカー 靴 スリッポン アウトドア キャンプ シンプル カジュアル ホワイト 白 KEEN 킨 레이디스 HOWSER II 하우저 투 스니커즈 슬립온 아웃도어 캠프 심플 캐주얼 화이트 릴랙스 슈즈의 진화형. 편안하고 따뜻하며 옷과도 잘 어울려 언제나 여유로운 흐름을 선사하는, 지구와 함께…","url":"https://blog.naver.com/dylansmall/224524554082?fromRss=true&trackingCode=rss","sentiment":"neutral","reach":37968809,"tags":["comp","keen"]},{"id":"doc_125","date":"2026-12-20","platform":"ブログ","source":"ブログ","title":"킨 하우저3 여성 슬라이드 겨울 퍼 로우컷슬리퍼 1032610 카메오 로즈 셰르파 일본판","snippet":"KEEN キーン レディース ハウザー スリー スライド HOWSER III SLIDE スニーカー スリッポン ローカット 歩きやすい ベージュ KEEN 킨 레이디스 하우저 쓰리 슬라이드 HOWSER III SLIDE 스니커즈 슬립온 로우 컷 걷기 쉬운 핑크 (카메오 로즈 셰르파) 릴랙스 슈즈의 진화형. 편안하고 따뜻하며 옷과도 잘 어울려 언제나 여…","url":"https://blog.naver.com/dylansmall/224524571750?fromRss=true&trackingCode=rss","sentiment":"neutral","reach":37968809,"tags":["comp","keen"]},{"id":"doc_62","date":"2026-12-19","platform":"X (Twitter)","source":"ミミ〜5000万サイドFIRE自閉症児育児〜","title":"・TEVA サンダル25cm2447円！ ・カリウマ スニーカー22cm697円！ 急ぎ！スニーカー697円から！TEVAサンダル25cm244…","snippet":"・TEVA サンダル25cm2447円！ ・カリウマ スニーカー22cm697円！ 急ぎ！スニーカー697円から！TEVAサンダル25cm2447円！ | 人生後半どう生きる？〜アラフォー夫婦早期リタイア生活〜 https://t.co/o1ehzu7FOv #Amebaブログ #Rakuten PR #スニーカー","url":"https://x.com/WgFzKUTauS12305/status/2134268208198889921","sentiment":"neutral","reach":534,"tags":["teva","social","ss_sandal"]},{"id":"doc_118","date":"2026-12-19","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"【革靴みたいな大人のキーン】名作「ユニーク」が冬仕様に進化。レザーをまとった新作チャッカブーツが買い","snippet":"2本のコードを編み上げたアッパーが特徴の、「KEEN（キーン）」を象徴するシューズ「UNEEK（ユニーク）」。その個性的なデザインを冬の着こなしにも取り入れられる一足が登場した。チャッカブーツの要素を取り入れた新作「UNEEK Chukka WK（ユニーク チャッカ ダブルケー）」だ。 アッパーには、2.5mmのラウンドポリエステルコードと、環境に配慮したレザー・ワーキング・グ…","url":"https://news.yahoo.co.jp/articles/fc9e47e5945abd63d5a74d4a3f6097e1bd9c63f9","sentiment":"neutral","reach":121048735,"tags":["comp","keen"]},{"id":"doc_127","date":"2026-12-19","platform":"オンライン報道","source":"smt.docomo.ne.jp","title":"1足で最大6通りに姿を変える！シャカ公式限定の冬モック「モックミュールイシトゥーパ」が登場。雪着想の白ビーズ×日本製タッセルに注目","snippet":"1足で最大6通りに姿を変える！シャカ公式限定の冬モック「モックミュールイシトゥーパ」が登場。雪着想の白ビーズ×日本製タッセルに注目の画像一覧 フットウェアブランドのシャカが、人気モデルをベースにした公式限定カスタムモデル「モックミュールイシトゥーパ」（24,970円・2色展開）をローンチし、現在発売中だ。タッセルやバックストラップを組み替えることで、1足で最大6パターンもの表情…","url":"https://topics.smt.docomo.ne.jp/article/monomax/trend/monomax-376207","sentiment":"neutral","reach":23248518,"tags":["comp","shaka"]},{"id":"doc_121","date":"2026-12-18","platform":"オンライン報道","source":"smt.docomo.ne.jp","title":"ロングセラー「JASPER」が防水仕様に進化！KEEN「JASPER II WP」が23％オフでオトク","snippet":"Amazonでは毎日タイムセールを開催中。家電やガジェットだけでなく、日用品や食品など、あらゆるジャンルの製品がセール価格で販売されています。 KEENは、「JASPER II WP」を23％オフの13,491円（税込）で販売中です。 [キーン] スニーカー JASPER II WP ジャスパー ツー ウォータープルーフ メンズ BLACK/RAVEN 27.0 cm KEEN…","url":"https://topics.smt.docomo.ne.jp/article/getnavi/trend/getnavi-https_getnavi.jp_p_1126052","sentiment":"neutral","reach":23248518,"tags":["comp","keen"]},{"id":"doc_4","date":"2026-12-17","platform":"オンライン報道","source":"Note","title":"冬キャンプの朝、すっと履いて外へ。大人のセカンドシューズ5選","snippet":"寝袋の外に足を出すと、まずはコーヒーが飲みたくなる。マグを持ってテント前の椅子まで出たところで、ひざ掛けを忘れたことに気づく。たった数歩でも、行き来のたびにブーツのひもを結ぶのは少し面倒です。 入口に履き替えの一足を置くなら、椅子までか、炊事場までか。そして、朝露で地面が濡れていないか。この三つを考えると、欲しい靴の形が見えてきます。 朝、どこまで歩く？ 乾いた前室から椅子へ：…","url":"https://note.com/sona_camp/n/nbd5df42c5b73","sentiment":"neutral","reach":58429815,"tags":["teva","news","reember","waterproof","comfort","fashion","outdoor","ss_sandal"]},{"id":"doc_116","date":"2026-12-17","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"「長時間歩いても疲れません」 KEEN（キーン）の“防水スニーカー”が大人気 「雨の外回りで一日歩いても染みない」「早く出会いたかった」「タフに使える素材感」","snippet":"KEEN（キーン）の“防水透湿スニーカー”は、雨の日やぬかるんだ道もストレスなく歩ける防水透湿スニーカー。アウトドアシーンだけでなく、日常使いもしやすいデザインが人気を集めています。 本記事では、そんな「ジャスパー 2 ウォータープルーフ」について紹介します。 ●「ジャスパー 2 ウォータープルーフ」とは？ KEEN（キーン）の「ジャスパー 2 ウォータープルーフ」は、ロングセ…","url":"https://news.yahoo.co.jp/articles/f2ad8cf56e8cab1d4ac054d81cd7230e6cddbfc0","sentiment":"neutral","reach":121048735,"tags":["comp","keen"]},{"id":"doc_129","date":"2026-12-17","platform":"オンライン報道","source":"Note","title":"足が大きくても、おしゃれはできる。100kgの僕が選ぶ40代の靴10選。【レザーシューズ・ブーツ編】","snippet":"足が大きくても、おしゃれはできる。100kgの僕が選ぶ40代の靴。【レザーシューズ・ブーツ編】 ※本記事には楽天アフィリエイト広告が含まれています。 身長175cm、体重100kg。 前回は、僕が40代の男性におすすめしたいスニーカーについて書いた。 ▼ 前回の記事はこちら 足が大きくても、おしゃれはできる。100kgの僕が選ぶ40代の靴。【スニーカー編】 今回は、レザーシュー…","url":"https://note.com/sane_raven259/n/n7a571a07fde7","sentiment":"neutral","reach":58429815,"tags":["comp","shaka"]},{"id":"doc_152","date":"2026-12-17","platform":"Instagram","source":"aandfcountry_shibuya","title":"👣いつもの一足を、もしもの備えに。 もし真夜中に地震が起きたら、あなたは裸足で逃げますか？ 阪神・淡路大震災を経験した私の友人から聞いたのは、…","snippet":"👣いつもの一足を、もしもの備えに。 もし真夜中に地震が起きたら、あなたは裸足で逃げますか？ 阪神・淡路大震災を経験した私の友人から聞いたのは、 想像以上に家の中が荒れ、足を怪我する危険があるということ⚠️ 寝る時は、落下物などに埋もれないよう、 枕元の手が届く場所に履き物を備えておくことも大切です。 ーーーーーーーーーーーーーーーーーーーーー ●CHACO｜ランブル ラゲット…","url":"https://www.instagram.com/reel/DhC7rpcPgdN/","sentiment":"neutral","reach":9985,"tags":["comp","chaco"]},{"id":"doc_86","date":"2026-12-16","platform":"X (Twitter)","source":"ゆか","title":"今年のベストバイは先月購入した「HOKA」のSkyward Laceless。履き心地最高！クッション性が高く自然に押し出されるように歩ける。内…","snippet":"今年のベストバイは先月購入した「HOKA」のSkyward Laceless。履き心地最高！クッション性が高く自然に押し出されるように歩ける。内側はほどよい柔らかさで痛みや圧迫感皆無。スタンスミスのベルクロとTevaのプラットフォーム以外にもノーストレスで履ける靴と出会えて嬉しい☆ https://t.co/czMthCiKDR","url":"https://x.com/yuka/status/2133081274034327931","sentiment":"positive","reach":6499,"tags":["teva","social","comfort"]},{"id":"doc_120","date":"2026-12-14","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"街でもアウトドアでも頼れる！キーン「ハイトレイル EXP ウォータープルーフ」を履いてみてレビュー","snippet":"アウトドアでも街中でも違和感なく履けるシューズが欲しい！ そんな思いで探していたところ、ピッタリだったのがキーンの防水シューズ。実際に購入し、雨の日の仕事や不整地で使ってみた。いいところも気になったところも、正直に紹介する。 街にもなじむ防水トレイルシューズ 今回紹介するのは、キーンのエクスプローラーモデル「ハイトレイル EXP ウォータープルーフ」。クッション性の高いソールと…","url":"https://news.yahoo.co.jp/articles/e7d1fcf99a75ee908e2cdc02f23e95cab0f0902d","sentiment":"neutral","reach":121048735,"tags":["comp","keen"]},{"id":"doc_145","date":"2026-12-14","platform":"オンライン報道","source":"Mi-Mollet","title":"パリで大人気の「Sézane」40～50代にも取り入れやすい、この冬おすすめのニットやパンツとは？【パリのチャコさん】","snippet":"パリ在住歴30年を越え、スタイリスト、コーディネーター、そして 「ルレアッシュ」 のブランドディレクターとしても活躍される“チャコさん”こと鈴木ひろこさんのおしゃれ連載。今回は、パリジェンヌにも愛される人気ブランド「Sézane（セザンヌ）」に注目。パリの一等地にオープンした期間限定ショップを訪れたチャコさんに、愛用アイテムや今季おすすめの着こなしを教えていただきました。 40…","url":"https://mi-mollet.com/articles/-/62456","sentiment":"positive","reach":2005717,"tags":["comp","chaco"]},{"id":"doc_34","date":"2026-12-13","platform":"X (Twitter)","source":"安いぞ!激安特価ニュース速報","title":"【65％OFF】リーボック ウィメンズ レディース シューズ 24.5㎝/テバ スポーツサンダル 23㎝ https://t.co/sEeaBD…","snippet":"【65％OFF】リーボック ウィメンズ レディース シューズ 24.5㎝/テバ スポーツサンダル 23㎝ https://t.co/sEeaBDKKBu ほか","url":"https://x.com/NewsYasuizo/status/2131917576758501513","sentiment":"neutral","reach":20947,"tags":["teva","social","ss_sandal"]},{"id":"doc_52","date":"2026-12-12","platform":"X (Twitter)","source":"ゆえ@お得情報","title":"#ad 楽天市場 広告 ごめ、昼間の65%OFFクーポン 🎫 https://t.co/fEGJxb1JF5 ……価格いじりましたか？？！！\ud83d…","snippet":"#ad 楽天市場 広告 ごめ、昼間の65%OFFクーポン 🎫 https://t.co/fEGJxb1JF5 ……価格いじりましたか？？！！😃 まずイチオシ tevaのサンダル 甲高幅広どんとこいのやつ https://t.co/XRkC6CiVWN 定価10780円 ▶︎ 2097円 送料無料 次に購入候補だったSKECHERS https://t.co/NJSbasUW…","url":"https://x.com/underdog_yue/status/2131715273615188376","sentiment":"neutral","reach":11526,"tags":["teva","social","ss_sandal"]},{"id":"doc_91","date":"2026-12-12","platform":"X (Twitter)","source":"登山・キャンプ・アウトドア激安他情報","title":"ネクサスポーツ楽天65%オフクーポン発行再開!!12/14 7:59迄 クーポンページ終了でゲリラクーポン化。当方リンクしたの以外は自力で探し出…","snippet":"ネクサスポーツ楽天65%オフクーポン発行再開!!12/14 7:59迄 クーポンページ終了でゲリラクーポン化。当方リンクしたの以外は自力で探し出すのみ TEVAサンダル女性用で多数発行→→https://t.co/S0DjY3bY16 ＊クーポン表示されない方は楽天ログイン状態で再確認を https://t.co/AOIDE5vVl5","url":"https://x.com/balearicker/status/2131539780299362514","sentiment":"neutral","reach":1456,"tags":["teva","social","ss_sandal"]},{"id":"doc_119","date":"2026-12-12","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"KEENの“防水スニーカー”が「雨の日のタイルでも滑らない」「多少の雪でも濡れない」と好評","snippet":"雨や雪の日の外出は、足元が濡れるのが気になるもの。かといって長靴では歩きにくく、普段の服にも合わせにくいと感じる人もいるのではないでしょうか。KEEN（キーン）の「ジャスパー ツー ウォータープルーフ」は、ロングセラーのアウトドアスニーカーを防水仕様にアップデートした一足。Amazonでは、防水性やデザインを評価する声が寄せられています。本記事では、KEENの「ジャスパー ツー…","url":"https://news.yahoo.co.jp/articles/288bcfe0e5bf687f2d6fd6143264f181ae4f35ac","sentiment":"neutral","reach":121048735,"tags":["comp","keen"]},{"id":"doc_122","date":"2026-12-12","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"レビュー218件で星4.6！KEENのもこもこスリッポン「ハウザー スリー スライド」1万1550円はかかとが脱げにくい作り","snippet":"長く履けるシューズと、環境に配慮したものづくりを掲げるKEEN（キーン）。「ウィメンズ ハウザー スリー スライド スリッポン」は、バンジーコードで履き口を調整できるクロッグデザインのスリッポンです。新色の「Khaki Sherpa」は、もこもことした質感が目を引くカーキの一足で、価格は1万1550円。今回は、公式オンラインストアのレビューの声や、暖かさと脱げにくさを支える作り…","url":"https://news.yahoo.co.jp/articles/2ae72c263ea90a8fc52c1c8bf2d27f5ed6075dc0","sentiment":"neutral","reach":121048735,"tags":["comp","keen"]},{"id":"doc_151","date":"2026-12-12","platform":"Instagram","source":"wacochaco","title":"SHIBATA SAKI × CHACO SPECIAL REEDITION 12/16 12:00 START！ しばちゃんとの復刻コラボが帰…","snippet":"SHIBATA SAKI × CHACO SPECIAL REEDITION 12/16 12:00 START！ しばちゃんとの復刻コラボが帰ってきます♡ これまでたくさんの再販希望のお声をいただき、今回特別に復刻販売が決定しました！ 以前ご好評いただいた懐かしいアイテムとの再会を、ぜひ楽しんでいただけたら嬉しいです♡ 【販売期間】 12/16（水）12:00 〜 12/18…","url":"https://www.instagram.com/p/Dg1_G38mp1H/","sentiment":"positive","reach":20307,"tags":["comp","chaco"]},{"id":"doc_47","date":"2026-12-09","platform":"Instagram","source":"tevajapan","title":"気軽に履けて、どこへでも。 グリップ力に優れたSpider Rubber®アウトソールと、 スムーズに脱ぎ履きができるスリッポンデザイン。 毎日…","snippet":"気軽に履けて、どこへでも。 グリップ力に優れたSpider Rubber®アウトソールと、 スムーズに脱ぎ履きができるスリッポンデザイン。 毎日のお出かけからライトアウトドアまで、 Hurricane Daybreaker Slip Onで足元を快適に。 #Teva #テバ","url":"https://www.instagram.com/p/DguGlktGOQN/","sentiment":"positive","reach":46778,"tags":["teva","social","reember","hurricane","outdoor"]},{"id":"doc_93","date":"2026-12-09","platform":"X (Twitter)","source":"Teva_JP","title":"気軽に履けて、どこへでも。 グリップ力に優れたSpider Rubber®アウトソールと、 スムーズに脱ぎ履きができるスリッポンデザイン。 毎日…","snippet":"気軽に履けて、どこへでも。 グリップ力に優れたSpider Rubber®アウトソールと、 スムーズに脱ぎ履きができるスリッポンデザイン。 毎日のお出かけからライトアウトドアまで、 Hurricane Daybreaker Slip Onで足元を快適に。 #Teva #テバ https://t.co/ZuNIArpUKI","url":"https://x.com/Teva_JP/status/2130588541487124829","sentiment":"positive","reach":4179,"tags":["teva","social","reember","hurricane","outdoor"]},{"id":"doc_130","date":"2026-12-09","platform":"オンライン報道","source":"オリコン - ORICON NEWS","title":"【emmi×SHAKA】本革ブーツでありながらスニーカーのような履き心地が魅力の「TREK SHORT CHELSEA」別注モデルが登場！＜12月10日(木)＞","snippet":"冬のコーディネートに優しい抜け感を演出するダークグレーとモカの2色展開 株式会社マッシュスタイルラボ(東京都千代田区/代表取締役社長 近藤広幸)が展開する、デイリーウェアおよびヨガウェアを手掛けるレディースブランド「emmi(エミ)」は12月10日(木)より「SHAKA(シャカ)」との別注モデルブーツ「TREK SHORT CHELSEA(トレックショートチェルシー)」をemm…","url":"https://beauty.oricon.co.jp/pressrelease/3126339/","sentiment":"neutral","reach":37566893,"tags":["comp","shaka"]},{"id":"doc_133","date":"2026-12-09","platform":"オンライン報道","source":"ライブドアニュース","title":"撥水レザーで天候を選ばない、スニーカーのように軽い別注ブーツ！emmi×SHAKA「TREK SHORT CHELSEA LE AT for emmi」","snippet":"写真拡大 (全7枚) 記事ポイント 撥水性のある本革「WATERPROOF LEATHER」を採用ATソールでスニーカーのような軽い履き心地ダークグレーとモカの2色展開 emmiが、SHAKAとの別注ブーツ「TREK SHORT CHELSEA LE AT for emmi」を2026年12月10日(木)に発売します。 撥水性を備えた本革とスニーカーのように軽いATソールを組み…","url":"https://news.livedoor.com/article/detail/33017810/","sentiment":"neutral","reach":8656898,"tags":["comp","shaka"]},{"id":"doc_137","date":"2026-12-09","platform":"オンライン報道","source":"ファッションプレス","title":"エミ×シャカの限定サイドゴアブーツ、撥水リアルレザーに厚底グリップソール","snippet":"エミ (emmi)から、 シャカ (SHAKA)の限定ウィメンズブーツ「トレックショートチェルシー(TREK SHORT CHELSEA)」が登場。2026年12月10日(木)より、全国のエミ直営店にて発売される。 マットなレザーに凹凸の深いボリュームソール エミ×シャカ トレックショートチェルシー LE AT フォー エミ 20,900円 「トレックショートチェルシー」は、す…","url":"https://www.fashion-press.net/news/154462","sentiment":"neutral","reach":4072680,"tags":["comp","shaka"]},{"id":"doc_50","date":"2026-12-06","platform":"YouTube","source":"CAMP GEAR MANIA","title":"【最大80%OFF】ColemanやBUNDOK・DODが衝撃価格！Amazonブラックフライデーセール終了間近！絶対に買うべき激安キャンプギアTOP30 #キャンプ道具 #キャンプ用品 #おすすめ","snippet":"■今回紹介したキャンプギアTOP30（登場順） 【第30位】Goal Zero マイクロフラッシュ（15%OFF：5,280円→4,480円） https://link.amazon/B03YJhYZA 【第29位】TOKYO CRAFTS MFT（16%OFF：17,930円→15,048円） https://link.amazon/B05njLfl6 【第28位】PASEC…","url":"https://www.youtube.com/watch?v=EWylTCA-nbI","sentiment":"neutral","reach":23300,"tags":["teva","social","reember","outdoor"]},{"id":"doc_87","date":"2026-12-06","platform":"Instagram","source":"woostore_official","title":"👟 HOKAの持ち主、実はUGGと同じ会社? 名前はバラバラでも、実は全部同じアメリカの会社のブランド。3選です。 ① HOKA(ホカ)|20…","snippet":"👟 HOKAの持ち主、実はUGGと同じ会社? 名前はバラバラでも、実は全部同じアメリカの会社のブランド。3選です。 ① HOKA(ホカ)|2009年フランス生まれのランニングシューズ。2013年に同じ会社へ ② UGG(アグ)|ムートンブーツの定番。1995年に会社ごと買い取り ③ Teva(テバ)|1982年に川下りのガイドが考えたスポーツサンダル。2002年に権利ごと買い…","url":"https://www.instagram.com/reel/DgmsXHxRXZt/","sentiment":"neutral","reach":11684,"tags":["teva","social","waterproof","fashion","gift","ss_sandal"]},{"id":"doc_153","date":"2026-12-04","platform":"Instagram","source":"aandfcountry_fukuoka","title":"・ 【CHACO / 保温性と履き心地を両立した軽量\"スリップオンサンダル\"】 RAMBLE(ランブル)コレクションは、とても軽くて暖かい、撥水…","snippet":"・ 【CHACO / 保温性と履き心地を両立した軽量\"スリップオンサンダル\"】 RAMBLE(ランブル)コレクションは、とても軽くて暖かい、撥水加工したキャンバス素材のアッパーでアップデートされた軽量防寒シューズです。 キャンプやタウンユースで気軽に履ける軽量なスリップオンシューズで、CHACOならではのストラップデザインも健在です。 ※Chacoのサイズは1cm刻みとなってお…","url":"https://www.instagram.com/p/Dgg1HksmK3F/","sentiment":"neutral","reach":11193,"tags":["comp","chaco"]},{"id":"doc_94","date":"2026-11-30","platform":"Instagram","source":"w_a_d_l_l","title":"テバトレッキングシューズ . サイズ １０ . sold . #神保町古着屋 #古着 #テバ #スニーカー","snippet":"テバトレッキングシューズ . サイズ １０ . sold . #神保町古着屋 #古着 #テバ #スニーカー","url":"https://www.instagram.com/p/DgWm1DUT9_a/","sentiment":"neutral","reach":3853,"tags":["teva","social"]},{"id":"doc_2","date":"2026-11-29","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"Tevaの最新トレイルシューズなら雨の日も大丈夫。GORE-TEX搭載の「Hurricane Trailsetter GTX」","snippet":"世界で初めてスポーツサンダルを開発した「Teva（テバ）」から、GORE-TEXを搭載した新モデル「Hurricane Trailsetter GTX（ハリケーン トレイルセッター GTX）」が登場した。 防水性と確かなグリップ力、快適なクッション性を備え、雨の日でも軽快なトレイル歩きをサポートしてくれる。 濡れた路面、ぬかるみにも対応するトレイルシューズ 1984年、アメリカ…","url":"https://news.yahoo.co.jp/articles/3e82d6dd3a944e09a97f56377e947c08006ee413","sentiment":"neutral","reach":125448306,"tags":["teva","news","hurricane","waterproof","comfort","ss_sandal"]},{"id":"doc_134","date":"2026-11-29","platform":"オンライン報道","source":"smt.docomo.ne.jp","title":"街で本当におしゃれだった人だけスナップ！渋谷・原宿で見つけたリアル秋冬コーデ7選","snippet":"気温がグッと下がり、アウターや重ね着が楽しくなるこの季節。smart Webで毎日更新中の人気企画「1DAY,1SNAP.」から、11月23日（月）〜11月29日（日）の1週間で注目を集めた渋谷・原宿のリアルコーデ7選をご紹介します！定番のアウトドアウェアをさらっと着こなす学生から、ライダースジャケットを大人っぽくまとめた編集者まで、今週も個性豊かな顔ぶれが揃いました。詳細ペー…","url":"https://topics.smt.docomo.ne.jp/article/smartmag/trend/smartmag-140582","sentiment":"neutral","reach":24665664,"tags":["comp","shaka"]},{"id":"doc_1","date":"2026-11-28","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"山だけではもったいない。Tevaのニューモデルは雨や平地でも神対応","snippet":"「これを持っていたら、どこに行くにしてもなんとかなる」。 結論から言うと、Teva（テバ）の「ハリケーン トレイルセッター GTX」（税込27,500円）は、そう思わせてくれるシューズでした。 1984年に世界で初めてストラップ付きスポーツサンダルを開発したTeva。近年も走れるサンダル「アベントレイル」シリーズや、踵を踏める2WAYスタイルと高い保温性でキャンパーから支持され…","url":"https://news.yahoo.co.jp/articles/89e21ecac459f783fb64a137cf818ab3c704bc70","sentiment":"neutral","reach":125448306,"tags":["teva","news","reember","hurricane","waterproof","comfort","outdoor","ss_sandal"]},{"id":"doc_29","date":"2026-11-28","platform":"X (Twitter)","source":"ギズモード・ジャパン（公式）","title":"山だけではもったいない。Tevaのニューモデルは雨や平地でも神対応 テバの新作トレイルシューズ「ハリケーン トレイルセッター GTX」のレビュー…","snippet":"山だけではもったいない。Tevaのニューモデルは雨や平地でも神対応 テバの新作トレイルシューズ「ハリケーン トレイルセッター GTX」のレビュー。ゴアテックスとスパイダーラバーアウトソールを搭載し、雨天や旅行、出張でも快適な履き心地を提供する。 https://t.co/MIwQ3kO0Lr","url":"https://x.com/gizmodojapan/status/2126619275045544160","sentiment":"neutral","reach":626188,"tags":["teva","social","hurricane","waterproof","comfort","outdoor"]},{"id":"doc_79","date":"2026-11-28","platform":"掲示板","source":"掲示板","title":"【天高く】日本と外国をいちいち比べる人11人目【グーン】","snippet":"渡邊渚 1日前 私服 Dress: @emmi.jp Glasses: @intimite_onemile Sandals: @teva @tevajapan 特に、teva のサンダルはたくさん歩いても疲れないし、 汚れもすぐ落とせるから、旅行の時いつも愛用してます😊 #私服 https://i.imgur.com/lATdXK0.jpeg","url":"https://kizuna.5ch.io/test/read.cgi/entrance/1795766749#97","sentiment":"neutral","reach":7640,"tags":["teva","social","outdoor","ss_sandal"]},{"id":"doc_30","date":"2026-11-27","platform":"Instagram","source":"watanabenagisa_","title":"私服 Dress: emmi.jp Glasses: intimite_onemile Sandals: teva tevajapan 特に、t…","snippet":"私服 Dress: emmi.jp Glasses: intimite_onemile Sandals: teva tevajapan 特に、teva のサンダルはたくさん歩いても疲れないし、汚れもすぐ落とせるから、旅行の時いつも愛用してます😊 #私服","url":"https://www.instagram.com/p/DgPKpN0E_I5/","sentiment":"neutral","reach":371169,"tags":["teva","social","outdoor","ss_sandal"]},{"id":"doc_5","date":"2026-11-26","platform":"オンライン報道","source":"TRILL","title":"Tevaのゴアテックス搭載シューズに注目！ ハイキングからトレイルランまで楽しめる一足","snippet":"Teva ハイキングを楽しみたい日も、山道を軽やかに走りたい日も。天候が変わりやすいアウトドアでは、足元の装備にもこだわりたいもの。 スポーツサンダルでおなじみのTeva（テバ）から登場した「Hurricane Trailsetter GTX（ハリケーン トレイルセッター GTX）」は、防水仕様に加え、クッション性やグリップ力を追求したトレイルシューズ。その特徴を紹介！ ゴアテ…","url":"https://trilltrill.jp/articles/5214694","sentiment":"neutral","reach":25420388,"tags":["teva","news","hurricane","waterproof","outdoor","ss_sandal"]},{"id":"doc_11","date":"2026-11-25","platform":"オンライン報道","source":"メンズノンノ","title":"[Gallery]周りと被らない！ 「定番名品“じゃないほう”のスニーカー」6選。テバ、ナイキ、コンバース...知る人ぞ知る裏名品をエディターが本音レビュー。","snippet":"Gallery スニーカー(キーン)¥18,700/キーン・ジャパン 周りと被らない！ 「定番名品“じゃないほう”のスニーカー」6選。テバ、ナイキ、コンバース...知る人ぞ知る裏名品をエディターが本音レビュー。 スニーカー(テバ)￥27,500/デッカーズ ジャパン 周りと被らない！ 「定番名品“じゃないほう”のスニーカー」6選。テバ、ナイキ、コンバース...知る人ぞ知る裏名品…","url":"https://www.mensnonno.jp/fashion/new-topics/820658/","sentiment":"neutral","reach":1940381,"tags":["teva","news","gift"]},{"id":"doc_141","date":"2026-11-25","platform":"オンライン報道","source":"smt.docomo.ne.jp","title":"洋服のサブスクって実際どうなの？ソワレ・ド・エクラを機に初挑戦！1か月利用した正直な感想","snippet":"洋服のサブスクって実際どうなの？ソワレ・ド・エクラを機に初挑戦！1か月利用した正直な感想 洋服のサブスクって実際どうなの？ソワレ・ド・エクラを機に初挑戦！1か月利用した正直な感想 こんにちは、NONです。 先日エクラの読者モデル、ブロガーの集い、ソワレ・ドゥ・エクラ に参加しました。 普段会えない皆さんとワイワイお喋りして 私たちはJテーブルだったよ〜 美味しい食事をいただきな…","url":"https://topics.smt.docomo.ne.jp/article/eclat/trend/eclat-207088","sentiment":"neutral","reach":24665664,"tags":["comp","chaco"]},{"id":"doc_150","date":"2026-11-25","platform":"オンライン報道","source":"Mi-Mollet","title":"「マディソンブルー」パリに初のブティックをオープン！チャコさんが感じたパリ店の魅力とは？","snippet":"パリ在住歴30年を超え、スタイリスト、コーディネーター、そして 「ルレアッシュ」 のブランドディレクターとしても活躍される“チャコさん”こと鈴木ひろこさんのおしゃれ連載。今回は、今月パリに初のブティックをオープンした「MADISONBLUE（マディソンブルー）」を訪れたチャコさんに、新店舗についてうかがいました。アーティスティック・ディレクターの中山まりこさんとはプライベートで…","url":"https://mi-mollet.com/articles/-/62170","sentiment":"positive","reach":1605786,"tags":["comp","chaco"]},{"id":"doc_102","date":"2026-11-24","platform":"オンライン報道","source":"ランニングポ","title":"冬の寒さを気にしない快適なトレイルランを！ ゴアテックス搭載のTeva＜テバ＞の「Hurricane Trailsetter GTX」。","snippet":"1984年に、世界で初めてストラップ付きスポーツサンダルを開発したTeva＜テバ＞。近年では“走れるサンダル”でお馴染みの「Aventrail R2T」をリリースするなど、トレイルランニングシーンでも存在感を発揮しているが、今季、＜テバ＞の代名詞である「Hurricane（ハリケーン）」シリーズに、ゴアテックスを採用したトレイルシューズ「Hurricane Trailsette…","url":"https://runnerspulse.jp/teva261124","sentiment":"neutral","reach":31621,"tags":["teva","hurricane","news","waterproof","outdoor","ss_sandal"]},{"id":"doc_106","date":"2026-11-24","platform":"X (Twitter)","source":"RunnersPulseランナーズパルス","title":"冬の寒さを気にしない快適なトレイルランを！ ゴアテックス搭載のTeva＜テバ＞の「Hurricane Trailsetter GTX」。 htt…","snippet":"冬の寒さを気にしない快適なトレイルランを！ ゴアテックス搭載のTeva＜テバ＞の「Hurricane Trailsetter GTX」。 https://t.co/cBN5aDNe5c","url":"https://x.com/runnerspulse/status/2125067132161683627","sentiment":"neutral","reach":3332,"tags":["teva","hurricane","social","waterproof"]},{"id":"doc_135","date":"2026-11-24","platform":"オンライン報道","source":"smt.docomo.ne.jp","title":"【20代ストリートスナップ＠渋谷】SHAKAのシューズにビーズカスタムを施し視線集中","snippet":"今回のモデル アパレル営業 田邉裕輝さん（27歳） 撮影場所：渋谷 Instagram：@beyayukikun 今日の着こなしポイント：SHAKAのビーズカスタム。 今、気になっているブランド：SHAKA 今回のコーデアイテム アウター／古着 トップス／dip ボトムス／リーバイス シューズ／SHAKA 腕時計／CASIO","url":"https://topics.smt.docomo.ne.jp/article/smartmag/trend/smartmag-140225","sentiment":"neutral","reach":24665664,"tags":["comp","shaka"]},{"id":"doc_149","date":"2026-11-24","platform":"オンライン報道","source":"Vietnam.vn","title":"ボリウッド映画は、インド人観光客を惹きつけるための道を開く。","snippet":"VHO - ボリウッド映画『SILAA』のロケ地を基に、クアンチ省はインド人観光客を洞窟、海岸線、そして平和への願いに関連する史跡へと誘うための観光ルートを開発したいと考えている。同省は、映画公開前から観光客を迎えるためのツアーやサービスを準備するよう企業に要請している。 インド のボリウッド映画を通じたクアンチ観光振興会議が、11月24日にクアンチ省で開催された。 洞窟、海、…","url":"https://www.vietnam.vn/ja/mo-loi-don-khach-an-do-tu-phim-bollywood","sentiment":"neutral","reach":6080946,"tags":["comp","chaco"]},{"id":"doc_132","date":"2026-11-23","platform":"オンライン報道","source":"smt.docomo.ne.jp","title":"【ストリートスナップ＠渋谷】SHAKAのシューズを主役に据えたコーディネイト","snippet":"今回のモデル 営業 伏見洋さん（50歳） 撮影場所：渋谷 Instagram：@hiroshi_fushimi 今日の着こなしポイント：SHAKAのシューズをメインにコーディネイト 今、気になっているブランド：SHAKA 今回のコーデアイテム トップス／Soffee ボトムス／LEVI'S シューズ／SHAKA バッグ／BATTLE LAKE","url":"https://topics.smt.docomo.ne.jp/article/smartmag/trend/smartmag-139647","sentiment":"neutral","reach":24665664,"tags":["comp","shaka"]},{"id":"doc_55","date":"2026-11-22","platform":"Instagram","source":"tevajapan","title":"軽やかに、スマートに。思い立ったら、自然の中へ。 足元を軽くすれば、森の景色もきらめく日差しも、もっと身近になる。 軽快な一歩をしっかり支えるH…","snippet":"軽やかに、スマートに。思い立ったら、自然の中へ。 足元を軽くすれば、森の景色もきらめく日差しも、もっと身近になる。 軽快な一歩をしっかり支えるHurricane Trailsetter GTX。 #Teva #テバ","url":"https://www.instagram.com/p/DgCbwF3vWoj/","sentiment":"neutral","reach":46778,"tags":["teva","social","hurricane"]},{"id":"doc_104","date":"2026-11-22","platform":"X (Twitter)","source":"Teva_JP","title":"軽やかに、スマートに。思い立ったら、自然の中へ。 足元を軽くすれば、森の景色もきらめく日差しも、もっと身近になる。 軽快な一歩をしっかり支えるH…","snippet":"軽やかに、スマートに。思い立ったら、自然の中へ。 足元を軽くすれば、森の景色もきらめく日差しも、もっと身近になる。 軽快な一歩をしっかり支えるHurricane Trailsetter GTX。 WOMEN☞ https://t.co/BuVEUB8JbM MEN☞ https://t.co/hCcjPQuqqI #Teva秋冬 #テバ https://t.co/2j5dWiX…","url":"https://x.com/Teva_JP/status/2124427676702380050","sentiment":"neutral","reach":4189,"tags":["teva","hurricane","social"]},{"id":"doc_49","date":"2026-11-21","platform":"X (Twitter)","source":"SPUR / シュプール","title":"寒い日ほど履きたくなる、Tevaの「リエンバーキャンプ」。アウトドア由来の機能性と愛嬌のあるフォルムを兼ね備えた、この冬の頼もしい相棒に #PR…","snippet":"寒い日ほど履きたくなる、Tevaの「リエンバーキャンプ」。アウトドア由来の機能性と愛嬌のあるフォルムを兼ね備えた、この冬の頼もしい相棒に #PR https://t.co/EWLPgUR66i https://t.co/7T90ZLseDw","url":"https://x.com/SPUR_magazine/status/2124129476280017188","sentiment":"neutral","reach":313621,"tags":["teva","social","reember","outdoor"]},{"id":"doc_89","date":"2026-11-20","platform":"Instagram","source":"tevajapan","title":"シューレースを排した、TevaならではのRoad To Trailシューズ。 舗装路から砂利道までグリップするSpider Rubber® En…","snippet":"シューレースを排した、TevaならではのRoad To Trailシューズ。 舗装路から砂利道までグリップするSpider Rubber® Endureと、高反発なHYPER-COMF®クッション。 めぐる季節も、あらゆる路面も。 Aventrail R2T Shoeと自由自在なランニング体験を。 #Teva #テバ","url":"https://www.instagram.com/p/Df9SJi_hpBb/","sentiment":"neutral","reach":46766,"tags":["teva","social"]},{"id":"doc_78","date":"2026-11-19","platform":"X (Twitter)","source":"おりーぶ","title":"撥水加工やかかとが折りたためる2way仕様になっていて、見た目の可愛さはもちろん細かな機能面が嬉しい。 合わすなら丸みをいかしたコーデに😶 t…","snippet":"撥水加工やかかとが折りたためる2way仕様になっていて、見た目の可愛さはもちろん細かな機能面が嬉しい。 合わすなら丸みをいかしたコーデに😶 teva ReEmber Camp https://t.co/ouTX0UDCXL","url":"https://x.com/olive_990/status/2123358418790723853","sentiment":"positive","reach":11738,"tags":["teva","social","reember","comfort","fashion"]},{"id":"doc_140","date":"2026-11-18","platform":"オンライン報道","source":"smt.docomo.ne.jp","title":"【TREASURE】YOSHI・ASAHI・HARUTOがsmart2月号の表紙に登場！豪華2大付録も必見【12月24日発売】","snippet":"12月24日（木）発売のsmart2月号の表紙を飾るのは、TREASUREからYOSHIさん、ASAHIさん、HARUTOさんの3人。本日より各オンライン書店での予約受付を開始しました。 本誌には貼り込み付録として、YOSHIさん、ASAHIさん、HARUTOさんの3名のラクガキ証明写真風ステッカーと、フォトカードデザイン厚紙ピンナップが付属します。また、ブランドアイテム特別付…","url":"https://topics.smt.docomo.ne.jp/article/smartmag/trend/smartmag-139727","sentiment":"neutral","reach":24665664,"tags":["comp","shaka"]},{"id":"doc_3","date":"2026-11-17","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"スニーカー感覚！「Teva（テバ）」のメリージェーンを冬は靴下合わせで／スタイリスト高橋美帆さん","snippet":"【Teva（テバ）】「AMPSOLE GAILA MARY JANE（アンプソール ガイラ メリージェーン）」 最近のお気に入りは、Teva（テバ）の「AMPSOLE GAILA MARY JANE（アンプソール ガイラ メリージェーン）」。 スポーティなボリュームソールに、メリージェーンのデザインを掛け合わせた、ちょっと新鮮な一足。 何より驚いたのが、その履き心地！ 見た目に…","url":"https://news.yahoo.co.jp/articles/0d165b94d3abdd0bf109ea50a830a15e1bd5c862","sentiment":"neutral","reach":125448306,"tags":["teva","news","maryjane","comfort","fashion","ss_sandal"]},{"id":"doc_15","date":"2026-11-14","platform":"オンライン報道","source":"メンズノンノ","title":"周りと被らない！ 「定番名品“じゃないほう”のスニーカー」6選。テバ、ナイキ、コンバース...知る人ぞ知る裏名品をエディターが本音レビュー。","snippet":"流行にかかわらず、時代を超えて愛され続ける定番名品は、完成されたデザインで魅力的だけど、自分だけの定番を持つことで、おしゃれにも大人にもなる気がする。そんな自分だけの定番を見つけるヒントになる“裏名品＝定番名品じゃないほう”のアイテムを人気ブランドからピックアップして、メンズノンノ編集の推しコメントとともにご紹介！ 本記事では今買うべきな「スニーカー」だけをまとめて紹介する。 …","url":"https://www.mensnonno.jp/fashion/new-topics/817142/","sentiment":"neutral","reach":1940381,"tags":["teva","news","hurricane","waterproof","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_53","date":"2026-11-13","platform":"X (Twitter)","source":"MEN'S NON-NO／メンズノンノ","title":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] ▶h…","snippet":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] ▶https://t.co/VGbcwjxqq5 #PR #Teva #テバ https://t.co/gBf31y6Ve5","url":"https://x.com/MENSNONNOJP/status/2121159919848284539","sentiment":"positive","reach":279043,"tags":["teva","social","comfort"]},{"id":"doc_107","date":"2026-11-13","platform":"X (Twitter)","source":"Teva_JP","title":"水の中を突き進んでも、足元はどこまでもドライで快適。 頼れるGORE-TEX®の防水性と、大地を掴む4mmラグのアウトソール。 Hurrican…","snippet":"水の中を突き進んでも、足元はどこまでもドライで快適。 頼れるGORE-TEX®の防水性と、大地を掴む4mmラグのアウトソール。 Hurricane Trailsetter GTXと、自信に満ちた一歩をどこまでも。 MEN☞ https://t.co/Sk2RTAXf3B WOMEN☞ https://t.co/O9IeLMAa6j #Teva秋冬 #テバ https://t.c…","url":"https://x.com/Teva_JP/status/2121166198494642612","sentiment":"neutral","reach":4198,"tags":["teva","hurricane","social","waterproof"]},{"id":"doc_20","date":"2026-11-12","platform":"オンライン報道","source":"ウレぴあ総研","title":"寝袋みたいにふっくら。Tevaのモックシューズ「ReEmber Camp」が冬の相棒になりそうです","snippet":"タカマツ ミキ パートナーと愛猫との2LDK暮らし、押し入れはアウトドア用品でぎっしり、三菱Jeepにはいつでもキャンプに行けるギアを積んでいます。 猫優先の生活の中で長く使える機能的な道具選びを大切にしながら、誰もいない「ソロ猫キャンプ」の楽しみ方と、いいものはいいと言い切れるギアの見極めを追求しています。 この人物の記事一覧へ 寒い季節になると気になるのが、毎朝の「何履こう…","url":"https://ure.pia.co.jp/articles/-/3557191","sentiment":"neutral","reach":1090365,"tags":["teva","news","reember","waterproof","comfort","fashion","outdoor","gift"]},{"id":"doc_96","date":"2026-11-12","platform":"X (Twitter)","source":"ROOMIE（ルーミー）","title":"寝袋みたいにふっくら。Tevaのモックシューズ「ReEmber Camp」が冬の相棒になりそうです https://t.co/MYcWWLIct…","snippet":"寝袋みたいにふっくら。Tevaのモックシューズ「ReEmber Camp」が冬の相棒になりそうです https://t.co/MYcWWLIct0","url":"https://x.com/roomiejp/status/2120868415623540979","sentiment":"positive","reach":29223,"tags":["teva","social","reember"]},{"id":"doc_84","date":"2026-11-11","platform":"Instagram","source":"tevajapan","title":"景色を追いかけた、そのあとも。 ibuki_k さんと shokoplam さんが過ごした、五島での穏やかなキャンプタイム。 焚き火を囲み、自然…","snippet":"景色を追いかけた、そのあとも。 ibuki_k さんと shokoplam さんが過ごした、五島での穏やかなキャンプタイム。 焚き火を囲み、自然の中でゆっくりと流れる時間を楽しむ。 そんな旅のひとときに寄り添う、ReEmber Camp。 #Teva #テバ","url":"https://www.instagram.com/reel/DfmHB0jH9t-/","sentiment":"positive","reach":46777,"tags":["teva","social","reember","outdoor"]},{"id":"doc_144","date":"2026-11-11","platform":"オンライン報道","source":"Ameba Blog","title":"ハートネックレスのご予約は今夜23:59までです❣️","snippet":"こんにちは 陽です シンプルで大人可愛い着回しが好きです 簡単♡40代のお洒落見えコーデ - - - - - - - - - - - - - - - - - - - - - - - - - - - - 【 WEAR 陽】コーディネート / トップページ プチプラも大人カジュアルも フォロワー様20 万人 【 Instagram 陽】コーディネート / 購入品 / たまに美容関係…","url":"https://ameblo.jp/yoahiruwear/entry-12984319078.html","sentiment":"neutral","reach":30518627,"tags":["comp","chaco"]},{"id":"doc_147","date":"2026-11-10","platform":"オンライン報道","source":"NEWS jp","title":"トレーダージョーズでも売り切れ！米国でイワシ缶詰が大ブーム","snippet":"魚の缶詰を指す「ティンドフィッシュ（Tinned Fish）」が、米国の健康志向の消費者の間で話題になっている。とくにイワシの缶詰がSNSでトレンド化したことにより、販売数量が増加。食品スーパー（SM）で品薄状態が続くほど人気が高まった。そうした中、メーカー各社はオリジナルグッズを展開するなど、新たな商機をつくりだそうとしている。 健康志向の消費者に注目され、SNSでイワシがト…","url":"https://news.jp/i/1493003880009892214","sentiment":"neutral","reach":3317174,"tags":["comp","chaco"]},{"id":"doc_143","date":"2026-11-09","platform":"オンライン報道","source":"Ameba Blog","title":"とびきり可愛いビーズネックレス✨","snippet":"こんにちは 陽です シンプルで大人可愛い着回しが好きです 簡単♡40代のお洒落見えコーデ - - - - - - - - - - - - - - - - - - - - - - - - - - - - 【 WEAR 陽】コーディネート / トップページ プチプラも大人カジュアルも フォロワー様20 万人 【 Instagram 陽】コーディネート / 購入品 / たまに美容関係…","url":"https://ameblo.jp/yoahiruwear/entry-12984142527.html","sentiment":"neutral","reach":30518627,"tags":["comp","chaco"]},{"id":"doc_56","date":"2026-11-08","platform":"X (Twitter)","source":"MEN'S NON-NO／メンズノンノ","title":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] #P…","snippet":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] #PR #Teva #テバ https://t.co/dvdykXWr5L","url":"https://x.com/MENSNONNOJP/status/2119267442916786216","sentiment":"positive","reach":278879,"tags":["teva","social","comfort"]},{"id":"doc_23","date":"2026-11-06","platform":"オンライン報道","source":"Be Pal","title":"ビーパル編集者が履いて実感！テバのモックシューズ「リエンバー キャンプ 」が秋冬のキャンプを超快適にする理由","snippet":"秋冬のキャンプシューズ、何を履いていますか？ 今回ビーパル本誌編集部のオガワ＆アンナが試したのは、「Teva（テバ）」の「ReEmber Camp(リエンバー キャンプ)」。かかとを踏んで履ける２ウェイ仕様で、グリップ力も高く、ちょっとしたフィールド散策にも最適。キャンプでも街でも活躍する、ボーダレスなリラックスモックシューズの実力やいかに!? キャンプシューズはキャンプの快適…","url":"https://www.bepal.net/archives/739948","sentiment":"neutral","reach":1048016,"tags":["teva","news","reember","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_40","date":"2026-11-06","platform":"Instagram","source":"be_pal_official","title":"⛺皆さん！キャンプで何履いていますか？👟 秋冬のキャンプはTeva( tevajapan ) のモックシューズ「リエンバー キャンプ 」が超快…","snippet":"⛺皆さん！キャンプで何履いていますか？👟 秋冬のキャンプはTeva( tevajapan ) のモックシューズ「リエンバー キャンプ 」が超快適です。 その理由をBE-PAL編集部のオガチンとアンナが実際に試して紹介！ 🍁リエンバー キャンプはかかとを踏んで履ける２ウェイ仕様。 グリップ力も高く、キャンプでも街でも活躍する、ボーダレスなリラックスモックシューズです。 キャン…","url":"https://www.instagram.com/reel/DfYYFb2sKpu/","sentiment":"neutral","reach":144447,"tags":["teva","social","reember","outdoor"]},{"id":"doc_42","date":"2026-11-06","platform":"Instagram","source":"be_pal_official","title":"ビーパル編集者が履いて実感！テバ(tevajapan )のモックシューズ「リエンバー キャンプ 」が秋冬のキャンプを超快適にする理由 #PR 秋…","snippet":"ビーパル編集者が履いて実感！テバ(tevajapan )のモックシューズ「リエンバー キャンプ 」が秋冬のキャンプを超快適にする理由 #PR 秋冬のキャンプシューズ、何を履いていますか？ 今回ビーパル本誌編集部のオガワ＆アンナが試したのは、「Teva（テバ）」の「ReEmber Camp(リエンバー キャンプ)」。かかとを踏んで履ける２ウェイ仕様で、グリップ力も高く、ちょっとし…","url":"https://www.instagram.com/p/DfY90bjIWHX/","sentiment":"positive","reach":144448,"tags":["teva","social","reember","fashion","outdoor","ss_sandal"]},{"id":"doc_85","date":"2026-11-06","platform":"X (Twitter)","source":"BE-PAL(ビーパル)編集部⛺","title":"ビーパル編集者が履いて実感！テバのモックシューズ「リエンバー キャンプ 」が秋冬のキャンプを超快適にする理由 | フットウェア 【BE-PAL】…","snippet":"ビーパル編集者が履いて実感！テバのモックシューズ「リエンバー キャンプ 」が秋冬のキャンプを超快適にする理由 | フットウェア 【BE-PAL】キャンプ、アウトドア、自然派生活の情報源ビーパル https://t.co/td9bHFk6KB","url":"https://x.com/bepal_staff/status/2118591013749231993","sentiment":"positive","reach":51278,"tags":["teva","social","reember","outdoor"]},{"id":"doc_88","date":"2026-11-06","platform":"Instagram","source":"pedi3i","title":"Tevaの\"ReEmber Camp\"を履いて秋ハイクへ🍂 ⁡ 最近はベアフットな暮らしをしているので 久しぶりにクッション性のあるシューズを…","snippet":"Tevaの\"ReEmber Camp\"を履いて秋ハイクへ🍂 ⁡ 最近はベアフットな暮らしをしているので 久しぶりにクッション性のあるシューズを履きました✴︎ ⁡ ふわふわで包み込まれるような履き心地は ベアフットシューズで登山をした後のリカバリーにもピッタリ🧚🏻‍♀️ ⁡ かかとを折りたためる2way仕様は想像以上に便利でした💫 ⁡ サクッと履ける気軽さがアウトドアシー…","url":"https://www.instagram.com/reel/DfZjdj6y9xU/","sentiment":"neutral","reach":33877,"tags":["teva","social","reember","comfort","outdoor"]},{"id":"doc_57","date":"2026-11-05","platform":"X (Twitter)","source":"MEN'S NON-NO／メンズノンノ","title":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] #P…","snippet":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] #PR #Teva #テバ https://t.co/uPsdxNFFc6","url":"https://x.com/MENSNONNOJP/status/2118180316561211868","sentiment":"positive","reach":278598,"tags":["teva","social","comfort"]},{"id":"doc_13","date":"2026-11-04","platform":"オンライン報道","source":"メンズノンノ","title":"【テバの裏名品】しっかり包み込む極上の履き心地。テバの新作に、ゴアテックスモデルが仲間入り／ハリケーン トレイルセッター GTX","snippet":"流行にかかわらず、時代を超えて愛され続ける定番名品は、完成されたデザインで魅力的だけど、自分だけの定番を持つことで、おしゃれにも大人にもなる気がする。そんな自分だけの定番を見つけるヒントになる“裏名品＝定番名品じゃないほう”のアイテムを人気ブランドからピックアップして、メンズノンノ編集の推しコメントとともにご紹介！ 今回は「テバ（Teva）」のハリケーン トレイルセッター GT…","url":"https://www.mensnonno.jp/fashion/new-topics/814577/","sentiment":"neutral","reach":2648597,"tags":["teva","news","hurricane","waterproof","comfort","outdoor","gift","ss_sandal"]},{"id":"doc_82","date":"2026-11-04","platform":"X (Twitter)","source":"石井スポーツ公式（登山・アウトドア）","title":"RT @Ishii_Morioka: 石井スポーツ盛岡店です！ ❄️冬靴の準備はお済みですか？ Columbia、SOREL、THE NORTH…","snippet":"RT @Ishii_Morioka: 石井スポーツ盛岡店です！ ❄️冬靴の準備はお済みですか？ Columbia、SOREL、THE NORTH FACE、KEEN、Tevaなど、冬の足元を支えるブーツを取り扱っております！🥾 雪道や冬のお出かけに向けて、ぜひ店頭でご覧ください！ https://t.co/9BKjF0HWOw","url":"https://x.com/ISGgreen/status/2117791922639237280","sentiment":"positive","reach":120648,"tags":["teva","social","waterproof"]},{"id":"doc_51","date":"2026-11-02","platform":"Instagram","source":"2ndstreet_official","title":"▼詳細はキャプション＆画像をCheck✅ ダサい？いや、むしろ渋い！ いま狙うべき実力派“地味アウトドア”ブランドの名作【ギア編】🎒⛺✨ 今で…","snippet":"▼詳細はキャプション＆画像をCheck✅ ダサい？いや、むしろ渋い！ いま狙うべき実力派“地味アウトドア”ブランドの名作【ギア編】🎒⛺✨ 今では当たり前となっている機能やディテール。 元を辿れば、その多くは作り手自身が抱えた“困った”を解決するために生まれたものでした。 見た目は二の次、まずは役に立つこと。 その実直さが生んだ飾り気のない佇まいと背景を知れば、 見慣れた道具も…","url":"https://www.instagram.com/p/DfO76qVCLHi/","sentiment":"neutral","reach":128520,"tags":["teva","social","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_58","date":"2026-11-02","platform":"X (Twitter)","source":"MEN'S NON-NO／メンズノンノ","title":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] #P…","snippet":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] #PR #Teva #テバ https://t.co/0SSH1IRWGk","url":"https://x.com/MENSNONNOJP/status/2117099383040921690","sentiment":"positive","reach":278627,"tags":["teva","social","comfort"]},{"id":"doc_71","date":"2026-11-02","platform":"Instagram","source":"fuchi_nature","title":"山に行く前と、無事に帰ってきた後⛰️ 僕はなるべく神社に寄って、山に入らせてもらうことと、無事に戻れたことに感謝するようにしています⛩️ そんな…","snippet":"山に行く前と、無事に帰ってきた後⛰️ 僕はなるべく神社に寄って、山に入らせてもらうことと、無事に戻れたことに感謝するようにしています⛩️ そんな登山の前後に履いているのが、Tevaの「ReEmber Camp」。 登山靴を脱いだあと、かかとを踏んでさっと履けるのが本当に楽。 少し歩く時は、かかとを戻してストラップを締めれば、足元にしっかりフィットします！ 中綿入りのキルティング…","url":"https://www.instagram.com/reel/DfPJoIABbZU/","sentiment":"positive","reach":96112,"tags":["teva","social","reember","outdoor"]},{"id":"doc_37","date":"2026-11-01","platform":"Instagram","source":"gooutjpn","title":"GO OUT編集部がセレクトした 『今週の見逃せないNEWS』を厳選してお届け🔥 ▶︎NEWS_01 ブランド：オットキャスト アイテム：Ot…","snippet":"GO OUT編集部がセレクトした 『今週の見逃せないNEWS』を厳選してお届け🔥 ▶︎NEWS_01 ブランド：オットキャスト アイテム：Ottocast Play2Video X WEB：CarPlay対応カーナビで動画アプリが使えるデバイス“Ottocast”が、愛車をエンタメ空間に。ワイヤレス化で車内もスッキリ。 ▶︎NEWS_02 ブランド：Teva アイテム：リエン…","url":"https://www.instagram.com/p/DfMrbJlk53Q/","sentiment":"neutral","reach":222053,"tags":["teva","social","reember","fashion","outdoor"]},{"id":"doc_7","date":"2026-10-30","platform":"オンライン報道","source":"オリコン - ORICON NEWS","title":"大切な人を想う季節に。冬を快適にするギフトを。恋人へ、家族へ、両親へ、そして自分へ。Tevaの秋冬定番「ReEmber Camp」がホリデーギフトシーズンを彩る","snippet":"（2026年10月30日）- TOKYO, Japan - 1984年に世界で初めてストラップ付きスポーツサンダルを開発したTeva（テバ）は、自然の中で自由に楽しむためのフットウェアを提案し続けてきました。秋が深まり、冬の訪れを感じるこの季節。街にはホリデームードが広がり始め、大切な人へのギフトを探し始める方も増えてきます。恋人や家族、離れて暮らす両親へ。そして、一年間頑張っ…","url":"https://www.oricon.co.jp/pressrelease/3064399/","sentiment":"positive","reach":41335681,"tags":["teva","news","reember","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_10","date":"2026-10-30","platform":"オンライン報道","source":"HAPPY PLUS","title":"脱ぎ履き簡単で、水をはじく撥水仕上げ！ Teva「リエンバー キャンプ」は、公園でも街中でもママの味方【きれいめ派ママライターがレポート】","snippet":"サッと脱ぎ履きできるTevaの名品キャンプシューズ「リエンバー キャンプ」。アウトドアから都会まで、あらゆるシーンに馴染む機能性＆デザインで、カジュアル派やキャンプ好きはもちろん、きれいめ派の日常使いにもぴったり！ 公園＆街中、それぞれでの着こなしと合わせて、その魅力をレポートします。 年齢性別問わず、お揃いOK！ Teva「リエンバー キャンプ」は、親子でおしゃれに楽しめる靴…","url":"https://lee.hpplus.jp/column/3758293/","sentiment":"positive","reach":7006532,"tags":["teva","news","reember","comfort","fashion","outdoor","ss_sandal"]},{"id":"doc_14","date":"2026-10-30","platform":"オンライン報道","source":"HAPPY PLUS","title":"アウトドアでも街でも大活躍！ Tevaの人気シューズ「リエンバー キャンプ」に秋冬の新色が登場","snippet":"Teva（テバ）の人気キャンプシューズ「ReEmber Camp（リエンバー キャンプ）」に、秋冬のムードを盛り上げる新色が仲間入り。軽快な履き心地と、アウトドアから街歩きまでなじむデザインで、寒い季節の足元を快適に、おしゃれに彩ります。 気軽に履けて、心地いい。「リエンバー キャンプ」6つの魅力 靴ひもが無くサッと脱ぎ履きできる”モックシューズ”として、初登場の2017年から…","url":"https://lee.hpplus.jp/column/3758426/","sentiment":"neutral","reach":7006532,"tags":["teva","news","reember","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_17","date":"2026-10-30","platform":"オンライン報道","source":"メンズノンノ","title":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407]","snippet":"撮影や展示会など、日々トレンドアイテムに触れているエディターたちのプライベートな買い物事情は？ 自分の中で「 BUZZ 」っている愛用私物や狙っている新作をリアルに語り尽くす本連載。第407回はメンズノンノウェブ副編集長の楊井が担当。 「テバ」の愛用スニーカー ReEmber Camp 気づいたら履いている、秋冬の「テバ」！ 秋冬ファッションの盛り上がりとともに、ブツヨクも急上…","url":"https://www.mensnonno.jp/fashion/new-topics/810010/","sentiment":"positive","reach":1940381,"tags":["teva","news","reember","neogamma","comfort","fashion","outdoor","ss_sandal"]},{"id":"doc_36","date":"2026-10-30","platform":"Instagram","source":"veryweb.jp","title":"【Crossroads Kitchen】 2025年のハイアット リージェンシー 東京の大規模リニューアルで誕生した、オールデイダイニング🍝 …","snippet":"【Crossroads Kitchen】 2025年のハイアット リージェンシー 東京の大規模リニューアルで誕生した、オールデイダイニング🍝 シェフが目の前で仕上げるライブキッチンが魅力✨ お肉料理からデザートの種類まで豊富で大人も特別感が味わえるブッフェです。 ５歳以下が無料なのも子連れに嬉しい♩ 住所：新宿区西新宿2-7-2ハイアット リージェンシー 東京 営業時間：ラン…","url":"https://www.instagram.com/p/DfHbMMAjPZn/","sentiment":"neutral","reach":425993,"tags":["teva","social","ss_sandal"]},{"id":"doc_60","date":"2026-10-30","platform":"X (Twitter)","source":"MEN'S NON-NO／メンズノンノ","title":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] #P…","snippet":"秋冬の“毎日履き”はコレ。楽なのに好印象＆高機能な「テバ」の名品黒スニーカーは疲れにくい最強の２WAY仕様！[編集者の愛用私物 #407] #PR #Teva #テバ https://t.co/eJ0XJDKRq3","url":"https://x.com/MENSNONNOJP/status/2116012234321347062","sentiment":"positive","reach":278652,"tags":["teva","social","comfort"]},{"id":"doc_73","date":"2026-10-30","platform":"Instagram","source":"fu_u.m","title":"キャンプのついでに、どんちゃんと近くの公園を散策🐕‍🦺🍂 そんな日に履いてみたのが Tevaのリエンバーキャンプ👞 以前エンバーモックを…","snippet":"キャンプのついでに、どんちゃんと近くの公園を散策🐕‍🦺🍂 そんな日に履いてみたのが Tevaのリエンバーキャンプ👞 以前エンバーモックを履き潰すほど愛用していたのですが、 そのエンバーモックがもっと外遊び仕様に進化した一足。 ソールや足まわりがしっかりしていて、 かかとを起こしてストラップを調整すると 足をしっかりホールドしてくれるので、 そのまま公園を散策へ👣 キャ…","url":"https://www.instagram.com/p/DfHNnp_knFM/","sentiment":"neutral","reach":41861,"tags":["teva","social","reember","outdoor"]},{"id":"doc_75","date":"2026-10-30","platform":"X (Twitter)","source":"LEE編集部","title":"／ 👟NEWS!! ＼ アウトドアでも街でも大活躍！ Tevaの人気シューズ「リエンバー キャンプ」に秋冬の新色が登場 #PR #Teva h…","snippet":"／ 👟NEWS!! ＼ アウトドアでも街でも大活躍！ Tevaの人気シューズ「リエンバー キャンプ」に秋冬の新色が登場 #PR #Teva https://t.co/njSOBsRxtm","url":"https://x.com/lee_shueisha/status/2116004717335859486","sentiment":"positive","reach":31475,"tags":["teva","social","reember","outdoor"]},{"id":"doc_80","date":"2026-10-30","platform":"X (Twitter)","source":"LEE編集部","title":"【きれいめ派ママライターがレポート】 脱ぎ履き簡単で、水をはじく撥水仕上げ！ Teva「リエンバー キャンプ」は、公園でも街中でもママの味方 着…","snippet":"【きれいめ派ママライターがレポート】 脱ぎ履き簡単で、水をはじく撥水仕上げ！ Teva「リエンバー キャンプ」は、公園でも街中でもママの味方 着こなしと合わせて、その魅力をレポートします。 #PR #Teva https://t.co/koRvjRR06O","url":"https://x.com/lee_shueisha/status/2115975758061736416","sentiment":"positive","reach":31477,"tags":["teva","social","reember","comfort","outdoor"]},{"id":"doc_97","date":"2026-10-30","platform":"オンライン報道","source":"SPUR.JP","title":"末端冷え性に朗報！ 【Teva®】の冬サンダル「リエンバー キャンプ」がこれからの季節に欠かせない","snippet":"とにかく冷え性の私。指をなめて風向きを調べる人がいるならば、私は手足の末端の冷たさで冬を感じ取っています。どんなに厚手の靴下をはいてもつま先だけはしんしんと冷え込み、毎冬感覚がない状態。でも、今年の冬は運命の一足との出合いで、そんな悩みともおさらばできそうです！ 冷え知らずのシューズ「リエンバー キャンプ」 カラバリは全部で4種類。私は美味しそうな名前のハニーブラウンにしました…","url":"https://spur.hpplus.jp/fashion/smallgoodthings/rLtIJw/","sentiment":"positive","reach":1500359,"tags":["teva","reember","news","comfort","fashion","outdoor","ss_sandal"]},{"id":"doc_98","date":"2026-10-30","platform":"オンライン報道","source":"株式会社サードイノベーション","title":"心温まる冬のギフトに最適！TevaのReEmber Camp","snippet":"冬の贈り物に最適なTevaのReEmber Camp 寒さが増す季節、街にはホリデーの雰囲気が漂い始めます。大切な人への贈り物を考える時期がやってきました。恋人や家族、親しい友人へのプレゼント、そして自分へのご褒美にふさわしいアイテムをお探しの方に、Tevaの「ReEmber Camp」をご紹介します。 Tevaの歩み 1984年にサンダルの革新を成し遂げたTeva。自然の中で…","url":"https://news.3rd-in.co.jp/article/3de9eaf8-d441-11f1-bd5e-9ca3ba09c411","sentiment":"positive","reach":159902,"tags":["teva","reember","news","comfort","outdoor","gift","ss_sandal"]},{"id":"doc_39","date":"2026-10-29","platform":"Instagram","source":"gooutjpn","title":"【テバの秋冬モックシューズが、より“動ける”一足へと進化！外遊び派3組がフィールドで実力を試す。】 夏の定番サンダル “ハリケーン” のイメージ…","snippet":"【テバの秋冬モックシューズが、より“動ける”一足へと進化！外遊び派3組がフィールドで実力を試す。】 夏の定番サンダル “ハリケーン” のイメージが強い「Teva」だが、モックシューズのパイオニアとしても知られ、2017年から展開する「リエンバー」は昨年3度目のリニューアルを果たした。 同シリーズでキャンパーから人気を集める『REEMBER CAMP』は、今季新たにNEWカラーも…","url":"https://www.instagram.com/p/DfD_eENDK37/","sentiment":"positive","reach":221801,"tags":["teva","social","reember","hurricane","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_105","date":"2026-10-29","platform":"Instagram","source":"tevajapan","title":"どんな天候でも止まらない冒険を。 GORE-TEX®にの防水透湿性と、Spider Rubber® Endureのグリップ力が、あらゆる路面と険…","snippet":"どんな天候でも止まらない冒険を。 GORE-TEX®にの防水透湿性と、Spider Rubber® Endureのグリップ力が、あらゆる路面と険しいトレイルでの軽快な走りを力強く支える。 Hurricane Trailsetter GTXで、アクティブに駆け抜けよう。 #Teva #テバ","url":"https://www.instagram.com/reel/DfEosBOgZSV/","sentiment":"neutral","reach":46796,"tags":["teva","hurricane","social","waterproof"]},{"id":"doc_46","date":"2026-10-28","platform":"Instagram","source":"camp_hack","title":"【秋冬キャンプ、みんなの救世主！🏕️🍂】 1シーズンがっつり履いてみて、改めて良さを実感しました😆 今回紹介するのは、Tevaの「リエンバ…","snippet":"【秋冬キャンプ、みんなの救世主！🏕️🍂】 1シーズンがっつり履いてみて、改めて良さを実感しました😆 今回紹介するのは、Tevaの「リエンバー キャンプ」！ 今年の新色も登場しています👀✨ 実際にヘビロテして感じた推しポイントはこの3つ👇 🥉 暖かさ 中綿入りで足元ぽかぽか🔥 寒い時期のキャンプでも頼れる暖かさ！ 🥈 脱ぎ履きのしやすさ かかとを踏んでサッと履ける…","url":"https://www.instagram.com/reel/DfCD9ItxJm2/","sentiment":"positive","reach":503433,"tags":["teva","social","reember","fashion","outdoor"]},{"id":"doc_95","date":"2026-10-28","platform":"X (Twitter)","source":"GO OUT編集部","title":"テバの秋冬モックシューズが、より“動ける”一足へと進化！外遊び派3組がフィールドで実力を試す。 https://t.co/s2kJ0wz466 …","snippet":"テバの秋冬モックシューズが、より“動ける”一足へと進化！外遊び派3組がフィールドで実力を試す。 https://t.co/s2kJ0wz466 https://t.co/H6OBX4ih84","url":"https://x.com/GOOUTmagazine/status/2115390883361439786","sentiment":"neutral","reach":37895,"tags":["teva","social","reember","outdoor"]},{"id":"doc_101","date":"2026-10-28","platform":"オンライン報道","source":"Go Out Web","title":"テバの秋冬モックシューズが、より“動ける”一足へと進化！外遊び派3組がフィールドで実力を試す。","snippet":"夏の定番サンダル “ハリケーン” のイメージが強い「 Teva（テバ） 」だが、実はモックシューズのパイオニアとしても知られ、2017年から展開するモックシューズのシリーズ「リエンバー」は昨年3度目のリニューアルを果たした。 そんな同シリーズでキャンパーから人気を集める『REEMBER CAMP（リエンバー キャンプ）』は、今季新たにNEWカラーもラインナップに追加。外遊びに役…","url":"https://web.goout.jp/pickup/520360/","sentiment":"positive","reach":260917,"tags":["teva","reember","news","hurricane","waterproof","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_77","date":"2026-10-26","platform":"Instagram","source":"sundaymountain.jp","title":". 【 Teva / かかとを折りたたんで履けるモックシューズ 】 . Teva（テバ / tevajapan）秋冬の定番モックシューズ「ReE…","snippet":". 【 Teva / かかとを折りたたんで履けるモックシューズ 】 . Teva（テバ / tevajapan）秋冬の定番モックシューズ「ReEmber Camp」をご紹介。 . 簡単に脱ぎ履きできるスリッポンタイプで、かかとを折りたたんで履くことも可能。 テントや室内外の移動で脱ぎ履きの多いシーンで重宝します。 . 中綿入りのキルティングアッパーで、寒い時期でもあたたかく快適…","url":"https://www.instagram.com/p/De8m1sVAefP/","sentiment":"neutral","reach":63215,"tags":["teva","social","reember","comfort","outdoor","gift"]},{"id":"doc_16","date":"2026-10-25","platform":"オンライン報道","source":"メンズノンノ","title":"「テバ」は夏だけじゃない。秋冬にだって活躍する大人ブラウンの新作スニーカー他【プレスたちの秋冬の指名買いリスト】","snippet":"ファッション感度の高いプレスたちは、この季節に何を買うのか？ 今回は4K プレスの野口裕輝さんの秋冬の指名買いリストを公開！ 4K プレスの 秋冬の指名買い／アウター HOUSSE SUEDE WARDEN JACKET 4K プレスの 秋冬の指名買い／トップス SUGARHILL PEARL BUTTON TEE 4K プレスの 秋冬の指名買い／スニーカー Teva NeoG…","url":"https://www.mensnonno.jp/fashion/new-topics/811422/","sentiment":"neutral","reach":2648597,"tags":["teva","news","neogamma","comfort","fashion","gift","ss_sandal"]},{"id":"doc_54","date":"2026-10-25","platform":"Instagram","source":"yuriexx67","title":"屋久島⛰️🌴 大自然を満喫した最高の旅だった🥹 朝はキャンプサイトでのんびりしてから、白谷雲水峡でトレッキング🏔️ 夕方は海で日の入りを見…","snippet":"屋久島⛰️🌴 大自然を満喫した最高の旅だった🥹 朝はキャンプサイトでのんびりしてから、白谷雲水峡でトレッキング🏔️ 夕方は海で日の入りを見る。 今回の旅で活躍したのは、TevaのReEmber Camp👣 tevajapan トレッキング後のリラックスシューズとして。 キャンプ中は、かかとを踏んでサンダル感覚で。 テントを出入りするときもラク☺️ グリップ感もあって、ち…","url":"https://www.instagram.com/reel/De6eWGIyDfa/","sentiment":"positive","reach":130975,"tags":["teva","social","reember","comfort","outdoor","ss_sandal"]},{"id":"doc_41","date":"2026-10-24","platform":"Instagram","source":"outdoorlife_117","title":"秋冬キャンプの靴はコレ！ 家族でお揃いで履けるTevaのリエンバー キャンプ ✨ かかとを折りたたんで履ける2way仕様のスリッポンタイプなので…","snippet":"秋冬キャンプの靴はコレ！ 家族でお揃いで履けるTevaのリエンバー キャンプ ✨ かかとを折りたたんで履ける2way仕様のスリッポンタイプなので、子供でも1人で簡単に着脱が可能！ 中綿入りのキルティングアッパーで暖かく、撥水仕上げで朝霧や汚れをはじきやすいのもいいところ。 砂利や濡れた芝生、泥路でも滑りにくいアウトソールが採用されているので、大人だけでなく、子供にも安心して履か…","url":"https://www.instagram.com/p/De3qMC_E8Av/","sentiment":"neutral","reach":265268,"tags":["teva","social","reember","comfort","outdoor"]},{"id":"doc_44","date":"2026-10-23","platform":"Instagram","source":"veryweb.jp","title":"【Sanrio characters Exhibition Hotel Floria Tokyo】 サンリオのキャラクターたちが考えた「夢のホテ…","snippet":"【Sanrio characters Exhibition Hotel Floria Tokyo】 サンリオのキャラクターたちが考えた「夢のホテル」をテーマにした、没入体験展示。 写真の他にもシナモロール、クロミ、ハンギョドンなど人気キャラクターのお部屋があり、どれもかわいいの大渋滞🥺💘 ショップにはオリジナルグッズも満載。ベビーカーはエントランスに置いて入場します。 住所…","url":"https://www.instagram.com/p/De0ix3kgTwN/","sentiment":"neutral","reach":425373,"tags":["teva","social","ss_sandal"]},{"id":"doc_92","date":"2026-10-23","platform":"Instagram","source":"tevajapan","title":"Tevaの秋冬は、レザーシューズ。 レトロな面影と、頼れるグリップ力を宿したNeoGamma LTR。 深みあるスエードの質感が、澄んだ空気と日…","snippet":"Tevaの秋冬は、レザーシューズ。 レトロな面影と、頼れるグリップ力を宿したNeoGamma LTR。 深みあるスエードの質感が、澄んだ空気と日々の装いに静かに溶け込む。 #Teva #テバ","url":"https://www.instagram.com/p/De1L5KaDcPy/","sentiment":"neutral","reach":46796,"tags":["teva","social","neogamma"]},{"id":"doc_99","date":"2026-10-23","platform":"オンライン報道","source":"CAMP HACK","title":"【モック、ブーツ、スリッポンも】冷え対策は“足元”から！寒さに負けない、冬キャンプにおすすめの靴10選","snippet":"「冬キャンプって、どんな靴を履けばいい？」足元が冷えると、せっかくのキャンプも快適に楽しめません。特に雪や雨のある環境では、防寒性だけでなく防水性や滑りにくさもチェックしたいところ。 そこで今回は、冬キャンプにおすすめの靴をピックアップ。 雪中キャンプでも頼れるブーツから、テント内外で脱ぎ履きしやすいモック、焚き火に適したモデルまで、幅広く紹介 します！ 2026/10/23 …","url":"https://camphack.nap-camp.com/14129","sentiment":"neutral","reach":1583460,"tags":["teva","reember","news","waterproof","comfort","fashion","outdoor","gift"]},{"id":"doc_18","date":"2026-10-22","platform":"オンライン報道","source":"NEWS jp","title":"テバがヤバっ！ ロードからトレイルまで、1足で走り続けられるランニングシューズ、「Aventrail R2T Sho」が限定カラーで新登場！","snippet":"暑い季節の足元にスポーツサンダルは一般化していますが、その常識を作ったのはアメリカ・グランドキャニオンで誕生したTeva（テバ）。テバのサンダルだからテバサンなんて略されて呼ばれ、愛すべき水陸両用のシューズとなっていますが、そのテバからロードからトレイルまで、自然とのつながりをシームレスに走り切れる新モデル、「Aventrail R2T Sho e（アベントレイル R2T シュ…","url":"https://news.jp/i/1486141155574202509","sentiment":"neutral","reach":3586326,"tags":["teva","news","waterproof","outdoor","gift","ss_sandal"]},{"id":"doc_35","date":"2026-10-22","platform":"Instagram","source":"setoayumi","title":"今年の夏、LAから始まりずっとお世話になったTevaのサンダル。 東京に戻ってきて、秋の足元もやっぱりTevaです。🍂 最近のお気に入りは t…","snippet":"今年の夏、LAから始まりずっとお世話になったTevaのサンダル。 東京に戻ってきて、秋の足元もやっぱりTevaです。🍂 最近のお気に入りは tevajapan の ReEmber Camp🏕️ これがまた、とにかく履きやすい！ さっと脱ぎ履きできるし、裸足で履いても足がぽかぽか。 ふかふかの履き心地で、たくさん歩く日にもぴったり。 かかとを踏んでスリッパみたいにも履けるから…","url":"https://www.instagram.com/p/DeyF3WPElJ_/","sentiment":"positive","reach":364856,"tags":["teva","social","reember","comfort","ss_sandal"]},{"id":"doc_48","date":"2026-10-22","platform":"Instagram","source":"mito_natsume","title":"tevaのReEmber Camp/リエンバーキャンプが主役の3つのコーデ🙌 ササッと履ける楽ちんなスリッポンタイプ🧚‍♀️ ぽってりしたデ…","snippet":"tevaのReEmber Camp/リエンバーキャンプが主役の3つのコーデ🙌 ササッと履ける楽ちんなスリッポンタイプ🧚‍♀️ ぽってりしたデザインがかなりツボです🥹🤎 靴の甲の部分がキルティングの撥水仕上げになってて、雨の日やアウトドアなおでかけにもぴったりです！キルティングのふわふわした履き心地のおかけでたくさん歩けました〜🚶‍♀️‍➡️✨ そして、かかとを踏んで履…","url":"https://www.instagram.com/reel/DeyMniIBpw3/","sentiment":"positive","reach":217437,"tags":["teva","social","reember","comfort","fashion","outdoor"]},{"id":"doc_12","date":"2026-10-21","platform":"オンライン報道","source":"毎日新聞","title":"いつもの着こなしを即最旬にアップデートできるTevaのブラウンスニーカーはマストハブ！「ReEmber Camp 」「NeoGamma LTR 」など人気モデルで展開中。（PR TIMES）","snippet":"今季の足元はブラウンじゃないとはじまらない！ （2026年10月20日）- TOKYO, Japan - 1984年に世界で初めてストラップ付きスポーツサンダルを開発したTeva（テバ）では、自然の中で自由に楽しむためのフットウェアを提案し続けてきました。2026年秋冬の足元のトレンドであるブラウンスニーカーを、Tevaではさまざまな人気モデルでラインナップしています。 ここ数…","url":"https://mainichi.jp/articles/20261021/pr2/00m/020/019000c","sentiment":"neutral","reach":12969552,"tags":["teva","news","reember","hurricane","neogamma","maryjane","waterproof","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_27","date":"2026-10-21","platform":"ブログ","source":"ブログ","title":"【サンダルの履きやすさで暖かい】テバ「リエンバー キャンプ」が秋冬の街歩きからオフィスまで無敵な理由【識者がガチ検証】","snippet":"【サンダルの履きやすさで暖かい】テバ「リエンバー キャンプ」が秋冬の街歩きからオフィスまで無敵な理由【識者がガチ検証】の画像一覧 秋冬になったら、スポーツサンダルはお役御免……は大間違い。肌寒くなったこの季節だからこそ活躍するモデルもあるんです。業界のパイオニアであるTeva（テバ）の「リエンバー キャンプ」なら、スポーツサンダル特有の履き心地のよさはそのままに、これからの時期…","url":"https://monomax.jp/archives/364639/","sentiment":"positive","reach":759448,"tags":["teva","social","reember","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_61","date":"2026-10-21","platform":"X (Twitter)","source":"MonoMaxWeb","title":"#PR 【サンダルの履きやすさで暖かい】テバ「リエンバー キャンプ」が秋冬の街歩きからオフィスまで無敵な理由【識者がガチ検証】 | MonoMa…","snippet":"#PR 【サンダルの履きやすさで暖かい】テバ「リエンバー キャンプ」が秋冬の街歩きからオフィスまで無敵な理由【識者がガチ検証】 | MonoMax（モノマックス） - https://t.co/f0EPF2FBjx #teva #テバ #リエンバーキャンプ","url":"https://x.com/MonoMaxWEB/status/2113043492494885025","sentiment":"positive","reach":100144,"tags":["teva","social","reember","comfort","fashion","outdoor","ss_sandal"]},{"id":"doc_8","date":"2026-10-20","platform":"オンライン報道","source":"TBS NEWS DIG","title":"いつもの着こなしを即最旬にアップデートできるTevaのブラウンスニーカーはマストハブ！「ReEmber Camp 」「NeoGamma LTR 」など人気モデルで展開中。","snippet":"Deckers Japan合同会社 Deckers Japan合同会社 今季の足元はブラウンじゃないとはじまらない！ （2026年10月20日）- TOKYO, Japan - 1984年に世界で初めてストラップ付きスポーツサンダルを開発したTeva（テバ）では、自然の中で自由に楽しむためのフットウェアを提案し続けてきました。2026年秋冬の足元のトレンドであるブラウンスニーカ…","url":"https://newsdig.tbs.co.jp/articles/prtimes/3026450?display=1","sentiment":"neutral","reach":38883268,"tags":["teva","news","reember","hurricane","neogamma","maryjane","waterproof","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_19","date":"2026-10-20","platform":"オンライン報道","source":"ウレぴあ総研","title":"「歩ける」と「かわいい」を諦めない。Tevaのメリージェーンなら丸1日歩き回ってもへっちゃらだった","snippet":"オギユカ 京都の2SLDKで夫と二人暮らし。古着やAMBIDEXの服が好き。作家ものの雑貨に囲まれた暮らしのなかで、機能性だけでなく「心が躍るか」を判断基準にするデザイン偏愛ライターです。定番よりも作り手のこだわりが光るユニークなプロダクトを紹介しています。「持ちものぜんぶが自分の世界観」でありたい。 この人物の記事一覧へ 10月に入って、朝晩の空気がひんやりしてきました。 夏…","url":"https://ure.pia.co.jp/articles/-/3516081","sentiment":"neutral","reach":1679168,"tags":["teva","news","hurricane","maryjane","comfort","outdoor","gift","ss_sandal"]},{"id":"doc_33","date":"2026-10-20","platform":"Instagram","source":"shibasaaki","title":"👞TevaのReEmber Camp(リエンバーキャンプ)を履いて軽井沢へ〜♡ かかとを踏んでも履ける2WAY仕様になってて さくっと夜星を見…","snippet":"👞TevaのReEmber Camp(リエンバーキャンプ)を履いて軽井沢へ〜♡ かかとを踏んでも履ける2WAY仕様になってて さくっと夜星を見に行くときはかかとを踏んで、しっかりお散歩のときはかかとありで^_^ (走り回ったよin公園🛝) ふわっと包み込んでくれるあたたかい感じ もありながら、しっかりさもある履き心地。 サンダルのイメージなTevaだったけども 冬にすごいお…","url":"https://www.instagram.com/p/DetsZPVo7Kk/","sentiment":"positive","reach":451910,"tags":["teva","social","reember","comfort","outdoor","ss_sandal"]},{"id":"doc_103","date":"2026-10-20","platform":"オンライン報道","source":"GENIC PRESS(ジェニックプレス)","title":"Teva 2026年秋冬ブラウンスニーカーコレクションの魅力とラインナップ","snippet":"（2026年10月20日）— TOKYO, Japan — 1984年に世界で初めてストラップ付きスポーツサンダルを開発したTeva（テバ）では、自然の中で自由に楽しむためのフットウェアを提案し続けてきました。2026年秋冬の足元のトレンドであるブラウンスニーカーを、Tevaではさまざまな人気モデルでラインナップしています。 ここ数年、人気が高まっているブラウン。2025年秋冬…","url":"https://genicpress.com/2314710/","sentiment":"neutral","reach":58896,"tags":["teva","hurricane","news","reember","neogamma","maryjane","waterproof","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_64","date":"2026-10-19","platform":"Instagram","source":"rororuko","title":"tevajapan のリエンバー サクッとそこまでお出かけの時も カフェデートでおしゃれしたい時も かかとを踏んでも履ける2WAYなのでぱちっと…","snippet":"tevajapan のリエンバー サクッとそこまでお出かけの時も カフェデートでおしゃれしたい時も かかとを踏んでも履ける2WAYなのでぱちっときまる🤍 #リエンバー #ReEmberCamp #Teva #テバ #PR","url":"https://www.instagram.com/reel/Deq7DjFhaCg/","sentiment":"neutral","reach":168090,"tags":["teva","social","reember","comfort"]},{"id":"doc_76","date":"2026-10-19","platform":"Instagram","source":"kurumi_nakata","title":"tevajapan からリラックスムードなシューズが届きました🍁🍂 秋は散歩が楽しいです。今が一番好きな季節！ #リエンバー #ReEmbe…","snippet":"tevajapan からリラックスムードなシューズが届きました🍁🍂 秋は散歩が楽しいです。今が一番好きな季節！ #リエンバー #ReEmberCamp #Teva #テバ #PR","url":"https://www.instagram.com/p/Deq_kBqE-8x/","sentiment":"positive","reach":158807,"tags":["teva","social","reember"]},{"id":"doc_81","date":"2026-10-19","platform":"X (Twitter)","source":"BEAUTY&YOUTH｜ビューティー＆ユース","title":"旬のメリージェーンデザイン🤍 ＜Teva＞AMPSOLE GAILA MARY JANE 秋冬はソックスやタイツとともに、ミニ丈ボトムと合わせ…","snippet":"旬のメリージェーンデザイン🤍 ＜Teva＞AMPSOLE GAILA MARY JANE 秋冬はソックスやタイツとともに、ミニ丈ボトムと合わせるのがおすすめです◎ ➤23～25cm展開 ➤詳細 https://t.co/0Omp37CGbH 【ビューティーアンドユース】 https://t.co/zoKxwUJD2o","url":"https://x.com/BEAUTYandYOUTH/status/2112117831752122690","sentiment":"neutral","reach":157236,"tags":["teva","social","maryjane"]},{"id":"doc_6","date":"2026-10-17","platform":"オンライン報道","source":"Yahoo!ニュース Japan","title":"Tevaからメリージェーンが登場！快適＆おしゃれすぎる履き心地の新作シューズの注目ポイント","snippet":"アウトドアブランド「Teva（テバ）」の人気モデル「Hurricane Ampsole Gaila（ハリケーン アンプソール ガイラ）」のDNAを受け継いだ最新作「Ampsole Gaila Mary Jane（アンプソール ガイラ メリージェーン）」が登場した。 Tevaならではの履き心地はそのままに、旬の「メリージェーン」デザインを取り入れた新モデル。アウトドアでも日常で…","url":"https://news.yahoo.co.jp/articles/f9bddeb337640f7cdc95ee112f42d960fd05f897","sentiment":"positive","reach":125527061,"tags":["teva","news","hurricane","maryjane","comfort","fashion","outdoor","ss_sandal"]},{"id":"doc_43","date":"2026-10-17","platform":"Instagram","source":"hina_kurose","title":"ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ Autumn OOTD with Teva NeoGammaLTR🖤 秋冬らしいスエード素材が可愛いNeoGamm…","snippet":"ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ Autumn OOTD with Teva NeoGammaLTR🖤 秋冬らしいスエード素材が可愛いNeoGammaLTR 深い色味のカラータイツとスエードのスニーカーとの 組み合わせ、めちゃくちゃかわいくないですか？ 今年の秋冬はまりそう🥺 #NeoGammaLTR #Teva #テバ #PR tevajapan","url":"https://www.instagram.com/reel/DemI3bBJMoU/","sentiment":"positive","reach":718825,"tags":["teva","social","neogamma"]},{"id":"doc_83","date":"2026-10-17","platform":"X (Twitter)","source":"BEAUTY&YOUTH｜ビューティー＆ユース","title":"Tevaといえば…サンダル？ そんなイメージを覆す、注目のスニーカー。 立体的なパネルワークと丸みのあるフォルムで、足元にほどよい存在感をプラス…","snippet":"Tevaといえば…サンダル？ そんなイメージを覆す、注目のスニーカー。 立体的なパネルワークと丸みのあるフォルムで、足元にほどよい存在感をプラス。 アクティブさと日常使いしやすさを兼ね備えた一足です◎","url":"https://x.com/BEAUTYandYOUTH/status/2111413160716702032","sentiment":"positive","reach":157210,"tags":["teva","social","ss_sandal"]},{"id":"doc_45","date":"2026-10-16","platform":"Instagram","source":"veryweb.jp","title":"【JAMIE KAY】 ニュージーランドで2013年に創業したキッズ＆ベビーブランド。 オーガニックコットン素材、やさしい色味、デザイナーの手描…","snippet":"【JAMIE KAY】 ニュージーランドで2013年に創業したキッズ＆ベビーブランド。 オーガニックコットン素材、やさしい色味、デザイナーの手描きによるオリジナルのプリントで人気に🌼 ぬいぐるみやギフトボックスもあり、出産のお祝いにもぴったりです。サイズ展開は60〜120㎝。 住所：新宿区新宿3 -14- 1 伊勢丹新宿店本館6階 テイストフルスタイ ル 営業時間：10:00…","url":"https://www.instagram.com/p/DejYGMcDQ3e/","sentiment":"neutral","reach":499205,"tags":["teva","social","gift","ss_sandal"]},{"id":"doc_138","date":"2026-10-16","platform":"オンライン報道","source":"smt.docomo.ne.jp","title":"【1足で2度おいしい】SHAKAの新作スエードミュールが優秀すぎる！フリンジ着脱で魅せる秋の“万能シューズ”","snippet":"秋の足元に落ち着いた上品さと、程よい抜け感をプラスしたい方へ。サンダルでおなじみのSHAKA（シャカ）から、クラシカルなボートモカシンを2WAYミュールへとアレンジした秋冬の注目作「TIPI BOAT MOC MULE SUEDE」が登場。肉厚な牛革スエードの風合いに加え、取り外しできるダブルフリンジで1足で2通りの表情が楽しめる優れもの。街履きから秋のアウトドア・レジャーまで…","url":"https://topics.smt.docomo.ne.jp/article/smartmag/trend/smartmag-136619","sentiment":"neutral","reach":24665664,"tags":["comp","shaka"]},{"id":"doc_100","date":"2026-10-15","platform":"オンライン報道","source":"NEWS jp","title":"【2026年版】人気のメンズアウトドアシューズ14選！キャンプにおすすめの防水・街履き両用モデルも","snippet":"登山やキャンプ、街歩きまで活躍する「アウトドアシューズ」。メンズ向けの防水性や通気性に優れた最新モデルから、おしゃれで街にも馴染むスニーカータイプまで幅広くご紹介します。季節や用途に合った選び方も解説。2026年の人気モデルをチェックして、理想の一足を見つけましょう！ ※本記事には、プロモーションが含まれています。 アウトドアシューズとは？ アウトドアシューズは、 山道やキャン…","url":"https://news.jp/i/1483572987345650365","sentiment":"positive","reach":3586326,"tags":["teva","reember","news","waterproof","comfort","fashion","outdoor","gift","ss_sandal","comp","chaco"]},{"id":"doc_154","date":"2026-10-14","platform":"オンライン報道","source":"LEE","title":"3連休なに着てた？晴れて気温上昇の10月3連休コーデ","snippet":"こんにちは！ななおです。 10月3連休が終わってしまいました･･･ 晴れて気温上昇。いきなり暑くなったこの3日間なに着てた？をお届けします。 Day1 ちょっとアウトドアミックス 全身だけの写真を撮るのを忘れたました。 PASS THE BATON MARKET Vol.22の会場前で撮ったお写真となります。 この日はバンフ・マウンテン・フィルム・フェスティバルからのはしごだっ…","url":"https://lee.hpplus.jp/100nintai/3761862/","sentiment":"neutral","reach":2731532,"tags":["comp","chaco"]},{"id":"doc_32","date":"2026-10-10","platform":"Instagram","source":"rio_uchida","title":"今日はTevaのスニーカーに合わせたコーデだよ🍂 2000年代のGammaを復刻したネオガンマLTR。スエードがこれからの季節にぴったりだし、…","snippet":"今日はTevaのスニーカーに合わせたコーデだよ🍂 2000年代のGammaを復刻したネオガンマLTR。スエードがこれからの季節にぴったりだし、靴紐を結ばなくていいのもお気に入りポイント🤍そして歩きやすい！ 色はブラックと悩んだけどフムスに✨ ニットとスウェットでカジュアルなワントーンコーデにしたんだー！ みんなも是非チェックしてね✌️ #NeoGammaLTR #Teva …","url":"https://www.instagram.com/p/DeTyFbYgetv/","sentiment":"neutral","reach":1618892,"tags":["teva","social","neogamma","comfort","fashion"]},{"id":"doc_74","date":"2026-10-10","platform":"Instagram","source":"shiho_takechi","title":"まだ暑い沖縄だけど、足元から少しずつ秋支度🍂 サンダルのイメージが強かったTeva。 こんなスエードのシューズもあるんだ、と気になった「Neo…","snippet":"まだ暑い沖縄だけど、足元から少しずつ秋支度🍂 サンダルのイメージが強かったTeva。 こんなスエードのシューズもあるんだ、と気になった「NeoGamma LTR」。 沖縄に移住してからサンダルばかりで、スニーカーの締め付けを窮屈に感じることもあったんだけど、これは足先がぎゅっとならず、開放感があってめっちゃラク。 最近、スニーカーはこればかり履いてます☺️ やわらかなベージュ…","url":"https://www.instagram.com/p/DeT0CVglE9G/","sentiment":"positive","reach":164363,"tags":["teva","social","neogamma","fashion","ss_sandal"]},{"id":"doc_24","date":"2026-10-06","platform":"オンライン報道","source":"TRILL","title":"【大人コンフォートサンダル5選】ビーチリゾートやホテルのプールで活躍！","snippet":"大人の旅は気楽な着心地はもちろん、おしゃれ心も絶対に満たしたい！ 写真やSNSでも見映えするおしゃれ感に着まわし力、かさばりにくくてシワも気にならない機能性を備えたアイテムをピックアップ。 インレッドウェブ ロケ出張が多い編集Kがリサーチ！ 国内外問わずロケ出張が多く、毎回、快適でおしゃれ感のあるコーデについて追及。プラベではライブ参戦服も込みでコーデを考える推し活旅を満喫中。…","url":"https://trilltrill.jp/articles/5082684","sentiment":"neutral","reach":25758855,"tags":["teva","news","comfort","fashion","ss_sandal"]},{"id":"doc_31","date":"2026-10-02","platform":"Instagram","source":"mizuki_yamamoto_official","title":"☾𓈒𓂂𓏸 Teva 秋冬の新作スニーカー「NeoGamma LTR」。 Tevaというと、サンダルのイメージが強かったのですが、スニーカー…","snippet":"☾𓈒𓂂𓏸 Teva 秋冬の新作スニーカー「NeoGamma LTR」。 Tevaというと、サンダルのイメージが強かったのですが、スニーカーもあるんですね。 しかもホールド感があってとっても履きやすい〜 秋らしいスエード素材でシンプルなデザインなので、涼しくなってきたこれからの季節色んなシーンで出番が増えそうです。 #NeoGammaLTR #Teva #テバ #PR te…","url":"https://www.instagram.com/p/Dd_OGqPGozi/","sentiment":"neutral","reach":1014586,"tags":["teva","social","neogamma","comfort","ss_sandal"]},{"id":"doc_72","date":"2026-10-02","platform":"掲示板","source":"掲示板","title":"《尼崎・医師が妻をバラバラに》「白いベンツに乗って裕福…仲の良さそうな夫婦だった」逮捕された夫は「最近は妻の話をしなかった」犯行後に身を寄せた親族が話す\"父と子\" | ガールズちゃんねる - Girls Channel -","snippet":"419 飲食店の店主が店で履いてた靴なんでしょ？ ブランドと言っても、ハイブランドじゃなくて「テバのサンダル」とか「ナイキのエアマックス」とかじゃないの？ ＞奥さんの方は40代よりもうちょい若く見えて、明るくてよくしゃべる方でした。アパレルが好きそうな雰囲気で、髪も茶髪で私の履いてる靴を見て『これ◯◯のブランドだよね』と声をかけてくれたりね","url":"https://girlschannel.net/topics/6291359/1#comment473","sentiment":"neutral","reach":164589,"tags":["teva","social","ss_sandal"]},{"id":"doc_90","date":"2026-10-02","platform":"Instagram","source":"nonoka__n","title":"🍇じゃなくて🍎🫣 ⁡ tops sezane skirt uniqlo_jp 🍎socks mp_japan shoes tevajap…","snippet":"🍇じゃなくて🍎🫣 ⁡ tops sezane skirt uniqlo_jp 🍎socks mp_japan shoes tevajapan bag minitmute minitmute_jp ⁡ #156cmコーデ #sezane #ユニクロ #teva #minitmute","url":"https://www.instagram.com/reel/Dd_OlStP_7g/","sentiment":"neutral","reach":161201,"tags":["teva","social","fashion"]},{"id":"doc_70","date":"2026-09-30","platform":"Instagram","source":"popeye_magazine_official","title":"最近、足元は少しシュッとしたロープロファイルなスニーカーが気になっている。ただ、底の薄さが少し心許ないのが悩みの種だった。そんなモヤモヤを解決し…","snippet":"最近、足元は少しシュッとしたロープロファイルなスニーカーが気になっている。ただ、底の薄さが少し心許ないのが悩みの種だった。そんなモヤモヤを解決してくれたのが、〈Teva〉から新しく登場した「NeoGamma LTR」。2000年代初頭のアプローチシューズ「Gamma」を現代的にアップデートしたこの一足は、当時のなごりで、前側がグッと反り上がったようなデザインになっているのが魅力…","url":"https://www.instagram.com/p/Dd275wIzQha/","sentiment":"positive","reach":1167137,"tags":["teva","social","neogamma","fashion","outdoor"]},{"id":"doc_22","date":"2026-09-28","platform":"オンライン報道","source":"LEE","title":"「Teva（テバ）」は“スポサンじゃないほう”も優秀！旬のメリージェーンで足元をお洒落に更新【2026秋】","snippet":"スポーツサンダルでおなじみの「Teva（テバ）」から、厚底ソールとメリージェーンを組み合わせた旬ムード漂う新作が登場。 はくだけでこなれて見える「Ampsole Gaila Mary Jane（アンプソール ガイラ メリージェーン）」をご紹介します。 アンプソール ガイラ メリージェーン（￥16500） 新作は、人気モデル「Hurricane Ampsole Gaila」のエッ…","url":"https://lee.hpplus.jp/column/3720419/","sentiment":"neutral","reach":3370745,"tags":["teva","news","hurricane","maryjane","waterproof","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_108","date":"2026-09-28","platform":"X (Twitter)","source":"キイロ🏕️キャンプ","title":"Tevaの代名詞サンダルをトレイル仕様にした「Hurricane Trailsetter GTX」が登場 Tevaの「Hurricane」シリー…","snippet":"Tevaの代名詞サンダルをトレイル仕様にした「Hurricane Trailsetter GTX」が登場 Tevaの「Hurricane」シリーズからGORE-TEXメンブレンを搭載したトレイルシューズがラインナップ ・防水透湿性に優れたGORE-TEX採用でぬかるみや雨天にも対応 ・濡れた路面や不整地でもしっかりグリップするアウトソール ・サンダル由来のフィット感とホールド力…","url":"https://x.com/kiiro/status/2104588496161984613","sentiment":"positive","reach":12044,"tags":["teva","hurricane","social","waterproof","outdoor","ss_sandal"]},{"id":"doc_109","date":"2026-09-28","platform":"X (Twitter)","source":"流行ストリートマガジン🚀月間30万アクセス","title":"TevaのHURRICANE XLT JRが75%OFF、1,569円に。 ・参考価格 6,380円 → 1,569円 9月28日19時時点のA…","snippet":"TevaのHURRICANE XLT JRが75%OFF、1,569円に。 ・参考価格 6,380円 → 1,569円 9月28日19時時点のAmazon価格 https://t.co/vcofyqIvFT","url":"https://x.com/fashion_street0/status/2104524378100916430","sentiment":"neutral","reach":20474,"tags":["teva","hurricane","social"]},{"id":"doc_26","date":"2026-09-27","platform":"オンライン報道","source":"LINE NEWS","title":"下山後の足をふんわり包む！Tevaの秋冬定番「ReEmber Camp」に差し色にぴったりな新色が登場","snippet":"2026年9月27日 23:00 YAMA HACK 下山後やテント場でのリラックスタイムに！脱ぎ履きラクラク＆しっかり歩ける万能シューズ 登山靴を脱いだあとの解放感は格別ですよね。Tevaの「ReEmber Camp（リエンバー キャンプ）」は、靴ひもを使わず気軽に脱ぎ履きできるモックシューズ。ふっくらとしたキルティング素材が足全体を暖かく包み込み、山行後の足をやさしく癒やし…","url":"https://news.line.me/detail/oa-rp38567/whqxjyw90msd?mediadetail=1","sentiment":"neutral","reach":2878173,"tags":["teva","news","reember","comfort","fashion","outdoor","gift","ss_sandal"]},{"id":"doc_110","date":"2026-09-27","platform":"オンライン報道","source":"Yama Hack","title":"下山後の足をふんわり包む！Tevaの秋冬定番「ReEmber Camp」に差し色にぴったりな新色が登場","snippet":"Tevaの秋冬定番モックシューズ「ReEmber Camp（リエンバー キャンプ）」に 色鮮やかな新色 が登場！ 暖かく快適な履き心地と高い安定感 を両立し、撥水加工やサステナブル素材も採用。山帰りのリラックスタイムから街使いまで幅広く活躍する注目の一足です。 制作者 YAMA HACK編集部 月間350万人が訪れる日本最大級の登山メディア『YAMA HACK』の運営＆記事編集…","url":"https://yamahack.com/7940","sentiment":"neutral","reach":1142571,"tags":["teva","news","reember","neogamma","waterproof","comfort","fashion","outdoor","gift","ss_sandal"]}]};
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+function sentBadge(s) {
+  if (s === "positive") return '<span class="pill pos">ポジティブ</span>';
+  if (s === "negative") return '<span class="pill neg">ネガティブ</span>';
+  return '<span class="pill neu">ニュートラル</span>';
+}
+
+function renderCard(d) {
+  return '<div class="ev-card">' +
+    '<div class="ev-top"><span>' + esc(d.date) + ' ｜ <strong>' + esc(d.platform) + '</strong>（' + esc(d.source) + '）</span>' + sentBadge(d.sentiment) + '</div>' +
+    '<a class="ev-title" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.title) + '</a>' +
+    '<div class="ev-snip">' + esc(d.snippet) + '</div>' +
+    '</div>';
+}
+
+function openModal(tag, title) {
+  document.getElementById("modalTitle").textContent = title;
+  const matched = DATA.docs.filter(d => d.tags.includes(tag));
+  const body = document.getElementById("modalBody");
+  if (!matched.length) {
+    body.innerHTML = '<div style="padding:16px;color:#64748b;">該当するサンプル記事がありません。</div>';
+  } else {
+    body.innerHTML = '<div style="font-size:12px;color:#64748b;margin-bottom:4px;">表示件数：' + Math.min(matched.length, 30) + '件（全' + matched.length + '件の収録根拠から新しい順）</div>' +
+      matched.slice(0, 30).map(renderCard).join("");
+  }
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+// Populate product table
+document.getElementById("productTableBody").innerHTML = DATA.products.map(p =>
+  '<tr class="row-click" onclick="openModal(\'' + p.key + '\', \'' + esc(p.name) + '：根拠記事・投稿\')">' +
+  '<td><strong>' + esc(p.name) + '</strong></td>' +
+  '<td class="num"><strong>' + p.count.toLocaleString() + '件</strong></td>' +
+  '<td class="num"><span class="pill pos">' + p.posPct.toFixed(1) + '%</span></td>' +
+  '<td style="font-size:12px;color:#475569;">' + esc(p.note) + '</td>' +
+  '</tr>'
+).join("");
+
+// Populate theme table
+document.getElementById("themeTableBody").innerHTML = DATA.themes.map(t =>
+  '<tr class="row-click" onclick="openModal(\'' + t.key + '\', \'' + esc(t.name) + '：根拠記事・投稿\')">' +
+  '<td><strong>' + esc(t.name) + '</strong></td>' +
+  '<td class="num"><strong>' + t.count.toLocaleString() + '件</strong><br><span style="font-size:11px;color:#64748b;">(' + t.sharePct.toFixed(1) + '%)</span></td>' +
+  '<td class="num"><span class="pill pos">' + t.posPct.toFixed(1) + '%</span></td>' +
+  '<td style="font-size:12px;color:#475569;">' + esc(t.desc) + '</td>' +
+  '</tr>'
+).join("");
+
+// Populate competitor table
+document.getElementById("compTableBody").innerHTML = DATA.competitors.map(c =>
+  '<tr class="row-click ' + (c.key === "teva" ? "highlight-row" : "") + '" onclick="openModal(\'' + c.key + '\', \'' + esc(c.name) + '：根拠記事・投稿\')">' +
+  '<td><strong>' + esc(c.name) + (c.key === "teva" ? ' ★' : '') + '</strong></td>' +
+  '<td class="num"><strong>' + c.total.toLocaleString() + '</strong></td>' +
+  '<td class="num">' + c.sov.toFixed(1) + '%</td>' +
+  '<td class="num">' + c.news.toLocaleString() + ' <span style="font-size:11px;color:#0f766e;">(' + c.newsPct.toFixed(1) + '%)</span></td>' +
+  '<td class="num">' + c.x.toLocaleString() + ' / ' + c.ig.toLocaleString() + '</td>' +
+  '<td class="num"><span class="pill pos">' + c.posPct.toFixed(1) + '%</span> <span class="pill neu">' + c.negPct.toFixed(1) + '%</span></td>' +
+  '</tr>'
+).join("");
+
+// Filterable evidence grid
+function renderEvidence(tag) {
+  const matched = DATA.docs.filter(d => d.tags.includes(tag)).slice(0, 12);
+  document.getElementById("evGrid").innerHTML = matched.map(renderCard).join("");
+}
+document.getElementById("filterBar").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderEvidence(btn.dataset.tag);
+});
+renderEvidence("teva");
+
+// Charts
+Chart.defaults.font.family = '"Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+Chart.defaults.color = "#475569";
+
+// 1. Trend Chart
+new Chart(document.getElementById("trendChart"), {
+  type: "line",
+  data: {
+    labels: DATA.daily.map(d => d.date.slice(5)),
+    datasets: [
+      {
+        label: "Teva全体（件/日）",
+        data: DATA.daily.map(d => d.total),
+        borderColor: "#0f766e",
+        backgroundColor: "rgba(15, 118, 110, 0.12)",
+        borderWidth: 2, pointRadius: 1.5, pointHoverRadius: 5, fill: true, tension: 0.25
+      },
+      {
+        label: "うちオンライン報道（件/日）",
+        data: DATA.daily.map(d => d.news),
+        borderColor: "#c2410c",
+        backgroundColor: "rgba(194, 65, 12, 0.08)",
+        borderWidth: 1.8, pointRadius: 1, pointHoverRadius: 4, fill: false, tension: 0.25
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: () => openModal("teva", "Teva全体：過去90日間の主要報道・SNS"),
+    plugins: { legend: { position: "top" }, tooltip: { mode: "index", intersect: false } },
+    scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { beginAtZero: true, grid: { color: "#f1f5f9" } } }
+  }
+});
+
+// 2. Platform Doughnut
+new Chart(document.getElementById("platformChart"), {
+  type: "doughnut",
+  data: {
+    labels: DATA.platforms.map(p => p.name + " (" + p.count + ")"),
+    datasets: [{
+      data: DATA.platforms.map(p => p.count),
+      backgroundColor: DATA.platforms.map(p => p.color),
+      borderWidth: 2, borderColor: "#ffffff"
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: "56%",
+    onClick: (e, els) => {
+      if (els.length) {
+        const p = DATA.platforms[els[0].index];
+        openModal(p.tag, p.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { position: "right", labels: { boxWidth: 12, font: { size: 11.5 } } } }
+  }
+});
+
+// 3. Products Stacked Bar
+new Chart(document.getElementById("productChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.products.map(p => p.name),
+    datasets: [
+      { label: "ポジティブ", data: DATA.products.map(p => p.pos), backgroundColor: "#059669", borderRadius: 4 },
+      { label: "ニュートラル", data: DATA.products.map(p => p.neu), backgroundColor: "#94a3b8", borderRadius: 4 },
+      { label: "ネガティブ", data: DATA.products.map(p => p.neg), backgroundColor: "#dc2626", borderRadius: 4 }
+    ]
+  },
+  options: {
+    indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const p = DATA.products[els[0].index];
+        openModal(p.key, p.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { position: "top" } },
+    scales: { x: { stacked: true, grid: { color: "#f1f5f9" } }, y: { stacked: true, grid: { display: false } } }
+  }
+});
+
+// 4. Themes Horizontal Bar
+new Chart(document.getElementById("themeChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.themes.map(t => t.name),
+    datasets: [
+      { label: "ポジティブ", data: DATA.themes.map(t => t.pos), backgroundColor: "#0f766e", borderRadius: 4 },
+      { label: "ニュートラル・他", data: DATA.themes.map(t => t.count - t.pos), backgroundColor: "#cbd5e1", borderRadius: 4 }
+    ]
+  },
+  options: {
+    indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const t = DATA.themes[els[0].index];
+        openModal(t.key, t.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { position: "top" } },
+    scales: { x: { stacked: true, grid: { color: "#f1f5f9" } }, y: { stacked: true, grid: { display: false } } }
+  }
+});
+
+// 5. Competitor Stacked Bar
+new Chart(document.getElementById("compChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.competitors.map(c => c.name),
+    datasets: [
+      { label: "オンライン報道（件）", data: DATA.competitors.map(c => c.news), backgroundColor: "#0f766e", borderRadius: 4 },
+      { label: "SNS・その他（件）", data: DATA.competitors.map(c => c.social), backgroundColor: "#94a3b8", borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const c = DATA.competitors[els[0].index];
+        openModal(c.key, c.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { position: "top" } },
+    scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, grid: { color: "#f1f5f9" } } }
+  }
+});
+</script>
+</body>
+</html>
