@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ワタミ株式会社様｜ミライザカ・三代目鳥メロ Audiense オーディエンス比較分析レポート | Meltwater</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --teal: #0D8A84;
+    --teal-dark: #0B5E5A;
+    --teal-deep: #103A3A;
+    --teal-mid: #14A39C;
+    --teal-soft: #E7F4F3;
+    --teal-softer: #F3F9F8;
+    --amber: #C97A1C;
+    --amber-soft: #FDF3E7;
+    --ink: #1C2C30;
+    --muted: #5B6C70;
+    --line: #D4E3E1;
+    --card: #FFFFFF;
+    --bg: #F4F8F7;
+    --danger: #A44B45;
+    --shadow: 0 1px 2px rgba(16,58,58,.05), 0 8px 24px rgba(16,58,58,.06);
+    --font: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-weight: 400; line-height: 1.72; letter-spacing: 0.015em; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0.02em; line-height: 1.38; margin: 0; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px 64px; }
+
+  header.hero {
+    background: linear-gradient(155deg, #103A3A 0%, #0B5E5A 55%, #0D8A84 100%);
+    color: #fff; padding: 38px 0 34px; margin-bottom: 24px;
+  }
+  header.hero .wrap { padding-bottom: 0; }
+  .kicker { font-size: 12px; letter-spacing: .14em; opacity: .88; font-weight: 500; margin-bottom: 10px; }
+  header.hero h1 { font-size: 26px; margin-bottom: 10px; }
+  header.hero .lead { font-size: 14.5px; opacity: .92; max-width: 880px; margin: 0; }
+  header.hero .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12px; }
+  header.hero .meta span { background: rgba(255,255,255,.14); padding: 4px 12px; border-radius: 999px; }
+
+  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; position: sticky; top: 0; z-index: 20; background: rgba(244,248,247,.94); backdrop-filter: blur(8px); padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .tab-btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; transition: all .15s ease; }
+  .tab-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
+  .tab-btn.active { background: var(--teal-deep); color: #fff; border-color: var(--teal-deep); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  section { margin: 26px 0; }
+  .sec-head { margin-bottom: 14px; }
+  .sec-head .eyebrow { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+  .sec-head h2 { font-size: 20px; color: var(--teal-deep); }
+  .sec-head p { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--teal); }
+  .kpi.amber::before { background: var(--amber); }
+  .kpi .k-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .kpi .k-val { font-size: 22px; font-weight: 700; color: var(--teal-deep); line-height: 1.25; }
+  .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .badge-m { display: inline-block; background: var(--teal-soft); color: var(--teal-dark); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .badge-t { display: inline-block; background: var(--amber-soft); color: var(--amber); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+
+  .exec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .exec-grid { grid-template-columns: 1fr; } }
+  .brand-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); border-top: 5px solid var(--teal); }
+  .brand-box.torimero { border-top-color: var(--amber); }
+  .brand-box h3 { font-size: 17px; color: var(--teal-deep); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-box ul { margin: 10px 0 0; padding-left: 18px; font-size: 13.5px; }
+  .brand-box li { margin-bottom: 6px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  .chart-wrap { position: relative; height: 290px; margin-top: 10px; }
+  .chart-title { font-size: 14px; font-weight: 700; color: var(--teal-deep); margin-bottom: 4px; }
+  .chart-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.cmp th, table.cmp td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  table.cmp th { background: var(--teal-softer); color: var(--teal-deep); font-weight: 700; font-size: 12px; }
+  table.cmp td.num, table.cmp th.num { text-align: right; }
+  .muted { color: var(--muted); }
+  .handle { color: var(--muted); font-size: 11.5px; font-weight: 400; }
+  .mult-badge { display: inline-block; background: var(--teal-soft); color: var(--teal-dark); font-weight: 700; font-size: 11.5px; padding: 2px 7px; border-radius: 6px; }
+
+  .seg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .seg-grid { grid-template-columns: 1fr; } }
+  .seg-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(16,58,58,.04); }
+  .seg-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .seg-rank { color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; flex-shrink: 0; margin-top: 2px; }
+  .seg-title-wrap { flex: 1; }
+  .seg-title-wrap h4 { font-size: 14.5px; color: var(--teal-deep); }
+  .seg-en { font-size: 11px; color: var(--muted); }
+  .seg-size { text-align: right; flex-shrink: 0; }
+  .seg-size strong { display: block; font-size: 17px; color: var(--teal-deep); line-height: 1.2; }
+  .seg-size span { font-size: 11px; color: var(--muted); }
+  .gender-mini { margin: 6px 0 10px; }
+  .gm-bar { height: 7px; border-radius: 999px; overflow: hidden; display: flex; background: #e8efef; }
+  .gm-f { background: #D96B83; }
+  .gm-m { background: #2D7D9A; }
+  .gm-lbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .seg-desc { font-size: 12.5px; color: var(--ink); margin: 0 0 10px; }
+  .seg-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .tag { background: var(--teal-softer); border: 1px solid var(--line); color: var(--teal-deep); font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+  .seg-infs { font-size: 11.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+  .cluster-img-wrap { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .cluster-img-wrap img { max-width: 100%; height: auto; max-height: 360px; border-radius: 8px; }
+
+  .bar-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .bar-track { height: 10px; background: var(--teal-softer); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+
+  .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .action-grid { grid-template-columns: 1fr; } }
+  .action-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+  .action-card .ac-num { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: .1em; margin-bottom: 6px; }
+  .action-card h3 { font-size: 15px; color: var(--teal-deep); margin-bottom: 8px; }
+  .action-card p { font-size: 13px; margin: 0; color: var(--ink); }
+
+  .prompt-box { background: var(--teal-deep); color: #E7F4F3; border-radius: 12px; padding: 18px 20px; font-size: 13px; }
+  .prompt-box h4 { color: #fff; font-size: 14px; margin-bottom: 10px; }
+  .prompt-item { background: rgba(255,255,255,.08); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.6; }
+  .prompt-item:last-child { margin-bottom: 0; }
+
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">MELTWATER × AUDIENSE INSIGHTS MCP REPORT ｜ ワタミ株式会社 外食販促企画部様 向け</div>
+    <h1>「ミライザカ」vs「三代目鳥メロ」オーディエンス比較分析レポート</h1>
+    <p class="lead">両ブランドの公式Xフォロワー（計11,562人）をAudiense Insights MCPでライブ解析。同じワタミグループの居酒屋ブランドでありながら、性別・年齢層・購買影響要因・共通フォローブランドが明確に二極化している構造を可視化しました。</p>
+    <div class="meta">
+      <span>分析日：2026年12月25日（JST）</span>
+      <span>ミライザカ（@miraizaka_2016）：8,977人／8セグメント</span>
+      <span>三代目鳥メロ（@torimero_TW）：2,585人／8セグメント</span>
+      <span>比較基準：日本Xユーザー基準値（Japan Baseline）</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">1. 2ブランド比較サマリー</button>
+    <button class="tab-btn" onclick="switchTab('miraizaka', this)">2. ミライザカ深掘り（8,977人）</button>
+    <button class="tab-btn" onclick="switchTab('torimero', this)">3. 三代目鳥メロ深掘り（2,585人）</button>
+    <button class="tab-btn" onclick="switchTab('strategy', this)">4. 販促・メニュー企画への示唆</button>
+  </div>
+
+  <!-- TAB 1: OVERVIEW -->
+  <div id="tab-overview" class="tab-panel active">
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">EXECUTIVE SUMMARY</div>
+        <h2>一目でわかる2ブランドの構造差</h2>
+        <p>12月22日のお打ち合わせでお話しした「なぜ選ばれるのか／誰に届いているのか」を、実測オーディエンスデータで対比しています。</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-lbl">性別構成（完全に逆転）</div>
+          <div class="k-val">女性 64.8% vs 男性 58.8%</div>
+          <div class="k-sub"><span class="badge-m">ミライザカ</span> 女性優位（基準+10.2pt）<br><span class="badge-t">鳥メロ</span> 男性優位（基準+13.4pt）</div>
+        </div>
+        <div class="kpi amber">
+          <div class="k-lbl">35〜44歳比率（働き盛り層）</div>
+          <div class="k-val">18.1% vs 27.3%</div>
+          <div class="k-sub"><span class="badge-t">鳥メロ</span> は日本基準（16.2%）の<strong>約1.7倍</strong>。<span class="badge-m">ミライザカ</span> は18〜34歳が73.4%。</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">SNS拡散・利用チャネル</div>
+          <div class="k-val">TikTok 28.1% vs YouTube 47.0%</div>
+          <div class="k-sub"><span class="badge-m">ミライザカ</span> リポスト52.1%・SNS影響度91.4%<br><span class="badge-t">鳥メロ</span> YouTube・Spotify(22.0%)・土日活性</div>
+        </div>
+        <div class="kpi amber">
+          <div class="k-lbl">特徴的な共通フォロー</div>
+          <div class="k-val">QUOカードPay 90% vs 丸亀製麺 57%</div>
+          <div class="k-sub"><span class="badge-m">ミライザカ</span> 懸賞・お得・コンビニ系が突出<br><span class="badge-t">鳥メロ</span> 外食チェーン公式の親和性が高い</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="exec-grid">
+        <div class="brand-box">
+          <h3><span class="badge-m">ミライザカ @miraizaka_2016</span> 女性・お得・SNS拡散エンジン型</h3>
+          <ul>
+            <li><strong>女性64.8%・25〜34歳53.5%</strong>。平日（火15.4%・金15.1%）のアクティブ率が高い。</li>
+            <li>上位4セグメント（コスメ・ディズニー＆ポイ活・スイーツ・ホビーお得層）が<strong>全体の65.9%</strong>を占める。</li>
+            <li>購買影響要因は<strong>SNS 91.4%・ブランド 78.1%</strong>。リポスト率52.1%（基準21.5%の2.4倍）と拡散力が圧倒的。</li>
+            <li>QUOカードPay（90.2%・97.0倍）、コンビニ3社（91〜92%）、サントリー（90.1%）などキャンペーン系公式のフォロー率が極めて高く、<strong>「懸賞層」と「実来店層」を切り分けた企画設計</strong>がROI最大化の鍵。</li>
+          </ul>
+        </div>
+        <div class="brand-box torimero">
+          <h3><span class="badge-t">三代目鳥メロ @torimero_TW</span> 30〜40代男性・お酒・外食アクティブ型</h3>
+          <ul>
+            <li><strong>男性58.8%・35〜44歳27.3%</strong>（基準の1.7倍）。土日（日15.4%・土14.7%）のアクティブ率が高く、週末外食と好相性。</li>
+            <li>最大セグメントは<strong>スポーツ＆野球（14.8%、35–44歳42.1%）</strong>。さらに4つのセグメントで<strong>「お酒」</strong>がプロフィール頻出語に入る。</li>
+            <li>クレジットカード利用<strong>60.0%</strong>（ミライザカ48.9%）、投稿エンゲージメント（Applause 10–100: 40.9%）も高く、実消費ポテンシャルが高い。</li>
+            <li><strong>丸亀製麺（57.2%・30.6倍）、スシロー（56.9%）、ガスト（55.2%）、バーミヤン（49.7%・74.2倍）、やよい軒（49.1%・59.9倍）</strong>など外食チェーン公式を日常フォローするリアル外食ファン基盤。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">DEMOGRAPHICS &amp; BEHAVIOR COMPARISON</div>
+        <h2>属性・行動データの直接比較</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="chart-title">年齢構成の比較（日本基準値対比）</div>
+          <div class="chart-wrap"><canvas id="chartAge"></canvas></div>
+          <div class="chart-note">ミライザカは18〜34歳が73.4%と若年寄り。鳥メロは35〜44歳が27.3%と日本基準（16.2%）を大きく上回る。</div>
+        </div>
+        <div class="card">
+          <div class="chart-title">購買影響要因・利用チャネル比較</div>
+          <div class="chart-wrap"><canvas id="chartBehavior"></canvas></div>
+          <div class="chart-note">ミライザカはSNS影響度・ブランド重視・TikTokが突出。鳥メロはYouTube・Spotify・クレジットカード利用が高い。</div>
+        </div>
+      </div>
+      <div class="two-col" style="margin-top:16px;">
+        <div class="card">
+          <div class="chart-title">曜日別アクティブ推移（%）</div>
+          <div class="chart-wrap"><canvas id="chartDays"></canvas></div>
+          <div class="chart-note">ミライザカは火・金など平日中心（『直得』の日〜木訴求と相性◎）。鳥メロは土日にピークがあり週末宴会・観戦利用に強い。</div>
+        </div>
+        <div class="card">
+          <div class="chart-title">主要指標 比較一覧表</div>
+          <table class="cmp" style="margin-top:8px;">
+            <thead>
+              <tr><th>指標</th><th class="num">ミライザカ</th><th class="num">三代目鳥メロ</th><th class="num">日本基準</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>分析対象フォロワー数</td><td class="num"><strong>8,977人</strong></td><td class="num"><strong>2,585人</strong></td><td class="num muted">—</td></tr>
+              <tr><td>女性 / 男性比率</td><td class="num"><strong>64.8%</strong> / 35.2%</td><td class="num">41.2% / <strong>58.8%</strong></td><td class="num muted">54.6% / 45.4%</td></tr>
+              <tr><td>35〜44歳比率</td><td class="num">18.1%</td><td class="num"><strong>27.3%</strong></td><td class="num muted">16.2%</td></tr>
+              <tr><td>モバイル利用比率</td><td class="num">66.2%</td><td class="num"><strong>79.3%</strong></td><td class="num muted">75.5%</td></tr>
+              <tr><td>リポスト投稿比率</td><td class="num"><strong>52.1%</strong></td><td class="num">41.1%</td><td class="num muted">21.5%</td></tr>
+              <tr><td>家族の購買影響</td><td class="num">28.2%</td><td class="num"><strong>52.4%</strong></td><td class="num muted">56.3%</td></tr>
+              <tr><td>クレジットカード利用</td><td class="num">48.9%</td><td class="num"><strong>60.0%</strong></td><td class="num muted">50.4%</td></tr>
+              <tr><td>大阪・千葉・横浜の地方都市比率</td><td class="num">大阪19.4% / 広島6.9%</td><td class="num">千葉10.4% / 横浜8.6%</td><td class="num muted">東京58.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 2: MIRAIZAKA -->
+  <div id="tab-miraizaka" class="tab-panel">
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">BRAND DEEP-DIVE 01</div>
+        <h2>ミライザカ（@miraizaka_2016）8セグメント＆ペルソナ詳細</h2>
+        <p>対象オーディエンス：8,977人（2026年12月25日取得・アフィニティ自動クラスタリング8セグメント）。</p>
+      </div>
+      <div class="seg-grid">
+        
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#0D8A84">#1</span>
+          <div class="seg-title-wrap">
+            <h4>コスメ・懸賞アクティブ層</h4>
+            <div class="seg-en">Cosmetic Enthusiasts 🍰</div>
+          </div>
+          <div class="seg-size"><strong>19.3%</strong><span>1,733人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:69.7%"></span><span class="gm-m" style="width:30.3%"></span></div>
+          <div class="gm-lbl"><span>女性 69.7%</span><span>男性 30.3%</span></div>
+        </div>
+        <p class="seg-desc">女性69.7%。プロフィールに「当選報告(5.0%)」「コスメ(4.3%)」。QUOカードPay・サントリー・コンビニ3社を99%がフォロー。</p>
+        <div class="seg-tags">
+          <span class="tag">#当選報告 5.0%</span><span class="tag">#コスメ 4.3%</span><span class="tag">#ゲーム 3.9%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：QUOカードPay （クオとペイ） (99%) / SUNTORY（サントリー） (99%) / ローソン (99%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#0D8A84">#2</span>
+          <div class="seg-title-wrap">
+            <h4>ディズニー・ポイ活層</h4>
+            <div class="seg-en">Disney & Rewards 🎁</div>
+          </div>
+          <div class="seg-size"><strong>15.8%</strong><span>1,422人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:75.0%"></span><span class="gm-m" style="width:25.0%"></span></div>
+          <div class="gm-lbl"><span>女性 75.0%</span><span>男性 25.0%</span></div>
+        </div>
+        <p class="seg-desc">女性75.0%と全セグメント中最高。18〜34歳が68.9%。「ポイ活(2.6%)」「お得(2.3%)」が頻出し、小売・食品全般に関心が高い。</p>
+        <div class="seg-tags">
+          <span class="tag">#ポイ活 2.6%</span><span class="tag">#お得 2.3%</span><span class="tag">#コスメ 2.0%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：セブン‐イレブン・ジャパン (99%) / ローソン (99%) / ファミリーマート (99%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#0D8A84">#3</span>
+          <div class="seg-title-wrap">
+            <h4>スイーツ・お得大好き層</h4>
+            <div class="seg-en">Sweet Tooth Fans 🍭</div>
+          </div>
+          <div class="seg-size"><strong>15.8%</strong><span>1,420人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:65.2%"></span><span class="gm-m" style="width:34.8%"></span></div>
+          <div class="gm-lbl"><span>女性 65.2%</span><span>男性 34.8%</span></div>
+        </div>
+        <p class="seg-desc">25〜34歳が69.2%を占める中心世代。「お得(4.2%)」「大好き(3.9%)」。サントリー・QUOカードPay・コンビニ公式フォロー率100%。</p>
+        <div class="seg-tags">
+          <span class="tag">#お得 4.2%</span><span class="tag">#大好き 3.9%</span><span class="tag">#ゲーム 3.7%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：SUNTORY（サントリー） (100%) / QUOカードPay （クオとペイ） (100%) / 公式 DYNAMITE BOATRACE｜ボートレース (100%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#0D8A84">#4</span>
+          <div class="seg-title-wrap">
+            <h4>ホビー・お得コレクター層</h4>
+            <div class="seg-en">Hobby Collectors 🎉</div>
+          </div>
+          <div class="seg-size"><strong>15.0%</strong><span>1,351人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:71.0%"></span><span class="gm-m" style="width:29.0%"></span></div>
+          <div class="gm-lbl"><span>女性 71.0%</span><span>男性 29.0%</span></div>
+        </div>
+        <p class="seg-desc">女性71.0%、25〜34歳58.6%。「お得(5.5%)」「ポイ活(3.3%)」が最も色濃く、キャンペーン拡散のコアエンジン。</p>
+        <div class="seg-tags">
+          <span class="tag">#お得 5.5%</span><span class="tag">#ポイ活 3.3%</span><span class="tag">#大好き 2.3%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：セブン‐イレブン・ジャパン (100%) / ファミリーマート (100%) / QUOカードPay （クオとペイ） (99%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#0D8A84">#5</span>
+          <div class="seg-title-wrap">
+            <h4>アニメ・ゲーム層</h4>
+            <div class="seg-en">Anime and Games 🎮</div>
+          </div>
+          <div class="seg-size"><strong>14.0%</strong><span>1,253人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:49.3%"></span><span class="gm-m" style="width:50.7%"></span></div>
+          <div class="gm-lbl"><span>女性 49.3%</span><span>男性 50.7%</span></div>
+        </div>
+        <p class="seg-desc">男性50.7%・女性49.3%の均等バランス。「ゲーム(6.9%)」「アニメ(4.1%)」。コラボ企画やデジタル特典への反応が見込める層。</p>
+        <div class="seg-tags">
+          <span class="tag">#ゲーム 6.9%</span><span class="tag">#アニメ 4.1%</span><span class="tag">#アカウント 3.4%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：QUOカードPay （クオとペイ） (99%) / ファミリーマート (99%) / クオカード(公式) (98%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#0D8A84">#6</span>
+          <div class="seg-title-wrap">
+            <h4>アウトドア・レジャー層</h4>
+            <div class="seg-en">Camping & Fun 🏕️</div>
+          </div>
+          <div class="seg-size"><strong>9.0%</strong><span>809人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:65.9%"></span><span class="gm-m" style="width:34.1%"></span></div>
+          <div class="gm-lbl"><span>女性 65.9%</span><span>男性 34.1%</span></div>
+        </div>
+        <p class="seg-desc">女性65.9%、25〜44歳が72.7%。食品・飲料(95〜97%)とコンビニ・サントリー(90〜93%)のフォロー率が高い生活エンジョイ層。</p>
+        <div class="seg-tags">
+          <span class="tag">#ポイ活 2.2%</span><span class="tag">#アカウント 1.7%</span><span class="tag">#大好き 1.5%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：ローソン (93%) / ファミリーマート (93%) / セブン‐イレブン・ジャパン (92%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#0D8A84">#7</span>
+          <div class="seg-title-wrap">
+            <h4>IP・マンガコラボ親和層</h4>
+            <div class="seg-en">Anime Lovers & Fans 🌟</div>
+          </div>
+          <div class="seg-size"><strong>6.4%</strong><span>573人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:50.0%"></span><span class="gm-m" style="width:50.0%"></span></div>
+          <div class="gm-lbl"><span>女性 50.0%</span><span>男性 50.0%</span></div>
+        </div>
+        <p class="seg-desc">男女比50:50。「シティーハンター(3.0%)」「アニメ(2.8%)」が頻出し、過去IPコラボ経由の定着ファン層。スシロー(30%)など外食フォローも。</p>
+        <div class="seg-tags">
+          <span class="tag">#アカウント 3.1%</span><span class="tag">#シティーハンター 3.0%</span><span class="tag">#アニメ 2.8%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：ローソン (47%) / マクドナルド (43%) / セブン‐イレブン・ジャパン (42%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#0D8A84">#8</span>
+          <div class="seg-title-wrap">
+            <h4>スポーツ・若年ゲーム層</h4>
+            <div class="seg-en">Sports and Gaming ⚽</div>
+          </div>
+          <div class="seg-size"><strong>3.4%</strong><span>307人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:43.5%"></span><span class="gm-m" style="width:56.5%"></span></div>
+          <div class="gm-lbl"><span>女性 43.5%</span><span>男性 56.5%</span></div>
+        </div>
+        <p class="seg-desc">男性56.5%、25〜34歳75.0%。「サッカー(1.0%)」「ゲーム(1.3%)」。ミライザカ内では希少な男性優位セグメント。</p>
+        <div class="seg-tags">
+          <span class="tag">#アカウント 1.3%</span><span class="tag">#ゲーム 1.3%</span><span class="tag">#サッカー 1.0%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：QUOカードPay （クオとペイ） (86%) / ローソン (49%) / ファミリーマート (44%)</div>
+      </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="two-col">
+        <div class="card">
+          <div class="chart-title">居住都市 上位8（ミライザカ）</div>
+          <div class="bar-list">
+            <div class="bar-row"><span>東京</span><div class="bar-track"><div class="bar-fill" style="width:82.98400000000001%"></div></div><strong style="text-align:right">37.7%</strong></div><div class="bar-row"><span>大阪市</span><div class="bar-track"><div class="bar-fill" style="width:42.68%"></div></div><strong style="text-align:right">19.4%</strong></div><div class="bar-row"><span>千葉市</span><div class="bar-track"><div class="bar-fill" style="width:16.588%"></div></div><strong style="text-align:right">7.5%</strong></div><div class="bar-row"><span>広島市</span><div class="bar-track"><div class="bar-fill" style="width:15.180000000000001%"></div></div><strong style="text-align:right">6.9%</strong></div><div class="bar-row"><span>福岡市</span><div class="bar-track"><div class="bar-fill" style="width:13.266000000000002%"></div></div><strong style="text-align:right">6.0%</strong></div><div class="bar-row"><span>神戸市</span><div class="bar-track"><div class="bar-fill" style="width:12.32%"></div></div><strong style="text-align:right">5.6%</strong></div><div class="bar-row"><span>名古屋市</span><div class="bar-track"><div class="bar-fill" style="width:9.966000000000001%"></div></div><strong style="text-align:right">4.5%</strong></div><div class="bar-row"><span>宇都宮市</span><div class="bar-track"><div class="bar-fill" style="width:9.966000000000001%"></div></div><strong style="text-align:right">4.5%</strong></div>
+          </div>
+          <div class="chart-note">東京（37.7%）だけでなく、大阪（19.4%・基準11.8%）・広島（6.9%・基準2.4%）・福岡（6.0%）など西日本エリアの比率が高い点が特徴。</div>
+        </div>
+        <div class="card">
+          <div class="chart-title">プロフィール頻出キーワード 上位10（ミライザカ）</div>
+          <div class="bar-list">
+            <div class="bar-row"><span>ゲーム</span><div class="bar-track"><div class="bar-fill" style="width:88.75999999999999%"></div></div><strong style="text-align:right">3.2%</strong></div><div class="bar-row"><span>大好き</span><div class="bar-track"><div class="bar-fill" style="width:71.68%"></div></div><strong style="text-align:right">2.6%</strong></div><div class="bar-row"><span>お得</span><div class="bar-track"><div class="bar-fill" style="width:69.44%"></div></div><strong style="text-align:right">2.5%</strong></div><div class="bar-row"><span>ポイ活</span><div class="bar-track"><div class="bar-fill" style="width:63.279999999999994%"></div></div><strong style="text-align:right">2.3%</strong></div><div class="bar-row"><span>アカウント</span><div class="bar-track"><div class="bar-fill" style="width:63%"></div></div><strong style="text-align:right">2.3%</strong></div><div class="bar-row"><span>コスメ</span><div class="bar-track"><div class="bar-fill" style="width:57.68%"></div></div><strong style="text-align:right">2.1%</strong></div><div class="bar-row"><span>大歓迎</span><div class="bar-track"><div class="bar-fill" style="width:57.68%"></div></div><strong style="text-align:right">2.1%</strong></div><div class="bar-row"><span>当選報告</span><div class="bar-track"><div class="bar-fill" style="width:54.04%"></div></div><strong style="text-align:right">1.9%</strong></div><div class="bar-row"><span>アニメ</span><div class="bar-track"><div class="bar-fill" style="width:51.52%"></div></div><strong style="text-align:right">1.8%</strong></div><div class="bar-row"><span>初心者</span><div class="bar-track"><div class="bar-fill" style="width:47.32%"></div></div><strong style="text-align:right">1.7%</strong></div>
+          </div>
+          <div class="chart-note">「お得（2.5%・基準0.1%）」「ポイ活（2.3%・基準0.0%）」「コスメ（2.1%・基準0.1%）」「当選報告（1.9%）」が顕著。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:10px;">
+          <div class="eyebrow">BRAND AFFINITY TOP 15</div>
+          <h2>ミライザカ フォロワーの共通フォロー上位15アカウント</h2>
+        </div>
+        <table class="cmp">
+          <thead><tr><th class="num">#</th><th>アカウント</th><th class="num">フォロー率</th><th class="num">日本基準</th><th class="num">基準比</th></tr></thead>
+          <tbody>
+    <tr>
+      <td class="num">1</td>
+      <td><strong>ローソン</strong> <span class="handle">@akiko_lawson</span></td>
+      <td class="num"><strong>92.3%</strong></td>
+      <td class="num muted">9.5%</td>
+      <td class="num"><span class="mult-badge">9.7x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">2</td>
+      <td><strong>ファミリーマート</strong> <span class="handle">@famima_now</span></td>
+      <td class="num"><strong>91.6%</strong></td>
+      <td class="num muted">6.6%</td>
+      <td class="num"><span class="mult-badge">13.9x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">3</td>
+      <td><strong>セブン‐イレブン・ジャパン</strong> <span class="handle">@711SEJ</span></td>
+      <td class="num"><strong>91.5%</strong></td>
+      <td class="num muted">7.7%</td>
+      <td class="num"><span class="mult-badge">11.8x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">4</td>
+      <td><strong>QUOカードPay （クオとペイ）</strong> <span class="handle">@QUOcardPay</span></td>
+      <td class="num"><strong>90.2%</strong></td>
+      <td class="num muted">0.9%</td>
+      <td class="num"><span class="mult-badge">97.0x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">5</td>
+      <td><strong>SUNTORY（サントリー）</strong> <span class="handle">@suntory</span></td>
+      <td class="num"><strong>90.1%</strong></td>
+      <td class="num muted">3.6%</td>
+      <td class="num"><span class="mult-badge">25.2x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">6</td>
+      <td><strong>ケンタッキーフライドチキン🍗</strong> <span class="handle">@KFC_jp</span></td>
+      <td class="num"><strong>87.0%</strong></td>
+      <td class="num muted">4.0%</td>
+      <td class="num"><span class="mult-badge">21.6x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">7</td>
+      <td><strong>キリンビバレッジ♪</strong> <span class="handle">@Kirin_Company</span></td>
+      <td class="num"><strong>85.9%</strong></td>
+      <td class="num muted">2.4%</td>
+      <td class="num"><span class="mult-badge">36.6x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">8</td>
+      <td><strong>カルビーPR部公式</strong> <span class="handle">@calbee_PR</span></td>
+      <td class="num"><strong>83.7%</strong></td>
+      <td class="num muted">2.0%</td>
+      <td class="num"><span class="mult-badge">42.7x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">9</td>
+      <td><strong>キリンビール / KIRIN BEER</strong> <span class="handle">@Kirin_Brewery</span></td>
+      <td class="num"><strong>83.6%</strong></td>
+      <td class="num muted">2.6%</td>
+      <td class="num"><span class="mult-badge">32.0x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">10</td>
+      <td><strong>モスバーガー</strong> <span class="handle">@mos_burger</span></td>
+      <td class="num"><strong>83.5%</strong></td>
+      <td class="num muted">2.8%</td>
+      <td class="num"><span class="mult-badge">30.1x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">11</td>
+      <td><strong>マクドナルド</strong> <span class="handle">@McDonaldsJapan</span></td>
+      <td class="num"><strong>83.4%</strong></td>
+      <td class="num muted">6.9%</td>
+      <td class="num"><span class="mult-badge">12.1x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">12</td>
+      <td><strong>アサヒ飲料AsahiSoftDrinks</strong> <span class="handle">@asahiinryo_jp</span></td>
+      <td class="num"><strong>83.2%</strong></td>
+      <td class="num muted">1.8%</td>
+      <td class="num"><span class="mult-badge">47.0x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">13</td>
+      <td><strong>アサヒビール ASAHIBEER</strong> <span class="handle">@asahibeer_jp</span></td>
+      <td class="num"><strong>83.2%</strong></td>
+      <td class="num muted">2.9%</td>
+      <td class="num"><span class="mult-badge">28.8x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">14</td>
+      <td><strong>驚安の殿堂 ドン・キホーテ🐧</strong> <span class="handle">@donki_donki</span></td>
+      <td class="num"><strong>83.2%</strong></td>
+      <td class="num muted">1.6%</td>
+      <td class="num"><span class="mult-badge">52.7x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">15</td>
+      <td><strong>ウエルシアグループ公式＠うえたん</strong> <span class="handle">@welcia_jp</span></td>
+      <td class="num"><strong>82.7%</strong></td>
+      <td class="num muted">1.1%</td>
+      <td class="num"><span class="mult-badge">75.8x</span></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="cluster-img-wrap">
+        <div class="chart-title" style="margin-bottom:8px;">ミライザカ アフィニティ・クラスターマップ（Audiense出力）</div>
+        <img src="miraizaka_cluster.png" alt="ミライザカ クラスターマップ">
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: TORIMERO -->
+  <div id="tab-torimero" class="tab-panel">
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">BRAND DEEP-DIVE 02</div>
+        <h2>三代目鳥メロ（@torimero_TW）8セグメント＆ペルソナ詳細</h2>
+        <p>対象オーディエンス：2,585人（2026年12月25日取得・アフィニティ自動クラスタリング8セグメント）。</p>
+      </div>
+      <div class="seg-grid">
+        
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#C97A1C">#1</span>
+          <div class="seg-title-wrap">
+            <h4>スポーツ・野球ファン層</h4>
+            <div class="seg-en">Sports & Baseball ⚾</div>
+          </div>
+          <div class="seg-size"><strong>14.8%</strong><span>382人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:31.3%"></span><span class="gm-m" style="width:68.7%"></span></div>
+          <div class="gm-lbl"><span>女性 31.3%</span><span>男性 68.7%</span></div>
+        </div>
+        <p class="seg-desc">最大セグメント。男性68.7%、35〜44歳42.1%と働き盛り中心。「ファン(5.2%)」「プロレス(3.4%)」「サッカー(2.9%)」。スポーツ観戦×一杯の好相性層。</p>
+        <div class="seg-tags">
+          <span class="tag">#ファン 5.2%</span><span class="tag">#プロレス 3.4%</span><span class="tag">#サッカー 2.9%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：セブン‐イレブン・ジャパン (82%) / マクドナルド (80%) / ローソン (78%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#C97A1C">#2</span>
+          <div class="seg-title-wrap">
+            <h4>ゲーム・お酒グルメ層</h4>
+            <div class="seg-en">Gaming & Food 🍜</div>
+          </div>
+          <div class="seg-size"><strong>13.4%</strong><span>346人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:40.8%"></span><span class="gm-m" style="width:59.2%"></span></div>
+          <div class="gm-lbl"><span>女性 40.8%</span><span>男性 59.2%</span></div>
+        </div>
+        <p class="seg-desc">男性59.2%、25〜44歳72.8%。プロフィールに「お酒(2.3%)」が上位出現。懸賞系フォローが低く(コンビニ21〜23%)、純粋な飲酒・外食関心層。</p>
+        <div class="seg-tags">
+          <span class="tag">#お酒 2.3%</span><span class="tag">#ファン 2.3%</span><span class="tag">#メイン 2.3%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：前澤友作 (25%) / ローソン (23%) / マクドナルド (22%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#C97A1C">#3</span>
+          <div class="seg-title-wrap">
+            <h4>ライブ・イベント＆お酒層</h4>
+            <div class="seg-en">Live Events & Sports 🎉</div>
+          </div>
+          <div class="seg-size"><strong>12.9%</strong><span>333人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:60.8%"></span><span class="gm-m" style="width:39.2%"></span></div>
+          <div class="gm-lbl"><span>女性 60.8%</span><span>男性 39.2%</span></div>
+        </div>
+        <p class="seg-desc">女性60.8%、25〜44歳72.2%。「アニメ(4.5%)」「ゲーム(4.2%)」「お酒(3.0%)」。ライブ後の打ち上げ・グループ宴会ニーズが高い層。</p>
+        <div class="seg-tags">
+          <span class="tag">#アニメ 4.5%</span><span class="tag">#ゲーム 4.2%</span><span class="tag">#お酒 3.0%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：ローソン (87%) / セブン‐イレブン・ジャパン (82%) / マクドナルド (81%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#C97A1C">#4</span>
+          <div class="seg-title-wrap">
+            <h4>テレビ・外食チェーン愛好層</h4>
+            <div class="seg-en">TV & Blogging 📺</div>
+          </div>
+          <div class="seg-size"><strong>12.1%</strong><span>313人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:48.0%"></span><span class="gm-m" style="width:52.0%"></span></div>
+          <div class="gm-lbl"><span>女性 48.0%</span><span>男性 52.0%</span></div>
+        </div>
+        <p class="seg-desc">男性52.0%・女性48.0%。ニトリ(86%)・ヨドバシ(83%)に加え、丸亀製麺(83%)など外食チェーン公式のフォロー率が突出。</p>
+        <div class="seg-tags">
+          <span class="tag">#アカウント 2.6%</span><span class="tag">#大好き 2.6%</span><span class="tag">#テレビ 2.2%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：セブン‐イレブン・ジャパン (88%) / ニトリ (86%) / ヨドバシカメラ【公式】 (83%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#C97A1C">#5</span>
+          <div class="seg-title-wrap">
+            <h4>グルメ・飲料ファン層</h4>
+            <div class="seg-en">Gourmet & Hobbies 🍰</div>
+          </div>
+          <div class="seg-size"><strong>11.8%</strong><span>304人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:65.4%"></span><span class="gm-m" style="width:34.6%"></span></div>
+          <div class="gm-lbl"><span>女性 65.4%</span><span>男性 34.6%</span></div>
+        </div>
+        <p class="seg-desc">女性65.4%、25〜34歳57.1%。「お酒(2.6%)」。湖池屋(98%)・キリンビバレッジ(98%)・ローソン(98%)など飲食ブランド親和性が極めて高い。</p>
+        <div class="seg-tags">
+          <span class="tag">#アニメ 3.6%</span><span class="tag">#お酒 2.6%</span><span class="tag">#アカウント 2.3%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：湖池屋 コイケヤ【公式】 (98%) / ローソン (98%) / キリンビバレッジ♪ (98%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#C97A1C">#6</span>
+          <div class="seg-title-wrap">
+            <h4>ニュース・ビジネス男性層</h4>
+            <div class="seg-en">Tech & Lifestyle 💻</div>
+          </div>
+          <div class="seg-size"><strong>10.9%</strong><span>283人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:25.7%"></span><span class="gm-m" style="width:74.3%"></span></div>
+          <div class="gm-lbl"><span>女性 25.7%</span><span>男性 74.3%</span></div>
+        </div>
+        <p class="seg-desc">男性74.3%、25〜34歳66.7%。「お酒(2.1%)」「バイク(1.8%)」。NHKニュース(76%)・首相官邸(76%)をフォローする情報感度の高いビジネス層。</p>
+        <div class="seg-tags">
+          <span class="tag">#お酒 2.1%</span><span class="tag">#ツイート 1.8%</span><span class="tag">#バイク 1.8%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：首相官邸(災害・危機管理情報) (78%) / 首相官邸 (76%) / NHKニュース (76%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#C97A1C">#7</span>
+          <div class="seg-title-wrap">
+            <h4>アイドル・エンタメ男性層</h4>
+            <div class="seg-en">Idol & Anime 🎤</div>
+          </div>
+          <div class="seg-size"><strong>8.9%</strong><span>230人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:14.3%"></span><span class="gm-m" style="width:85.7%"></span></div>
+          <div class="gm-lbl"><span>女性 14.3%</span><span>男性 85.7%</span></div>
+        </div>
+        <p class="seg-desc">男性85.7%と全セグメント中最も男性比率が高く、25〜44歳が87.6%。「アイドル(3.9%)」「ファン(3.5%)」。推し活・イベント帰りの利用層。</p>
+        <div class="seg-tags">
+          <span class="tag">#アイドル 3.9%</span><span class="tag">#ファン 3.5%</span><span class="tag">#アニメ 2.6%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：セブン‐イレブン・ジャパン (73%) / マクドナルド (72%) / ローソン (72%)</div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-top">
+          <span class="seg-rank" style="background:#C97A1C">#8</span>
+          <div class="seg-title-wrap">
+            <h4>イラスト・ゲームコア層</h4>
+            <div class="seg-en">Illustration & Gaming 🎨</div>
+          </div>
+          <div class="seg-size"><strong>7.6%</strong><span>196人</span></div>
+        </div>
+        <div class="gender-mini">
+          <div class="gm-bar"><span class="gm-f" style="width:40.0%"></span><span class="gm-m" style="width:60.0%"></span></div>
+          <div class="gm-lbl"><span>女性 40.0%</span><span>男性 60.0%</span></div>
+        </div>
+        <p class="seg-desc">男性60.0%、18〜54歳まで均等。「ゲーム(9.2%)」「アニメ(8.7%)」「FGO(4.1%)」。鳥メロ公式漫画コンテンツとの親和性が高いファン層。</p>
+        <div class="seg-tags">
+          <span class="tag">#ゲーム 9.2%</span><span class="tag">#アニメ 8.7%</span><span class="tag">#fgo 4.1%</span>
+        </div>
+        <div class="seg-infs">主なフォロー：マクドナルド (72%) / ローソン (72%) / セブン‐イレブン・ジャパン (68%)</div>
+      </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="two-col">
+        <div class="card">
+          <div class="chart-title">居住都市 上位8（三代目鳥メロ）</div>
+          <div class="bar-list">
+            <div class="bar-row"><span>東京</span><div class="bar-track"><div class="bar-fill amber" style="width:89.16600000000001%"></div></div><strong style="text-align:right">40.5%</strong></div><div class="bar-row"><span>大阪市</span><div class="bar-track"><div class="bar-fill amber" style="width:35.156000000000006%"></div></div><strong style="text-align:right">16.0%</strong></div><div class="bar-row"><span>千葉市</span><div class="bar-track"><div class="bar-fill amber" style="width:22.792%"></div></div><strong style="text-align:right">10.4%</strong></div><div class="bar-row"><span>横浜市</span><div class="bar-track"><div class="bar-fill amber" style="width:18.876%"></div></div><strong style="text-align:right">8.6%</strong></div><div class="bar-row"><span>神戸市</span><div class="bar-track"><div class="bar-fill amber" style="width:13.662%"></div></div><strong style="text-align:right">6.2%</strong></div><div class="bar-row"><span>静岡市</span><div class="bar-track"><div class="bar-fill amber" style="width:11.066%"></div></div><strong style="text-align:right">5.0%</strong></div><div class="bar-row"><span>京都市</span><div class="bar-track"><div class="bar-fill amber" style="width:8.47%"></div></div><strong style="text-align:right">3.9%</strong></div><div class="bar-row"><span>福岡市</span><div class="bar-track"><div class="bar-fill amber" style="width:7.8100000000000005%"></div></div><strong style="text-align:right">3.5%</strong></div>
+          </div>
+          <div class="chart-note">東京（40.5%）・千葉（10.4%・基準3.6%）・横浜（8.6%・基準5.5%）の首都圏比率が約6割を占め、静岡（5.0%）も上位。</div>
+        </div>
+        <div class="card">
+          <div class="chart-title">プロフィール頻出キーワード 上位10（三代目鳥メロ）</div>
+          <div class="bar-list">
+            <div class="bar-row"><span>アニメ</span><div class="bar-track"><div class="bar-fill amber" style="width:86.72%"></div></div><strong style="text-align:right">2.7%</strong></div><div class="bar-row"><span>ファン</span><div class="bar-track"><div class="bar-fill amber" style="width:81.6%"></div></div><strong style="text-align:right">2.5%</strong></div><div class="bar-row"><span>ゲーム</span><div class="bar-track"><div class="bar-fill amber" style="width:72.96%"></div></div><strong style="text-align:right">2.3%</strong></div><div class="bar-row"><span>お酒</span><div class="bar-track"><div class="bar-fill amber" style="width:56.96%"></div></div><strong style="text-align:right">1.8%</strong></div><div class="bar-row"><span>アカウント</span><div class="bar-track"><div class="bar-fill amber" style="width:55.68%"></div></div><strong style="text-align:right">1.7%</strong></div><div class="bar-row"><span>大好き</span><div class="bar-track"><div class="bar-fill amber" style="width:51.84%"></div></div><strong style="text-align:right">1.6%</strong></div><div class="bar-row"><span>スポーツ</span><div class="bar-track"><div class="bar-fill amber" style="width:40.96%"></div></div><strong style="text-align:right">1.3%</strong></div><div class="bar-row"><span>サッカー</span><div class="bar-track"><div class="bar-fill amber" style="width:39.68%"></div></div><strong style="text-align:right">1.2%</strong></div><div class="bar-row"><span>バイク</span><div class="bar-track"><div class="bar-fill amber" style="width:35.84%"></div></div><strong style="text-align:right">1.1%</strong></div><div class="bar-row"><span>生まれ</span><div class="bar-track"><div class="bar-fill amber" style="width:35.84%"></div></div><strong style="text-align:right">1.1%</strong></div>
+          </div>
+          <div class="chart-note">「お酒（1.8%・基準0.3%の6倍）」「スポーツ（1.3%）」「サッカー（1.2%）」「バイク（1.1%）」など、リアルな趣味・飲酒文脈が濃厚。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:10px;">
+          <div class="eyebrow">BRAND AFFINITY TOP 15</div>
+          <h2>三代目鳥メロ フォロワーの共通フォロー上位15アカウント（自社公式除く）</h2>
+        </div>
+        <table class="cmp">
+          <thead><tr><th class="num">#</th><th>アカウント</th><th class="num">フォロー率</th><th class="num">日本基準</th><th class="num">基準比</th></tr></thead>
+          <tbody>
+    <tr>
+      <td class="num">1</td>
+      <td><strong>セブン‐イレブン・ジャパン</strong> <span class="handle">@711SEJ</span></td>
+      <td class="num"><strong>67.4%</strong></td>
+      <td class="num muted">7.7%</td>
+      <td class="num"><span class="mult-badge">8.7x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">2</td>
+      <td><strong>ローソン</strong> <span class="handle">@akiko_lawson</span></td>
+      <td class="num"><strong>66.3%</strong></td>
+      <td class="num muted">9.5%</td>
+      <td class="num"><span class="mult-badge">7.0x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">3</td>
+      <td><strong>マクドナルド</strong> <span class="handle">@McDonaldsJapan</span></td>
+      <td class="num"><strong>64.9%</strong></td>
+      <td class="num muted">6.9%</td>
+      <td class="num"><span class="mult-badge">9.4x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">4</td>
+      <td><strong>ファミリーマート</strong> <span class="handle">@famima_now</span></td>
+      <td class="num"><strong>61.4%</strong></td>
+      <td class="num muted">6.6%</td>
+      <td class="num"><span class="mult-badge">9.3x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">5</td>
+      <td><strong>丸亀製麺【公式】</strong> <span class="handle">@UdonMarugame</span></td>
+      <td class="num"><strong>57.2%</strong></td>
+      <td class="num muted">1.9%</td>
+      <td class="num"><span class="mult-badge">30.6x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">6</td>
+      <td><strong>スシロー</strong> <span class="handle">@akindosushiroco</span></td>
+      <td class="num"><strong>56.9%</strong></td>
+      <td class="num muted">2.9%</td>
+      <td class="num"><span class="mult-badge">19.7x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">7</td>
+      <td><strong>SUNTORY（サントリー）</strong> <span class="handle">@suntory</span></td>
+      <td class="num"><strong>56.4%</strong></td>
+      <td class="num muted">3.6%</td>
+      <td class="num"><span class="mult-badge">15.7x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">8</td>
+      <td><strong>ケンタッキーフライドチキン🍗</strong> <span class="handle">@KFC_jp</span></td>
+      <td class="num"><strong>56.1%</strong></td>
+      <td class="num muted">4.0%</td>
+      <td class="num"><span class="mult-badge">13.9x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">9</td>
+      <td><strong>ガスト【公式】</strong> <span class="handle">@gusto_official</span></td>
+      <td class="num"><strong>55.2%</strong></td>
+      <td class="num muted">1.4%</td>
+      <td class="num"><span class="mult-badge">40.0x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">10</td>
+      <td><strong>アサヒビール ASAHIBEER</strong> <span class="handle">@asahibeer_jp</span></td>
+      <td class="num"><strong>53.0%</strong></td>
+      <td class="num muted">2.9%</td>
+      <td class="num"><span class="mult-badge">18.3x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">11</td>
+      <td><strong>ニトリ</strong> <span class="handle">@NitoriOfficial</span></td>
+      <td class="num"><strong>52.4%</strong></td>
+      <td class="num muted">2.4%</td>
+      <td class="num"><span class="mult-badge">22.2x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">12</td>
+      <td><strong>モスバーガー</strong> <span class="handle">@mos_burger</span></td>
+      <td class="num"><strong>52.4%</strong></td>
+      <td class="num muted">2.8%</td>
+      <td class="num"><span class="mult-badge">18.9x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">13</td>
+      <td><strong>ほっともっと【公式】</strong> <span class="handle">@hottomotto_com</span></td>
+      <td class="num"><strong>50.3%</strong></td>
+      <td class="num muted">1.4%</td>
+      <td class="num"><span class="mult-badge">36.9x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">14</td>
+      <td><strong>前澤友作</strong> <span class="handle">@yousuck2020</span></td>
+      <td class="num"><strong>50.2%</strong></td>
+      <td class="num muted">9.9%</td>
+      <td class="num"><span class="mult-badge">5.1x</span></td>
+    </tr>
+
+    <tr>
+      <td class="num">15</td>
+      <td><strong>イオン</strong> <span class="handle">@AEON_JAPAN</span></td>
+      <td class="num"><strong>50.2%</strong></td>
+      <td class="num muted">2.1%</td>
+      <td class="num"><span class="mult-badge">23.9x</span></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="cluster-img-wrap">
+        <div class="chart-title" style="margin-bottom:8px;">三代目鳥メロ アフィニティ・クラスターマップ（Audiense出力）</div>
+        <img src="torimero_cluster.png" alt="三代目鳥メロ クラスターマップ">
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 4: STRATEGY -->
+  <div id="tab-strategy" class="tab-panel">
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">ACTIONABLE RECOMMENDATIONS</div>
+        <h2>外食販促企画・次期キャンペーンへの3つの実務示唆</h2>
+        <p>両ブランドのオーディエンス構造差を踏まえた、明日から活かせる打ち分けアイデアです。</p>
+      </div>
+      <div class="action-grid">
+        <div class="action-card">
+          <div class="ac-num">ACTION 01 ｜ ミライザカ</div>
+          <h3>「拡散」と「来店」の二段設計＋女性・平日訴求</h3>
+          <p>女性64.8%・お得／ポイ活層が65.9%を占めるため、リポスト拡散キャンペーンの初速は非常に強い一方、デジタルギフト単体では実来店に繋がりにくいリスクがあります。<strong>「SNS拡散で認知→店舗限定スイーツ／ドリンク特典や平日（火〜木）『直得』予約へ誘導」</strong>する導線と、サントリー・キリン等の飲料タイアップ＋TikTok短尺動画の連動が有効です。</p>
+        </div>
+        <div class="action-card">
+          <div class="ac-num">ACTION 02 ｜ 三代目鳥メロ</div>
+          <h3>30〜40代男性×スポーツ観戦・週末宴会×YouTube</h3>
+          <p>男性58.8%・35〜44歳27.3%・土日アクティブという構造を活かし、<strong>野球・サッカー・プロレス・ライブイベント後の「週末・打ち上げ飲み」訴求</strong>が最も刺さります。YouTube利用が47.0%と高いため、グルメ系・スポーツ系YouTuberとのタイアップや、丸亀製麺・スシロー・ガスト等で反応が良い「コスパ×名物メニュー（清流若どり・生ビール）」訴求が好相性です。</p>
+        </div>
+        <div class="action-card">
+          <div class="ac-num">ACTION 03 ｜ 経営報告・次回企画</div>
+          <h3>SNS言及データ（Explore）×属性（Audiense）の統合運用</h3>
+          <p>Audienseで「誰がフォローしているか」を把握し、Meltwater Exploreで「キャンペーン前後の実言及・選ばれる理由／選ばれない理由」を定量追跡することで、<strong>「どのセグメントにどの企画が効いたか」</strong>を感覚ではなく根拠データとして経営層・店舗推進会議へ報告できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="prompt-box">
+        <h4>AI連携（Mira Studio / Claude / ChatGPT）ですぐ使える企画壁打ちプロンプト例</h4>
+        <div class="prompt-item">①「ミライザカの女性25〜34歳・お得関心層に向けて、平日（火〜木）の『直得』予約率を高めるSNS連動キャンペーン案を、懸賞目的だけで終わらせない来店インセンティブ設計込みで3案出して」</div>
+        <div class="prompt-item">②「三代目鳥メロの35〜44歳男性・スポーツ＆お酒ファン層に向けて、春のプロ野球開幕・週末観戦シーズンに合わせた限定メニューとYouTubeタイアップ企画案を作成して」</div>
+        <div class="prompt-item">③「直近90日間のミライザカ・鳥メロ・鳥貴族・串カツ田中のSNS投稿から、『コスパ』『接客』『予約しやすさ』の論調を比較し、次期プレスリリースで強調すべき差別化ポイントを整理して」</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>出典：Audiense Insights MCP ライブデータ（Report ID: 6b2db55334dc9f2607aac239 / 6b2db5547a1f6d88b6271e63｜2026年12月25日取得）</span>
+    <span>Meltwater Japan｜ワタミ株式会社様 ご参考資料</span>
+  </footer>
+</div>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+const teal = '#0D8A84';
+const amber = '#C97A1C';
+const baseCol = '#B7C8C7';
+
+new Chart(document.getElementById('chartAge'), {
+  type: 'bar',
+  data: {
+    labels: ["13–17歳","18–24歳","25–34歳","35–44歳","45–54歳","55–64歳","65歳以上"],
+    datasets: [
+      { label: 'ミライザカ', data: [3.1,19.9,53.5,18.1,4.4,0.4,0.4], backgroundColor: teal, borderRadius: 4 },
+      { label: '三代目鳥メロ', data: [4.7,15.6,48.4,27.3,2.3,0,1.6], backgroundColor: amber, borderRadius: 4 },
+      { label: '日本基準', data: [6,19.4,52.5,16.2,3.6,1.3,1], backgroundColor: baseCol, borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+    scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } }
+  }
+});
+
+new Chart(document.getElementById('chartBehavior'), {
+  type: 'bar',
+  data: {
+    labels: ['SNS購買影響', 'ブランド重視', '家族の購買影響', 'クレカ利用', 'YouTube利用', 'TikTok利用', 'Spotify利用'],
+    datasets: [
+      { label: 'ミライザカ', data: [91.4, 78.1, 28.2, 48.9, 4.7, 28.1, 4.1], backgroundColor: teal, borderRadius: 4 },
+      { label: '三代目鳥メロ', data: [77.7, 59.3, 52.4, 60.0, 47.0, 8.4, 22.0], backgroundColor: amber, borderRadius: 4 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+    scales: { x: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } }
+  }
+});
+
+new Chart(document.getElementById('chartDays'), {
+  type: 'line',
+  data: {
+    labels: ['月', '火', '水', '木', '金', '土', '日'],
+    datasets: [
+      { label: 'ミライザカ', data: [13.9,15.4,14.9,14.5,15.1,13.1,13.1], borderColor: teal, backgroundColor: 'rgba(13,138,132,0.12)', tension: 0.3, fill: true, pointRadius: 4 },
+      { label: '三代目鳥メロ', data: [14.1,14,14.2,13.6,13.9,14.7,15.4], borderColor: amber, backgroundColor: 'rgba(201,122,28,0.12)', tension: 0.3, fill: true, pointRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+    scales: { y: { min: 12, max: 16.5, ticks: { callback: v => v + '%' } } }
+  }
+});
+</script>
+</body>
+</html>
