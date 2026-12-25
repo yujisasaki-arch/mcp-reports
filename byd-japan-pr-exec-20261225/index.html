@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYD JAPAN株式会社 日本市場 報道・SNSレピュテーション分析レポート（2026年Q4・90日間）</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --byd-red: #b91c1c;
+  --byd-red-soft: #fef2f2;
+  --byd-red-line: #fecaca;
+  --pos: #059669;
+  --pos-bg: #ecfdf5;
+  --neg: #dc2626;
+  --neg-bg: #fef2f2;
+  --neu: #475569;
+  --neu-bg: #f1f5f9;
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  background: linear-gradient(135deg, #0b1120 0%, #1e293b 58%, #2a1820 100%);
+  color: #ffffff;
+  padding: 38px 24px 32px;
+  border-bottom: 3px solid var(--byd-red);
+}
+.hero-inner { max-width: 1180px; margin: 0 auto; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(185, 28, 28, 0.22); border: 1px solid rgba(254, 202, 202, 0.35);
+  padding: 4px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.02em; margin-bottom: 14px; color: #fecaca;
+}
+.hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.32; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.88); max-width: 900px; margin-bottom: 18px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 12.5px; color: rgba(255,255,255,0.88); }
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav a {
+  white-space: nowrap; text-decoration: none; color: var(--muted);
+  font-size: 12.5px; font-weight: 600; padding: 12px 10px; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.nav a:hover { color: var(--byd-red); border-bottom-color: var(--byd-red); }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 68px; }
+section { margin-bottom: 36px; scroll-margin-top: 64px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.sec-title { font-size: 18.5px; font-weight: 800; color: var(--slate-900); display: inline-flex; align-items: center; gap: 10px; }
+.sec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--slate-900); color: #fff; font-size: 11px; font-weight: 800;
+  padding: 2px 8px; border-radius: 6px; letter-spacing: 0.04em;
+}
+.sec-note { font-size: 12px; color: var(--muted); }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.clickable { cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease; }
+.clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); border-color: #cbd5e1; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--slate-800); }
+.kpi.accent::before { background: var(--byd-red); }
+.kpi.pos::before { background: var(--pos); }
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.kpi-val { font-size: 28px; font-weight: 800; color: var(--slate-900); line-height: 1.15; margin-bottom: 6px; }
+.kpi-sub { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+.kpi-hint { font-size: 11px; color: var(--byd-red); font-weight: 600; margin-top: 8px; }
+.exec-box {
+  background: #ffffff; border: 1px solid var(--line); border-left: 4px solid var(--byd-red);
+  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+}
+.exec-box h3 { font-size: 15px; font-weight: 800; color: var(--slate-900); margin-bottom: 10px; }
+.exec-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
+.exec-list li { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; padding-left: 18px; position: relative; }
+.exec-list li::before { content: "■"; position: absolute; left: 0; top: 1px; color: var(--byd-red); font-size: 10px; }
+.exec-list strong { color: var(--slate-900); }
+.grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+.grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.chart-wrap { position: relative; height: 300px; width: 100%; }
+.chart-wrap.sm { height: 260px; }
+.peak-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.peak-card {
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+  padding: 13px 15px; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.peak-card:hover { border-color: var(--byd-red); background: #fff; }
+.peak-date { font-size: 11.5px; font-weight: 800; color: var(--byd-red); margin-bottom: 3px; }
+.peak-title { font-size: 13.5px; font-weight: 700; color: var(--slate-900); margin-bottom: 4px; }
+.peak-desc { font-size: 12px; color: var(--ink-2); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; padding: 10px 12px; background: #f1f5f9; color: var(--slate-800);
+  font-weight: 700; font-size: 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+td { padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; }
+tbody tr { cursor: pointer; transition: background .12s; }
+tbody tr:hover { background: #f8fafc; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.badge.pos { background: var(--pos-bg); color: var(--pos); }
+.badge.neg { background: var(--neg-bg); color: var(--neg); }
+.badge.neu { background: var(--neu-bg); color: var(--neu); }
+.badge.blue { background: var(--blue-bg); color: var(--blue); }
+.badge.red { background: var(--byd-red-soft); color: var(--byd-red); }
+.callout {
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; font-size: 13px; color: var(--ink-2); margin-top: 14px;
+}
+.callout strong { color: var(--slate-900); }
+.gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.gap-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: #fff;
+}
+.gap-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.bar-row { margin-top: 8px; }
+.bar-track { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; }
+.bar-pos { background: var(--pos); }
+.bar-neu { background: #94a3b8; }
+.bar-neg { background: var(--neg); }
+.bar-legend { display: flex; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filter-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .14s;
+}
+.filter-btn:hover { border-color: var(--slate-800); color: var(--slate-900); }
+.filter-btn.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+.ev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.ev-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ev-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.ev-title { font-size: 13.5px; font-weight: 700; color: var(--slate-900); line-height: 1.45; }
+.ev-excerpt { font-size: 12.2px; color: var(--ink-2); line-height: 1.55; }
+.ev-link { font-size: 12px; font-weight: 700; color: var(--blue); text-decoration: none; margin-top: auto; padding-top: 4px; }
+.ev-link:hover { text-decoration: underline; }
+.dx-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+}
+.dx-num { font-size: 11px; font-weight: 800; color: var(--byd-red); letter-spacing: 0.06em; margin-bottom: 4px; }
+.dx-card h4 { font-size: 14.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 8px; }
+.dx-card p { font-size: 12.8px; color: var(--ink-2); line-height: 1.6; }
+.prompt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.prompt-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; }
+.p-label { font-size: 12px; font-weight: 800; color: var(--slate-900); margin-bottom: 6px; }
+.prompt-card code { display: block; font-family: inherit; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+footer {
+  max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px;
+  border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+}
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; max-width: 820px; width: 100%; max-height: 84vh;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 48px rgba(15,23,42,0.28);
+}
+.modal-head {
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #f8fafc;
+}
+.modal-head h3 { font-size: 15.5px; font-weight: 800; color: var(--slate-900); }
+.modal-close {
+  border: 1px solid var(--line); background: #fff; border-radius: 8px;
+  padding: 4px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--slate-700);
+}
+.modal-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.modal-count { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+@media (max-width: 960px) {
+  .kpi-grid, .grid-2, .grid-2-eq, .grid-3, .exec-list, .gap-grid, .ev-grid, .peak-cards, .prompt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">BYD JAPAN株式会社 広報部・経営層向けエグゼクティブサマリー</div>
+    <h1>日本市場におけるBYD報道・SNSレピュテーション＆競合EVポジショニング分析</h1>
+    <p class="hero-sub">直近90日間（2026年9月27日〜12月25日）の日本国内メディア報道・SNS言及をMeltwater MCPで実測集計。主要モデル（RACCO／SEALION 6・7／ATTO 3／DOLPHIN／SEAL）の評価構造、12月リコール関連の鎮静化推移、ならびに主要競合EVとの比較を整理しました。</p>
+    <div class="hero-meta">
+      <span>集計期間：2026/09/27〜2026/12/25（JST・90日間）</span>
+      <span>対象：日本語メディア・SNS（リポストおよび株式・投資ノイズ除外）</span>
+      <span>収録根拠記事・投稿：180件（カード・表・グラフのクリックで原文確認可）</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#summary">01. エグゼクティブサマリー</a>
+    <a href="#trend">02. 90日間トレンド推移</a>
+    <a href="#models">03. 主要モデル別評価</a>
+    <a href="#recall">04. リコール鎮静化推移</a>
+    <a href="#competitors">05. 競合EV比較</a>
+    <a href="#gap">06. 報道 vs SNS構造</a>
+    <a href="#evidence">07. 根拠記事・投稿一覧</a>
+    <a href="#prdx">08. 2027年広報DX活用イメージ</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 01. EXECUTIVE SUMMARY -->
+  <section id="summary">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">01</span>エグゼクティブサマリー</h2>
+      <span class="sec-note">各カードをクリックすると該当する実在記事・投稿の原文を確認できます</span>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi accent clickable" onclick="openModal('byd', 'BYD全体：主要報道・SNS言及')">
+        <div class="kpi-label">BYD日本市場 総言及数（SOV首位）</div>
+        <div class="kpi-val">145,240件</div>
+        <div class="kpi-sub">推定リーチ 1307.1億／主要EV4社中 <strong>SOV 44.4%</strong>（テスラを上回る首位）</div>
+        <div class="kpi-hint">▶ 根拠記事・投稿を見る</div>
+      </div>
+      <div class="kpi pos clickable" onclick="openModal('news', '報道（Earned Media）：主要記事一覧')">
+        <div class="kpi-label">メディア報道（Earned Media）</div>
+        <div class="kpi-val">10,144件</div>
+        <div class="kpi-sub">ポジティブ 1.5% ＞ ネガティブ 1.3%（中立 97.2%）と事実ベースで安定推移</div>
+        <div class="kpi-hint">▶ 主要報道記事を見る</div>
+      </div>
+      <div class="kpi clickable" onclick="openModal('racco', '軽EV「RACCO（ラッコ）」：主要報道・SNS')">
+        <div class="kpi-label">最大話題ドライバー：RACCO（軽EV）</div>
+        <div class="kpi-val">51,908件</div>
+        <div class="kpi-sub">BYD全体の<strong>35.7%</strong>を牽引（報道 2,503件／SNS 49,405件）</div>
+        <div class="kpi-hint">▶ RACCO関連の原文を見る</div>
+      </div>
+      <div class="kpi pos clickable" onclick="openModal('recall', '12/4リコール関連：事実報道・鎮静化推移')">
+        <div class="kpi-label">リコール関連（全体比 1.7%）</div>
+        <div class="kpi-val">2,526件</div>
+        <div class="kpi-sub">12/4ピーク（265件）から急速に低下し、12/17〜24は<strong>1日11〜40件水準へ鎮静化</strong></div>
+        <div class="kpi-hint">▶ リコール事実報道を見る</div>
+      </div>
+    </div>
+
+    <div class="exec-box">
+      <h3>経営層・広報部向けご報告の4つの重要ポイント</h3>
+      <ul class="exec-list">
+        <li><strong>日本EV市場での圧倒的な注目度（SOV 44.4%）：</strong>直近90日間の日本語言及数は145,240件となり、テスラEV（123,252件）・日産EV（32,653件）・ヒョンデ（25,922件）を上回る首位。特に日本市場向け軽EV「RACCO」が全体の35.7%を牽引しています。</li>
+        <li><strong>報道とSNSの論調ギャップ：</strong>メディア報道10,144件ではポジティブ（1.5%）がネガティブ（1.3%）を上回り、技術進化・試乗評価・販売実績を中心に客観的かつ安定して報じられています。一方、SNSのネガティブ比率（15.2%）はX・掲示板上の一般的な議論に集中しています。</li>
+        <li><strong>個別乗用車モデルは全車種で「ポジティブ＞ネガティブ」：</strong>SEALION 7（ポジ12.3%）、SEALION 6（8.5%）、SEAL（6.6%）、ATTO 3（6.1%）、DOLPHIN（5.7%）はいずれもポジティブがネガティブを上回り、実際の製品力・デザイン質感（ポジ10.1% vs ネガ5.5%）は高く受容されています。</li>
+        <li><strong>12/4リコール関連の限定的影響と明確な収束：</strong>リコール関連言及はBYD全体のわずか1.7%（2,526件）にとどまり、12/4の265件をピークに翌日には半減（129件）、12月中旬以降は1日11〜40件水準まで鎮静化。SEALION 6モデル単体の論調もポジ8.5%＞ネガ4.6%と堅調を維持しています。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02. 90-DAY TREND -->
+  <section id="trend">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">02</span>直近90日間の日次言及トレンドと主要ピーク要因</h2>
+      <span class="sec-note">2026/09/27〜12/25（JST・日次集計）／ピークカードクリックで原文確認</span>
+    </div>
+    <div class="card">
+      <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      <div class="peak-cards">
+        <div class="peak-card" onclick="openModal('peak_oct6', '最大ピーク（10/6前後）：軽EV「ラッコ」受注好調・ATTO 3 EX報道')">
+          <div class="peak-date">最大ピーク：2026年10月6日（5,088件／日）</div>
+          <div class="peak-title">軽EV「RACCO（ラッコ）」受注好調・社長による誤解解消説明・ATTO 3 EX報道</div>
+          <div class="peak-desc">新型軽EV「ラッコ」が受注の8割を牽引し過去最高受注を記録した報道や、BYD日本法人社長によるバッテリー構造の丁寧な説明、最大航続630km「ATTO 3 EX」の話題が同時集中し、90日間最大の山を形成。</div>
+        </div>
+        <div class="peak-card" onclick="openModal('peak_dec13', '12月ピーク（12/13前後）：ATTO 3 EX試乗評価・超高速充電拠点報道')">
+          <div class="peak-date">12月ピーク：2026年12月13日（2,952件／日）</div>
+          <div class="peak-title">「ATTO 3 EX」試乗レビュー高評価・5分超高速充電拠点のニュース</div>
+          <div class="peak-desc">「走行性能も操作系もしっかり進化」と評価されたATTO 3 EXの試乗記事や、わずか5分で10%→70%充電する超高速充電拠点の開業報道、2026年発売の新型EV特集が話題を牽引。製品・技術面のポジティブな露出が中心。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. MODELS -->
+  <section id="models">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">03</span>主要モデル別パフォーマンス（話題量・報道比率・論調）</h2>
+      <span class="sec-note">各モデルの行・棒グラフをクリックすると根拠記事・投稿を表示します</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="chart-wrap"><canvas id="modelChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>モデル</th>
+                <th class="num">言及数</th>
+                <th class="num">報道</th>
+                <th class="num">SNS</th>
+                <th class="num">ポジ</th>
+                <th class="num">ネガ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="openModal('racco', 'RACCO（軽EV）：根拠記事・投稿')">
+                <td><strong>RACCO（軽EV）</strong></td>
+                <td class="num">51,908</td>
+                <td class="num">2,503</td>
+                <td class="num">49,405</td>
+                <td class="num"><span class="badge pos">6%</span></td>
+                <td class="num"><span class="badge neg">11.3%</span></td>
+              </tr>
+              <tr onclick="openModal('atto3', 'ATTO 3：根拠記事・投稿')">
+                <td><strong>ATTO 3</strong></td>
+                <td class="num">2,489</td>
+                <td class="num">661</td>
+                <td class="num">1,828</td>
+                <td class="num"><span class="badge pos">6.1%</span></td>
+                <td class="num"><span class="badge neu">2.8%</span></td>
+              </tr>
+              <tr onclick="openModal('dolphin', 'DOLPHIN：根拠記事・投稿')">
+                <td><strong>DOLPHIN</strong></td>
+                <td class="num">2,182</td>
+                <td class="num">492</td>
+                <td class="num">1,690</td>
+                <td class="num"><span class="badge pos">5.7%</span></td>
+                <td class="num"><span class="badge neu">3.3%</span></td>
+              </tr>
+              <tr onclick="openModal('sl6', 'SEALION 6：根拠記事・投稿')">
+                <td><strong>SEALION 6</strong></td>
+                <td class="num">1,862</td>
+                <td class="num">522</td>
+                <td class="num">1,340</td>
+                <td class="num"><span class="badge pos">8.5%</span></td>
+                <td class="num"><span class="badge neu">4.6%</span></td>
+              </tr>
+              <tr onclick="openModal('sl7', 'SEALION 7：根拠記事・投稿')">
+                <td><strong>SEALION 7</strong></td>
+                <td class="num">1,663</td>
+                <td class="num">420</td>
+                <td class="num">1,243</td>
+                <td class="num"><span class="badge pos">12.3%</span></td>
+                <td class="num"><span class="badge neu">9.6%</span></td>
+              </tr>
+              <tr onclick="openModal('seal', 'SEAL：根拠記事・投稿')">
+                <td><strong>SEAL</strong></td>
+                <td class="num">1,556</td>
+                <td class="num">260</td>
+                <td class="num">1,296</td>
+                <td class="num"><span class="badge pos">6.6%</span></td>
+                <td class="num"><span class="badge neu">4.5%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>示唆：</strong>個別乗用車5モデル（ATTO 3／DOLPHIN／SEALION 6／SEALION 7／SEAL）はいずれも<strong>ポジティブがネガティブを上回る好意的な受容構造</strong>です。特にSEALION 7（ポジ12.3%）とSEALION 6（ポジ8.5%）は商品力への評価が際立っています。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. RECALL STABILIZATION -->
+  <section id="recall">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">04</span>12/4リコール関連の報道・SNS推移と鎮静化分析</h2>
+      <span class="sec-note">2026年12月1日〜25日（日次推移）／グラフクリックで事実報道を確認</span>
+    </div>
+    <div class="card">
+      <div class="chart-wrap sm"><canvas id="recallChart"></canvas></div>
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="callout" style="margin-top:0;">
+          <strong>① 影響範囲の限定性</strong><br>
+          90日間のリコール関連言及は <strong>2,526件（BYD全体の1.7%）</strong>。報道は220件にとどまり、対象は1,699台のカメラ映像表示（全周囲モニター）という事実範囲に収束しています。
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <strong>② 明確な鎮静化カーブ</strong><br>
+          <strong>12/4に265件</strong>でピークを迎えた後、翌12/5には129件へ半減、12/6には60件へ低下。<strong>12/17〜24は1日11〜40件水準</strong>まで落ち着き、長期的な延焼は確認されていません。
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <strong>③ モデル本体への評価維持</strong><br>
+          対象となった<strong>SEALION 6</strong>の90日間全体の論調は<strong>ポジティブ8.5% vs ネガティブ4.6%</strong>を維持。PHEVとしての実用性・価格競争力への評価が下支えとなっています。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. COMPETITORS -->
+  <section id="competitors">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">05</span>日本EV市場 競合ポジショニング比較（4社比較）</h2>
+      <span class="sec-note">BYD vs テスラ（EV）vs 日産EV（サクラ等）vs ヒョンデ（90日間・日本語・リポスト除外）</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="chart-wrap"><canvas id="compChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ブランド</th>
+                <th class="num">総言及数</th>
+                <th class="num">SOV</th>
+                <th class="num">報道比率</th>
+                <th class="num">ポジ</th>
+                <th class="num">ネガ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="openModal('byd', 'BYD：根拠記事・投稿')">
+                <td><strong>BYD</strong></td>
+                <td class="num">145,240</td>
+                <td class="num"><span class="badge red">44.4%</span></td>
+                <td class="num">7.0%</td>
+                <td class="num"><span class="badge pos">6.9%</span></td>
+                <td class="num"><span class="badge neg">14.2%</span></td>
+              </tr>
+              <tr onclick="openModal('tesla', 'テスラ（EV）：根拠記事・投稿')">
+                <td><strong>テスラ（EV）</strong></td>
+                <td class="num">123,252</td>
+                <td class="num">37.7%</td>
+                <td class="num">9.5%</td>
+                <td class="num"><span class="badge pos">11.1%</span></td>
+                <td class="num">9.4%</td>
+              </tr>
+              <tr onclick="openModal('nissan', '日産EV（サクラ等）：根拠記事・投稿')">
+                <td><strong>日産EV</strong></td>
+                <td class="num">32,653</td>
+                <td class="num">10%</td>
+                <td class="num">26.7%</td>
+                <td class="num"><span class="badge pos">8.3%</span></td>
+                <td class="num">5.7%</td>
+              </tr>
+              <tr onclick="openModal('hyundai', 'ヒョンデ：根拠記事・投稿')">
+                <td><strong>ヒョンデ</strong></td>
+                <td class="num">25,922</td>
+                <td class="num">7.9%</td>
+                <td class="num">29.8%</td>
+                <td class="num"><span class="badge pos">11.2%</span></td>
+                <td class="num">7.6%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>ポジショニングの要点：</strong>BYDはテスラ（EV関連）を上回る<strong>SOV 44.4%</strong>を獲得し、日本市場におけるEV議論の中心に位置しています。日産EV（報道比率26.7%）・ヒョンデ（同29.8%）と比べSNS発の議論比率が高い（93.0%）ため、<strong>SNS上の実体験ボイス（試乗・納車・充電体験）の可視化と発信強化</strong>が好意度引き上げの鍵となります。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. EARNED VS SOCIAL GAP & THEMES -->
+  <section id="gap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">06</span>報道（Earned Media）vs SNSの構造ギャップ＆主要テーマ別評価</h2>
+      <span class="sec-note">チャネル別内訳および生活者・メディアの関心テーマ5軸</span>
+    </div>
+    <div class="gap-grid">
+      <div class="gap-card clickable" onclick="openModal('news', '報道（Earned Media）：主要記事')">
+        <h4>報道（オンライン・紙） <span class="badge blue">10,144件（7.0%）</span></h4>
+        <p style="font-size:12.5px;color:var(--ink-2);">自動車専門誌・経済メディアを中心に、新型車発表・試乗評価・販売実績・充電インフラなど事実ベースの報道が大半。ポジティブ比率がネガティブを上回る安定した論調。</p>
+        <div class="bar-row">
+          <div class="bar-track">
+            <div class="bar-pos" style="width:2%"></div>
+            <div class="bar-neu" style="width:97.2%"></div>
+            <div class="bar-neg" style="width:2%"></div>
+          </div>
+          <div class="bar-legend">
+            <span>ポジティブ：<strong>1.5%</strong>（151件）</span>
+            <span>中立：<strong>97.2%</strong></span>
+            <span>ネガティブ：<strong>1.3%</strong>（133件）</span>
+          </div>
+        </div>
+      </div>
+      <div class="gap-card clickable" onclick="openModal('social', 'SNS（X・YouTube・ブログ等）：主要投稿')">
+        <h4>SNS（X・掲示板・YouTube等） <span class="badge red">135,096件（93.0%）</span></h4>
+        <p style="font-size:12.5px;color:var(--ink-2);">X（66,149件）・掲示板（48,993件）・YouTube（17,532件）が中心。掲示板・一般議論がネガティブ比率を押し上げる一方、実車試乗やデザイン言及では好意的な評価が目立つ構造。</p>
+        <div class="bar-row">
+          <div class="bar-track">
+            <div class="bar-pos" style="width:7.3%"></div>
+            <div class="bar-neu" style="width:77.6%"></div>
+            <div class="bar-neg" style="width:15.2%"></div>
+          </div>
+          <div class="bar-legend">
+            <span>ポジティブ：<strong>7.3%</strong>（9,839件）</span>
+            <span>中立：<strong>77.6%</strong></span>
+            <span>ネガティブ：<strong>15.2%</strong>（20,480件）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="chart-wrap sm"><canvas id="platChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>関心テーマ</th>
+                <th class="num">言及数</th>
+                <th class="num">報道</th>
+                <th class="num">SNS</th>
+                <th class="num">ポジ</th>
+                <th class="num">ネガ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="openModal('th_tech', 'テーマ：充電・バッテリー・PHEV')">
+                <td><strong>充電・バッテリー・PHEV</strong></td>
+                <td class="num">22,843</td>
+                <td class="num">5,153</td>
+                <td class="num">17,690</td>
+                <td class="num"><span class="badge pos">3.6%</span></td>
+                <td class="num">6.8%</td>
+              </tr>
+              <tr onclick="openModal('th_price', 'テーマ：コスパ・価格・補助金')">
+                <td><strong>コスパ・価格・補助金</strong></td>
+                <td class="num">22,593</td>
+                <td class="num">4,708</td>
+                <td class="num">17,885</td>
+                <td class="num"><span class="badge pos">4.5%</span></td>
+                <td class="num">7.5%</td>
+              </tr>
+              <tr onclick="openModal('th_qual', 'テーマ：品質・安全・ディーラー')">
+                <td><strong>品質・安全・ディーラー</strong></td>
+                <td class="num">19,585</td>
+                <td class="num">4,188</td>
+                <td class="num">15,397</td>
+                <td class="num"><span class="badge pos">4.2%</span></td>
+                <td class="num"><span class="badge neg">13.4%</span></td>
+              </tr>
+              <tr onclick="openModal('th_drive', 'テーマ：試乗・走行性能')">
+                <td><strong>試乗・走行性能</strong></td>
+                <td class="num">16,814</td>
+                <td class="num">4,978</td>
+                <td class="num">11,836</td>
+                <td class="num"><span class="badge pos">4.6%</span></td>
+                <td class="num">6.6%</td>
+              </tr>
+              <tr onclick="openModal('th_design', 'テーマ：デザイン・質感')">
+                <td><strong>デザイン・質感</strong></td>
+                <td class="num">4,651</td>
+                <td class="num">1,790</td>
+                <td class="num">2,861</td>
+                <td class="num"><span class="badge pos">10.1%</span></td>
+                <td class="num">5.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. VERIFIED EVIDENCE LIST -->
+  <section id="evidence">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">07</span>代表的な報道記事・生活者ボイス一覧（実在ソース付き）</h2>
+      <span class="sec-note">収録 180 件からカテゴリ別に絞り込み確認できます</span>
+    </div>
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-tag="byd">BYD関連すべて</button>
+      <button class="filter-btn" data-tag="news">主要報道</button>
+      <button class="filter-btn" data-tag="racco">RACCO（軽EV）</button>
+      <button class="filter-btn" data-tag="sl6">SEALION 6</button>
+      <button class="filter-btn" data-tag="sl7">SEALION 7</button>
+      <button class="filter-btn" data-tag="atto3">ATTO 3</button>
+      <button class="filter-btn" data-tag="recall">リコール事実報道</button>
+      <button class="filter-btn" data-tag="comp">競合EV比較</button>
+    </div>
+    <div class="ev-grid" id="evGrid"></div>
+  </section>
+
+  <!-- 08. 2027 PR DX BLUEPRINT -->
+  <section id="prdx">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">08</span>2027年 BYD JAPAN広報部・経営報告への活用イメージ</h2>
+      <span class="sec-note">日次運用からAPAC・経営層向け月次レポーティングまでの一元化イメージ</span>
+    </div>
+    <div class="grid-3">
+      <div class="dx-card">
+        <div class="dx-num">USE CASE 01</div>
+        <h4>日次クリッピング＆モデル別自動分類</h4>
+        <p>RACCO・SEALION 6/7・ATTO 3・DOLPHIN・SEALなどのモデル別および「試乗・価格・充電・ディーラー」といったテーマ別の報道・SNSを毎朝自動収集。広報部内の手動クリッピング工数を大幅に削減します。</p>
+      </div>
+      <div class="dx-card">
+        <div class="dx-num">USE CASE 02</div>
+        <h4>リスク・リコール初動検知と鎮静化可視化</h4>
+        <p>リコールや製品に関する誤解・論点が発生した際、急増アラートで初動を即座に把握。さらに「どの媒体・どの論点で発生し、何日で鎮静化したか」を客観的なデータで経営層へ共有できます。</p>
+      </div>
+      <div class="dx-card">
+        <div class="dx-num">USE CASE 03</div>
+        <h4>劉社長・APAC向け月次エグゼクティブ報告</h4>
+        <p>テスラ・日産EV・ヒョンデとのSOV比較や、報道 vs SNSの論調ギャップ、生成AIにおける公式情報の参照状況までを定型フォーマットで出力。日本語・英語での経営報告資料作成を効率化します。</p>
+      </div>
+    </div>
+    <div class="prompt-grid">
+      <div class="prompt-card">
+        <div class="p-label">AI活用例①：月次エグゼクティブサマリー生成</div>
+        <code>「直近30日間の日本国内におけるBYD関連の報道とSNSを、主要モデル（RACCO／SEALION 6・7／ATTO 3）別に整理し、テスラ・日産EV・ヒョンデとのSOV比較および広報上の重要トピック3点を経営層向けに要約して。」</code>
+      </div>
+      <div class="prompt-card">
+        <div class="p-label">AI活用例②：論点・誤解の早期把握とファクト整理</div>
+        <code>「直近14日間のXおよび主要メディアで、BYDの安全性・充電・補助金に関して議論が増えている論点を抽出し、公式見解や試乗レビューとのギャップを整理して。」</code>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>作成：Meltwater Japan（BYD JAPAN株式会社 広報部様向けサンプル分析レポート）</div>
+  <div>データソース：Meltwater MCP 実測集計（2026/09/27〜2026/12/25 JST・日本語・リポストおよび株式/投資ノイズ除外）</div>
+</footer>
+
+<!-- EVIDENCE MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">根拠記事・投稿</h3>
+      <button class="modal-close" onclick="closeModal()">閉じる ✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"dailyByd":[{"date":"2026-09-27","count":1427},{"date":"2026-09-28","count":3259},{"date":"2026-09-29","count":2160},{"date":"2026-09-30","count":1989},{"date":"2026-10-01","count":2497},{"date":"2026-10-02","count":1333},{"date":"2026-10-03","count":1053},{"date":"2026-10-04","count":2588},{"date":"2026-10-05","count":2301},{"date":"2026-10-06","count":5088},{"date":"2026-10-07","count":2035},{"date":"2026-10-08","count":1647},{"date":"2026-10-09","count":1696},{"date":"2026-10-10","count":1049},{"date":"2026-10-11","count":1036},{"date":"2026-10-12","count":1438},{"date":"2026-10-13","count":1988},{"date":"2026-10-14","count":1002},{"date":"2026-10-15","count":818},{"date":"2026-10-16","count":797},{"date":"2026-10-17","count":1103},{"date":"2026-10-18","count":933},{"date":"2026-10-19","count":906},{"date":"2026-10-20","count":1736},{"date":"2026-10-21","count":970},{"date":"2026-10-22","count":1251},{"date":"2026-10-23","count":2008},{"date":"2026-10-24","count":1327},{"date":"2026-10-25","count":1231},{"date":"2026-10-26","count":1838},{"date":"2026-10-27","count":1191},{"date":"2026-10-28","count":921},{"date":"2026-10-29","count":884},{"date":"2026-10-30","count":1277},{"date":"2026-10-31","count":999},{"date":"2026-11-01","count":788},{"date":"2026-11-02","count":1004},{"date":"2026-11-03","count":1462},{"date":"2026-11-04","count":1181},{"date":"2026-11-05","count":998},{"date":"2026-11-06","count":1464},{"date":"2026-11-07","count":1832},{"date":"2026-11-08","count":1208},{"date":"2026-11-09","count":980},{"date":"2026-11-10","count":723},{"date":"2026-11-11","count":1135},{"date":"2026-11-12","count":1123},{"date":"2026-11-13","count":983},{"date":"2026-11-14","count":951},{"date":"2026-11-15","count":1080},{"date":"2026-11-16","count":731},{"date":"2026-11-17","count":786},{"date":"2026-11-18","count":2281},{"date":"2026-11-19","count":1179},{"date":"2026-11-20","count":1275},{"date":"2026-11-21","count":937},{"date":"2026-11-22","count":903},{"date":"2026-11-23","count":1222},{"date":"2026-11-24","count":1783},{"date":"2026-11-25","count":2332},{"date":"2026-11-26","count":1416},{"date":"2026-11-27","count":2116},{"date":"2026-11-28","count":1544},{"date":"2026-11-29","count":1716},{"date":"2026-11-30","count":1354},{"date":"2026-12-01","count":1762},{"date":"2026-12-02","count":1401},{"date":"2026-12-03","count":1548},{"date":"2026-12-04","count":1305},{"date":"2026-12-05","count":2163},{"date":"2026-12-06","count":2619},{"date":"2026-12-07","count":2772},{"date":"2026-12-08","count":2698},{"date":"2026-12-09","count":1718},{"date":"2026-12-10","count":2067},{"date":"2026-12-11","count":2719},{"date":"2026-12-12","count":2089},{"date":"2026-12-13","count":2952},{"date":"2026-12-14","count":2384},{"date":"2026-12-15","count":1931},{"date":"2026-12-16","count":1950},{"date":"2026-12-17","count":1603},{"date":"2026-12-18","count":2457},{"date":"2026-12-19","count":2085},{"date":"2026-12-20","count":1799},{"date":"2026-12-21","count":1341},{"date":"2026-12-22","count":2382},{"date":"2026-12-23","count":2421},{"date":"2026-12-24","count":1749},{"date":"2026-12-25","count":1062}],"dailyRecallDec":[{"date":"2026-12-01","count":15},{"date":"2026-12-02","count":13},{"date":"2026-12-03","count":11},{"date":"2026-12-04","count":265},{"date":"2026-12-05","count":129},{"date":"2026-12-06","count":60},{"date":"2026-12-07","count":55},{"date":"2026-12-08","count":110},{"date":"2026-12-09","count":66},{"date":"2026-12-10","count":62},{"date":"2026-12-11","count":79},{"date":"2026-12-12","count":39},{"date":"2026-12-13","count":60},{"date":"2026-12-14","count":82},{"date":"2026-12-15","count":58},{"date":"2026-12-16","count":38},{"date":"2026-12-17","count":11},{"date":"2026-12-18","count":24},{"date":"2026-12-19","count":22},{"date":"2026-12-20","count":26},{"date":"2026-12-21","count":19},{"date":"2026-12-22","count":40},{"date":"2026-12-23","count":26},{"date":"2026-12-24","count":21},{"date":"2026-12-25","count":6}],"models":[{"key":"racco","name":"RACCO（軽EV）","count":51908,"reachB":408.7,"news":2503,"social":49405,"posPct":6,"negPct":11.3},{"key":"atto3","name":"ATTO 3","count":2489,"reachB":86.1,"news":661,"social":1828,"posPct":6.1,"negPct":2.8},{"key":"dolphin","name":"DOLPHIN","count":2182,"reachB":45,"news":492,"social":1690,"posPct":5.7,"negPct":3.3},{"key":"sl6","name":"SEALION 6","count":1862,"reachB":62.7,"news":522,"social":1340,"posPct":8.5,"negPct":4.6},{"key":"sl7","name":"SEALION 7","count":1663,"reachB":41.1,"news":420,"social":1243,"posPct":12.3,"negPct":9.6},{"key":"seal","name":"SEAL","count":1556,"reachB":32,"news":260,"social":1296,"posPct":6.6,"negPct":4.5}],"competitors":[{"key":"byd","name":"BYD","count":145240,"sov":44.4,"reachB":1307.1,"news":10144,"social":135096,"newsPct":7,"posPct":6.9,"negPct":14.2},{"key":"tesla","name":"テスラ（EV）","count":123252,"sov":37.7,"reachB":1569.5,"news":11714,"social":111538,"newsPct":9.5,"posPct":11.1,"negPct":9.4},{"key":"nissan","name":"日産EV（サクラ等）","count":32653,"sov":10,"reachB":1241.9,"news":8718,"social":23935,"newsPct":26.7,"posPct":8.3,"negPct":5.7},{"key":"hyundai","name":"ヒョンデ","count":25922,"sov":7.9,"reachB":777.4,"news":7716,"social":18206,"newsPct":29.8,"posPct":11.2,"negPct":7.6}],"themes":[{"key":"th_tech","name":"充電・バッテリー・PHEV","count":22843,"news":5153,"social":17690,"posPct":3.6,"negPct":6.8},{"key":"th_price","name":"コスパ・価格・補助金","count":22593,"news":4708,"social":17885,"posPct":4.5,"negPct":7.5},{"key":"th_qual","name":"品質・安全・ディーラー","count":19585,"news":4188,"social":15397,"posPct":4.2,"negPct":13.4},{"key":"th_drive","name":"試乗・走行性能","count":16814,"news":4978,"social":11836,"posPct":4.6,"negPct":6.6},{"key":"th_design","name":"デザイン・質感","count":4651,"news":1790,"social":2861,"posPct":10.1,"negPct":5.5}],"platData":[{"label":"X (Twitter)","count":66149},{"label":"掲示板・コミュニティ","count":48993},{"label":"YouTube","count":17532},{"label":"オンライン・紙報道","count":10144},{"label":"その他SNS・ブログ","count":2422}],"docs":[{"id":"doc_1","date":"2026-12-25","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYDがEUで躍進…現代自に続き起亜も抜く","excerpt":"中国の電気自動車（EV）メーカー「BYD（比亜迪）」が11月の欧州連合（EU）市場で現代自動車に続いて初めて起亜をも抜いた。EVだけでなく、ハイブリッド車を前面に押し出して市場を攻略する戦略が奏功したとみられる。 24日、欧州自動車工業会（ACEA）によると、11月のEUでのBYDの乗用車新規登録台数は3万4318台で、前年同月比111％増加した。同期間、起亜の増加率は13．6…","url":"https://news.yahoo.co.jp/articles/cbb879e215880ed6d6db5c57c974e9a809bf92c4","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_price","th_tech"]},{"id":"doc_2","date":"2026-12-25","platform":"報道","source":"Yahoo!ニュース Japan","title":"自動運転バス「ラフバス」、1月16日から試乗会 事前申し込み開始","excerpt":"自動運転バスの実用化を目指している松江市は、2027年1月16日から開く一般向け試乗会の参加者を募っている。JR松江駅を起点に北公園、県民会館前、天神町中央を経由して循環する1周4.2キロを、運転手が緊急時に対応できる状態で走行する「レベル2」で運行する。 試乗会で走るのは、日本のベンチャー企業「ティアフォー」（東京都品川区）が開発した28人乗り（自動運転時16人）の電気自動車…","url":"https://news.yahoo.co.jp/articles/29a34116655f392fc4453342f60c8d8eea4b0a5f","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_price","th_drive"]},{"id":"doc_7","date":"2026-12-25","platform":"報道","source":"Yahoo!ニュース Japan","title":"中国の車載電池搭載量、月間初の100GWh超え 電動トラックがけん引","excerpt":"車載電池業界団体の中国汽車動力電池産業創新聯盟（CABIA）12月15日に発表したデータによると、2026年11月の中国の車載電池搭載量は前年同月比31.8％増の123.3ギガワット時（GWh）となり、単月として初めて100GWhを突破した。1〜11月の累計搭載量は前年同期比19.0％増の798.9GWhで、すでに25年通期の実績を上回っている。 商用車が前月比の増加分の約7割…","url":"https://news.yahoo.co.jp/articles/0b1dc0e72e7f17beeb62016983358f8d4767c936","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_tech"]},{"id":"doc_153","date":"2026-12-25","platform":"報道","source":"Yahoo!ニュース Japan","title":"ロケットでもスターリンクでもない…スペースXが設備投資の84%を注ぎ込むイーロン･マスク｢本命事業｣の名前","excerpt":"空を飛ぶクルマの実演、スペースXの株式上場、テスラとの統合協議の決裂――。2026年は、イーロン・マスク氏が率いる企業のニュースが相次いだ。12月22日朝(日本時間)には、大型ロケット「スターシップ」が打ち上げられた。ばらばらに見える動きは、どこでつながっているのか。マスク氏の事業の広がりを1枚の図にまとめた日本工業大学大学院技術経営研究科の田中道昭教授は「取引先の業界が変われ…","url":"https://news.yahoo.co.jp/articles/e2a5a422922e39a524e71215cb2dcd5037e34ce4","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news"]},{"id":"doc_162","date":"2026-12-25","platform":"報道","source":"Yahoo!ニュース Japan","title":"日本交通が水素EV『ヒョンデ・ネッソ』5台をタクシーに導入 都内で運行開始、葛西営業所でお披露目式","excerpt":"都内で5台がタクシー営業運行を開始 ヒョンデ・モビリティ・ジャパンは12月18日、日本交通が水素電気自動車（FCEV）『ヒョンデ・ネッソ』5台をタクシー車両として導入し、11月24日から運行を順次開始したと発表した。 東京都23区と武蔵野市、三鷹市を営業区域とする日本交通では、公共交通事業者としての安全運行のさらなる向上と、脱炭素社会の実現への貢献を目的として、今回のヒョンデ・…","url":"https://news.yahoo.co.jp/articles/c82860cf7fa7f8d5f93fa6d2db60e58b208883d0","sentiment":"neutral","reach":121048735,"tags":["comp","hyundai","news","th_drive","th_qual"]},{"id":"doc_163","date":"2026-12-25","platform":"報道","source":"Yahoo!ニュース Japan","title":"日本の公道でギネス世界記録を更新！ 水素1充填で『ヒョンデ・ネッソ』が1468.95kmを走破 従来の記録を108.55km更新","excerpt":"従来の記録を108.55km上回りギネス記録を更新 ヒョンデの水素燃料電池車（FCEV）『ネッソ』が、水素1充填で1468.95kmを走行し、ギネス世界記録を更新した。 認定部門は『水素燃料電池電気自動車の再充填なしにおける最長走行距離』で、従来の記録を108.55km上回るものとなった。 12月9日には韓国ソウルのヒョンデ本社で認定証授与式が開かれ、ギネスの公認審査員から公式…","url":"https://news.yahoo.co.jp/articles/9c955d7d8f66f6b0f7a8d0aa449b53c30405080d","sentiment":"neutral","reach":121048735,"tags":["comp","hyundai","news","th_drive","th_tech"]},{"id":"doc_174","date":"2026-12-25","platform":"報道","source":"Yahoo!ニュース Japan","title":"日産「フェアレディZ」が大変身！ 学生制作の新FRスポーツ「アルカ」を東京オートサロン2027に出展へ","excerpt":"学生ならではの発想で「フェアレディZ」が大変身！ 日産と日産・自動車大学校は2026年12月22日、2027年1月15日から17日まで幕張メッセで開催されるカスタマイズカーショー「東京オートサロン2027」に、学生が制作した3台のカスタマイズカーを出展すると発表しました。 なかでも、かつて人気を博した日産のFR（後輪駆動）スポーツカー「シルビア」に代わる新たなスポーツカーを目指…","url":"https://news.yahoo.co.jp/articles/fdaccb5b31f22e5cb02c44d03629e02ab0686103","sentiment":"neutral","reach":121048735,"tags":["comp","nissan","news","th_price","th_design","th_drive"]},{"id":"doc_176","date":"2026-12-25","platform":"報道","source":"Yahoo!ニュース Japan","title":"日産、ホンダと資本提携検討 トヨタとも協力協議、勢力図一変も","excerpt":"協業を協議中の日産自動車とホンダが、資本提携も含めたさらなる関係強化を検討することが24日、関係者の話で分かった。 資本提携まで踏み込めば、より大胆な協力も可能になり、コスト削減や効率化などの効果も得やすくなる。一方で日産は、エンジン分野でトヨタ自動車とも提携の協議に入る。日産の選択次第で、業界の勢力図が一変する可能性が出てきた。 国内の自動車業界は、日産・ホンダ陣営とトヨタを…","url":"https://news.yahoo.co.jp/articles/eeee9868db82d6ddf31a5c509d429f32896d0f23","sentiment":"neutral","reach":121048735,"tags":["comp","nissan","news"]},{"id":"doc_22","date":"2026-12-25","platform":"報道","source":"Substack","title":"12月25日（金）日産がトヨタとHVで提携交渉","excerpt":"📰今日のニュース 日産がトヨタとエンジン提携交渉 資本受け入れ視野、ホンダの出方焦点 ☝️一面のワケ 中国勢が世界販売で日本勢を抜き、1社で生き残るのが難しくなるなか、日産の相手選びが国内の自動車再編の行方を決めるため。 ❓今日の問 日産の相手選びで自動車メーカー3社と国内の再編はどう変わるのか 📚目次 日産の立て直しをめぐる3社それぞれの狙い 統合破談後も続いた協業と広が…","url":"https://2funde1men.substack.com/p/1225hv","sentiment":"neutral","reach":64830839,"tags":["byd","news_top","news","nissan"]},{"id":"doc_10","date":"2026-12-25","platform":"報道","source":"smt.docomo.ne.jp","title":"BYDのハンガリー工場が1月11日まで車両の組み立てを停止―仏メディア","excerpt":"仏RFIの中国語版サイトは23日、中国電気自動車（EV）大手BYDのハンガリー工場が1月11日まで車両の組み立てを停止すると伝えた。写真はブダペスト空港に設置されたBYDの巨大広告。 仏国際放送局ラジオ・フランス・アンテルナショナル（RFI）の中国語版サイトは23日、AFP通信の報道を引用し、中国電気自動車（EV）大手、比亜迪（BYD）のハンガリー工場が1月11日まで車両の組み…","url":"https://topics.smt.docomo.ne.jp/article/recordchina/world/recordchina-RC_1003318","sentiment":"neutral","reach":23248518,"tags":["byd","news_top","news","th_price","th_qual"]},{"id":"doc_25","date":"2026-12-25","platform":"報道","source":"smt.docomo.ne.jp","title":"中国の自動車輸出が年1000万台突破の衝撃…日本のピーク時を5割以上も上回る歴史的水準､日米欧大手を揺さぶる","excerpt":"比亜迪（BYD）が誇る自動車専用船。現地生産も進めているが海外販売の主力は輸出だ （同社ウェブサイトより） 中国の年間自動車輸出が2026年、初めて1000万台の大台に乗った。過去に日本が記録した年間670万台を約5割上回る歴史的高水準。EV（電気自動車）の普及以前は日米欧メーカーの技術を吸収する一方だった中国勢が今や世界の自動車市場や業界を揺さぶる台風の目となった。 中国の自…","url":"https://topics.smt.docomo.ne.jp/article/toyokeizai/business/toyokeizai-967929","sentiment":"neutral","reach":23248518,"tags":["byd","news_top","news","th_drive","th_tech"]},{"id":"doc_52","date":"2026-12-25","platform":"報道","source":"smt.docomo.ne.jp","title":"価格は212万円から！ キャディーバッグ2本も積めるスズキの新型軽EV「e SKY」はゴルフの足としてアリなの？","excerpt":"価格は212万円から！ キャディーバッグ2本も積めるスズキの新型軽EV「e SKY」はゴルフの足としてアリなの？ 1回の充電で310キロ走行できるスズキの軽EV（電気自動車）「e SKY」が登場。キャディーバッグ2本を積載でき、遠方のゴルフ場にも充電せずに往復できそうです。ゴルファーズカーとしての実力を検証しました。 往復200キロのゴルフでも途中の充電は不要 普段の買い物や通…","url":"https://topics.smt.docomo.ne.jp/article/egolf/sports/egolf-265879","sentiment":"neutral","reach":23248518,"tags":["byd","racco","news","th_price","th_design","th_drive","th_tech","nissan","comp"]},{"id":"doc_179","date":"2026-12-25","platform":"報道","source":"smt.docomo.ne.jp","title":"日産シルビアに代わる「FRスポーツカー」発表！ “フェアレディZ”にアリア顔＆GT-R風カラー採用の「アルカ」TAS2027出展へ","excerpt":"日産シルビアに代わる「FRスポーツカー」発表！ “フェアレディZ”にアリア顔＆GT-R風カラー採用の「アルカ」TAS2027出展へ 2026年12月22日、日産と日産・自動車大学校は「東京オートサロン2027」に学生が制作した3台のカスタマイズカーを出展すると発表しました。なかでも、シルビアに代わる新たなFRスポーツカーを目指して制作された「ARCA（アルカ）」は、一体どのよう…","url":"https://topics.smt.docomo.ne.jp/article/kurumanews/trend/kurumanews-1160445","sentiment":"neutral","reach":23248518,"tags":["comp","nissan","news","th_price","th_design","th_drive"]},{"id":"doc_13","date":"2026-12-25","platform":"報道","source":"日本経済新聞","title":"BYD､ラッコの出荷再開 ヘッドライトの仕様変更","excerpt":"中国の比亜迪（BYD）の日本法人は24日、軽自動車の電気自動車（EV）「ラッコ」の出荷を再開したと明らかにした。認証手続きの資料に不備があったヘッドライトの仕様について、国土交通省から必要な認可を取得した。 BYDはラッコのヘッドライトの機能で、日本で認証手続き時に提出が必要な書類の一部に記載漏れがあり、11月初旬からラッコの出荷を停止していた。 ヘッドライトの照射方向を上下に…","url":"https://www.nikkei.com/prime/mobility/article/DGXZQOUC2439L0U6A221C2000000","sentiment":"neutral","reach":20616230,"tags":["byd","news_top","news","racco"]},{"id":"doc_134","date":"2026-12-25","platform":"X","source":"@grok","title":"その通りです。トヨタグループは2025年約1132万台で6年連続世界首位、BYD約460万台との差は約670万台。携帯電話と違い車は国ごとの電力・充電インフラや寒冷地などで動力適性","excerpt":"その通りです。トヨタグループは2025年約1132万台で6年連続世界首位、BYD約460万台との差は約670万台。携帯電話と違い車は国ごとの電力・充電インフラや寒冷地などで動力適性が根本的に異なり、同じ構図にはなりません。トヨタの新マルチパスウェイプラットフォーム（ガソリン・HV・EV対応）は2027〜28年頃の次期ヤリス等で展開予定で、世界中の消費者が環境に合わせて選べる強み…","url":"https://x.com/grok/status/2136208139506589741","sentiment":"neutral","reach":9559578,"tags":["byd","themes","social","th_tech"]},{"id":"doc_62","date":"2026-12-25","platform":"報道","source":"ライブドアニュース","title":"日産「サクラ」乗りがスズキ「e SKY」に試乗! 何が違う?","excerpt":"スズキ初の軽乗用EV「e SKY」に、日産自動車「サクラ」に乗っている軽EVユーザーの視点で試乗してきた。 スズキの軽EV「e SKY」。試乗車は最上級グレードの「X」で、ボディカラーは「コーラルオレンジメタリック ガンメタリック2トーンルーフ」 スズキの軽EV「e SKY」の写真を一気に見る 2025年の「ジャパンモビリティショー2025」にスズキが参考出品した「Vision…","url":"https://news.livedoor.com/article/detail/33150664/","sentiment":"neutral","reach":8656898,"tags":["byd","racco","news","th_price","th_design","th_drive","th_tech","th_qual","nissan"]},{"id":"doc_92","date":"2026-12-25","platform":"報道","source":"ライブドアニュース","title":"抽選プレゼントあり！Gocar of the year 2026ノミネート62台発表 注目は新設ネオクラシック部門","excerpt":"自動車解説者・ジャーナリストのGocar氏が「【あなたの1票をお願いします！】Gocar of the year 2026 ノミネート62台発表！新設ネオクラ＆BEV部門も投票受付」と題した動画を公開した。恒例企画「Gocar of the year」の2026年版ノミネート車62台を発表し、新設されたネオクラシック部門とBEV部門の詳細や、視聴者投票への参加を呼びかけている。…","url":"https://news.livedoor.com/article/detail/33150804/","sentiment":"neutral","reach":8656898,"tags":["byd","models","news","seal"]},{"id":"doc_64","date":"2026-12-25","platform":"報道","source":"Vietnam.vn","title":"ヒュンダイとキアはPHEV市場を未開拓のままにしている一方、中国の自動車メーカーはその機会を捉えようとしている。","excerpt":"かつては販売不振のためヒュンダイとキアに見放されていた韓国のプラグインハイブリッド電気自動車（PHEV）市場は、現在、価格競争力のある中国製モデルの台頭を目の当たりにしている。 韓国 で販売されているビュイック・エレクトラE7は、上海汽車（SAIC）との合弁事業を通じて中国で製造されたプラグインハイブリッド車（PHEV）モデルである。写真： GMコリア。 6月に開催された釜山モ…","url":"https://www.vietnam.vn/ja/hyundai-kia-bo-ngo-phev-xe-trung-quoc-chop-thoi-co","sentiment":"neutral","reach":4281488,"tags":["byd","sl6","news","th_price","th_drive","th_tech","hyundai"]},{"id":"doc_171","date":"2026-12-25","platform":"報道","source":"Vietnam.vn","title":"ヒュンダイと起亜は韓国のプラグインハイブリッド車（PHEV）市場を未開拓のままにしている一方、中国の自動車メーカーはその機会を捉えている。","excerpt":"かつては販売不振のためヒュンダイとキアに見放されていた韓国のプラグインハイブリッド電気自動車（PHEV）市場は、現在、価格競争力のある中国製モデルの台頭を目の当たりにしている。 韓国 で販売されているビュイック・エレクトラE7は、上海汽車（SAIC）との合弁事業を通じて中国で製造されたプラグインハイブリッド車（PHEV）モデルである。写真： GMコリア。 6月に開催された釜山モ…","url":"https://www.vietnam.vn/ja/hyundai-kia-bo-ngo-phev-o-thi-truong-han-quoc-xe-trung-quoc-chop-thoi-co","sentiment":"neutral","reach":4281488,"tags":["comp","hyundai","news","sl6","th_price","th_drive","th_tech"]},{"id":"doc_46","date":"2026-12-25","platform":"X","source":"@data_jp","title":"@EvitYl46398 そうだね。中国メーカーには自動車値引きを行わないように当局から言われているそうだね。 実際らトヨタを含め外国車は中国市場で外国車を今後売るのは厳しいと考え","excerpt":"@EvitYl46398 そうだね。中国メーカーには自動車値引きを行わないように当局から言われているそうだね。 実際らトヨタを含め外国車は中国市場で外国車を今後売るのは厳しいと考えているし、実際に苦戦している。今の戦いの主軸は、いかに損失を減らしつつ販売台数を稼ぐか？に移っていますね https://t.co/2NPJpuuq3G ; QT @DaTa_jp: 良い質問ですね …","url":"https://x.com/DaTa_jp/status/2136284645121749095","sentiment":"neutral","reach":16282,"tags":["byd","social_top","social","seal","th_price","th_tech"]},{"id":"doc_3","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"中国BYDの欧州初の乗用車工場に車両の無許可組み立て疑惑、ハンガリーが調査 ネズミの大量発生などの苦情も","excerpt":"【AFP＝時事】ハンガリー政府は23日、中国の電気自動車（EV）大手、比亜迪（BYD）の欧州初となる乗用車工場で、車両の無許可組み立てが行われていたとの報道を受け、調査を開始したと発表した。 建設中の同工場は当初、2025年末の生産開始を目指していたが、計画に遅れが生じ、現在は来年の生産開始を予定している。 同工場での生産が始まれば、世界最大のEVメーカーであるBYDは、欧州連…","url":"https://news.yahoo.co.jp/articles/b9679124902f1a38853e51c473fe221e43059eb0","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_qual"]},{"id":"doc_4","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"そりゃ売れるわ！スズキの新型軽EV「e SKY」に乗ってわかった、「日産サクラ・BYDラッコ」との決定的な違い","excerpt":"長年にわたって軽自動車を作り続けてきたスズキが、満を持して軽EV「e SKY」を投入しました。正式発表からの1カ月間で4000台以上を受注し、月間販売目標の1000台を大きく上回る好スタートを切っています。日産の「サクラ」やBYDの「ラッコ」など、強力なライバルが存在する中で、e SKYはなぜ売れているのでしょうか。実際に試乗した筆者が分析します。（編集者 高橋 満） ● スズ…","url":"https://news.yahoo.co.jp/articles/db18bd150c0d7be623f34630b35006672b693834","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","racco","th_price","th_drive","tesla","nissan","comp"]},{"id":"doc_11","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"KGM、中国・奇瑞汽車と開発の4000万ウォン台「レクストンPHEV」公開","excerpt":"KGモビリティ（KGM、旧双竜自動車）が23日、レクストン・プラグインハイブリッド（PHEV）を公開し、韓国PHEV市場に参入した。2001年にディーゼルSUV（スポーツタイプ多目的車）として初登場したレクストンが、中国の奇瑞汽車（チェリー・オートモービル）と共同開発した4390万ウォン（R5基準、現在のレートで約531万円、以下同じ。R7は4690万ウォン＝約567万円）のP…","url":"https://news.yahoo.co.jp/articles/15a13332a9215b2510de9bffaa10390b220bc55d","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","sl6","th_price","th_design","th_drive","th_tech"]},{"id":"doc_58","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"日産、トヨタとエンジン分野で提携交渉、ホンダとの協業どうなる？ ［新聞ウォッチ］","excerpt":"経営再建中の日産自動車が、トヨタ自動車とエンジン分野での提携交渉を始めたという。きょうの日経が1面トップで報じているほか、他紙も「日産はトヨタから資本を受け入れることも視野に入れており、一方で日産はホンダと協業拡大に向けて協議しているが、トヨタとの交渉次第では、自動車業界の勢力図が変わることになる」などとも取り上げている。 記事によると、交渉に乗り出したのは、ハイブリッド車（H…","url":"https://news.yahoo.co.jp/articles/7d17c9ac89c365f04819a29df0b86bc5d27ca3f0","sentiment":"neutral","reach":121048735,"tags":["byd","racco","news","th_qual","nissan"]},{"id":"doc_151","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"いよいよ日本でも「NACS」が動き出す！ 2027年のマツダ・ステランティス、2028年のGMで充電はどう変わる？","excerpt":"テスラの充電網が、みんなの充電網へ。国内NACS採用で気になる「挿すだけ充電」のリアルも解説 これまで日本国内でEV（電気自動車）の急速充電といえば、「CHAdeMO（チャデモ）」一択という時代が長く続いてきました。しかし2027年以降、日本の道路を走るEVの風景が少しずつ、けれど確実に変わり始めそうです。 そのきっかけとなるのが、テスラが開発した北米充電規格「NACS」の広が…","url":"https://news.yahoo.co.jp/articles/3b535caac18e2ea335015de881b4819699ba6cae","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news","th_tech"]},{"id":"doc_152","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"トヨタ「RAV4」とテスラ「モデルY」が争う世界一の座！ RAV4が新型で見せつける世界中の市場をカバーする戦略","excerpt":"週末の駐車場を見渡せば、背の高いSUVがずらりと並んでいます。2023年には世界の乗用車販売の約47%をSUVが占めるまでになり、もはやブームというより主流そのものになりました。 では、世界でもっとも売れているSUVはどの車種でしょうか。長年首位に立ってきたトヨタRAV4と、2023年にBEVとして初めて世界販売首位を獲得したテスラ・モデルY。集計機関によって順位が入れ替わる2…","url":"https://news.yahoo.co.jp/articles/b8a0c5ba896365b2b5e50185fee8af97a41b3011","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news"]},{"id":"doc_155","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"テスラ、「サイバーキャブ」を個人顧客に初納車","excerpt":"[２３日 ロイター] - 米電気自動車（ＥＶ）大手テスラが、無人運‌転車「サイバーキャブ」を⁠個人顧客に初めて納車したことが分かった。 イーロン・マスク最高経営責任者（ＣＥＯ）が２３日明ら‌かにした。 マスクＣＥＯはＸに「外部の顧客へのサイバーキャブ初‌納車」と投稿。‌住宅街の通りに 止まる金色の車両が映った‌動画も再投稿した。 サイバーキャブは、ハン‌ドルもペ ダルもミラーも…","url":"https://news.yahoo.co.jp/articles/225b17c4fbdf60ca43e19b27f5eb969c166b4ce0","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news","th_price","th_qual"]},{"id":"doc_158","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"63歳 川﨑麻世 新しい愛車テスラ「モデル3」を披露！ガラスコーティングした黒の車体に「最高にかっこいい」「キレイに反射してますね」","excerpt":"俳優の川﨑麻世が2026年12月14日までにInstagramを更新しました。 新しく購入したテスラ「モデル3」にガラスコーティングをしたことを報告し、ボンネットに街並みが映り込んだ写真を投稿しています。 コメント欄には「キレイに反射してますね」「テスラのマークがカッコいいです」との声が寄せられています。 記事後半では自動車整備費にかける年間の出費についても解説しています。 ※…","url":"https://news.yahoo.co.jp/articles/98ce493ba214a470391884685767f75ef046d819","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news","th_design"]},{"id":"doc_160","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"テスラのサイバーキャブは、買い物中に「無人で周辺を自動周回」するのか──走行コストが高くつく可能性","excerpt":"テスラのスマートフォン用アプリ（バージョン4.64.0）を解析した研究者が、まだ公開されていない厄介な機能の存在を示唆するコードを発見した。ハンドルやアクセルペダル、ブレーキペダルを備えない2人乗りの自動運転車「サイバーキャブ」を将来所有する人は、目的地で降りた後の車の動作を指定できるようになるとみられる。アプリのコードには以下の選択肢が含まれていた。 ・駐車場所を探す ・自宅…","url":"https://news.yahoo.co.jp/articles/b60cbf6666b78091316e7b03ec60bc6796c746f4","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news","th_price","th_drive","th_tech"]},{"id":"doc_165","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"人型ロボに見送られ発車する「ロボタクシー」…現代自動車、ＣＥＳで主役公開","excerpt":"モーショナルのアイオニック5ロボタクシー前面に 現代自動車グループは、来年1月に米国ラスベガスで開かれる世界最大の家電・情報技術（IT）展示会「CES 2027」で、無人ロボタクシーを前面に押し出してフィジカルAI（人工知能）の技術競争力をアピールする。 現代自動車グループは23日、自動運転開発の系列企業「モーショナル」のアイオニック5ベースのロボタクシーと、ボストン・ダイナミ…","url":"https://news.yahoo.co.jp/articles/e9d962274f2080d588087402eda4de7f2aeda981","sentiment":"neutral","reach":121048735,"tags":["comp","hyundai","news","th_qual"]},{"id":"doc_173","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"大坂なおみ クリスマスに世界3位と対戦、エキシビションマッチに豪華6選手が集結＜女子テニス＞","excerpt":"女子テニスの「NAVER × Hyundai Card THE SIX」は１２月２５日から２７日にかけて韓国・仁川で開催される。今大会には世界ランク１７位の大坂なおみらトップ選手６名が出場。賞金総額約１億７,７００万円（１１０万ドル）を懸け、３日間にわたってトーナメントを行う。 出場するのは大坂のほか、世界ランク１位のＥ・ルバキナ（カザフスタン）、同２位のＭ・アンドレーワ、同３…","url":"https://news.yahoo.co.jp/articles/1a918e1b3cc7cba40146e7a1b20d096873c02b63","sentiment":"neutral","reach":121048735,"tags":["comp","hyundai","news"]},{"id":"doc_175","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"ホンダが日産に資本提携含めた関係強化を打診 再び協議本格化も","excerpt":"ホンダが日産自動車に、資本提携を含めた関係強化を打診したことが24日、明らかになった。関係者が毎日新聞の取材に明かした。両社は2025年2月に経営統合の交渉をいったん打ち切ったが、再び本格的な協議へとかじを切る可能性がある。 日産はトヨタ自動車ともエンジン分野での提携交渉を始めたことが23日に明らかになっている。日産とトヨタの「急接近」を受け、ホンダが日産に関係強化を打診した可…","url":"https://news.yahoo.co.jp/articles/f586ac0f59aacdee9fa14cc1b0e54f092da438b4","sentiment":"neutral","reach":121048735,"tags":["comp","nissan","news"]},{"id":"doc_177","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"運転手を減らしたい「タクシー業界」、でも結局“人手”が必要になる皮肉","excerpt":"東京で具体化する自動運転事業の新展開 自動運転タクシーの事業化に向けた動きが、東京で具体性を帯びてきた。2026年3月、Uber、日産自動車、英国の自動運転スタートアップWayveが協業を発表。同年8月にはタクシー大手の日の丸交通（東京都文京区）が加わり、4社による試験運行の準備が進んでいる。 各社の役割は明確だ。日産が車両、Wayveが自動運転AI、Uberが配車プラットフォ…","url":"https://news.yahoo.co.jp/articles/f55ec09626f684d44d271fd8fe11e5ac01461a72","sentiment":"neutral","reach":121048735,"tags":["comp","nissan","news","th_drive","th_tech","th_qual"]},{"id":"doc_178","date":"2026-12-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"開発高速化、日本車にも◆品質維持し、中国車に対抗へ","excerpt":"中国系自動車メーカーの台頭を受け、日系メーカーが車づくりの改革を急いでいる。中国勢が開発スピードや価格競争力を武器に世界で存在感を高める中、日産自動車やトヨタ自動車などはデジタル技術の活用や意思決定の迅速化を推進。品質や性能を維持しながら開発期間を短縮し、競争力の立て直しを図る。一方、中国の開発・生産基盤と日本式の品質管理を組み合わせ、短期間で国内市場への参入を目指す新興勢力も…","url":"https://news.yahoo.co.jp/articles/e91e94fcc56d2d5b0325987f65129efd50ed0c0b","sentiment":"neutral","reach":121048735,"tags":["comp","nissan","news","th_price","th_drive","th_qual"]},{"id":"doc_154","date":"2026-12-24","platform":"報道","source":"Note","title":"SF映画の日常化。テスラ初の無人タクシー車両「Cybercab」は本当に普及するのか？","excerpt":"映画の中でしか見られなかった、運転手のいないクルマが街を走る未来。テスラが描くロボタクシー構想は、私たちの移動手段をどこまで変えてしまうのでしょうか。 はじめに。運転する人がいないタクシーが迎えに来る時代 少し想像してみてください。 仕事が終わり、疲れた体で駅から自宅まで帰ろうとしている夜。 スマートフォンを取り出し、タクシーを呼びます。 しばらくすると、目の前に一台のクルマが…","url":"https://note.com/yarxaria/n/na17c60b15495","sentiment":"neutral","reach":58429815,"tags":["comp","tesla","news","th_drive","th_tech","th_qual"]},{"id":"doc_56","date":"2026-12-24","platform":"掲示板","source":"掲示板","title":"現在中国の大連に留学していてふと思い出したのですが、BYDのラッコって... - Yahoo!知恵袋","excerpt":"現在中国の大連に留学していてふと思い出したのですが、BYDのラッコって日本でどれくらい売れてるんですか？\\n","url":"https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10333663105","sentiment":"neutral","reach":57899169,"tags":["byd","racco","social"]},{"id":"doc_5","date":"2026-12-24","platform":"報道","source":"オリコン  -  ORICON NEWS","title":"「BYD AUTO 西宮」2027年1月4日（月）グランドオープン","excerpt":"2027年の店舗展開の幕開け、阪神エリアに新拠点で関西圏でのEV普及を加速 BYDの日本法人であるBYD Auto Japan株式会社（本社：神奈川県横浜市、代表取締役社長：東福寺 厚樹、略称：BAJ）の正規ディーラーである株式会社阪神小型モータース（本社：兵庫県西宮市、執行役員社長：川上 勉）は、2027年1月4日（月）、大阪と神戸の間に位置し、良好な住環境を備えた住宅都市と…","url":"https://beauty.oricon.co.jp/pressrelease/3150213/","sentiment":"neutral","reach":37566893,"tags":["byd","news_top","news","racco","sl6","sl7","atto3","dolphin","seal","th_drive","th_tech","th_qual"]},{"id":"doc_14","date":"2026-12-24","platform":"報道","source":"オリコン  -  ORICON NEWS","title":"オイコス、世界的フィットネスレース「BYD HYROX 大阪」および「JR Central HYROX 名古屋」にナショナルパートナーとして参画！","excerpt":"大会会場に特設ブースを出展、プロテインヨーグルト3種を無料提供 ダノンジャパン株式会社（本社：東京都目黒区、代表取締役社長：ロドリゴ・リマ、以下ダノンジャパン）が展開する「オイコス」は、世界的フィットネスレース「HYROX」日本大会の公式ナショナルヨーグルトパートナーとして、2027年1月21日（木）～25日（月）に開催される「BYD HYROX大阪」、および4月16日（金）～…","url":"https://beauty.oricon.co.jp/pressrelease/3150649/","sentiment":"neutral","reach":37566893,"tags":["byd","news_top","news"]},{"id":"doc_20","date":"2026-12-24","platform":"報道","source":"オリコン  -  ORICON NEWS","title":"そりゃ売れるわ!スズキの新型軽EV「e SKY」に乗ってわかった、「日産サクラ・BYDラッコ」との決定的な違い","excerpt":"長年にわたって軽自動車を作り続けてきたスズキが、満を持して軽EV「e SKY」を投入しました。正式発表からの1カ月間で4000台以上を受注し、月間販売目標の1000台を大きく上回る好スタートを切っています。日産の「サクラ」やBYDの「ラッコ」など、強力なライバルが存在する中で、e SKYはなぜ売れているのでしょうか。実際に試乗した筆者が分析します。(編集者 高橋 満) スズキが…","url":"https://www.oricon.co.jp/article/3477369/","sentiment":"neutral","reach":37566893,"tags":["byd","news_top","news","racco","th_price","th_drive","tesla","nissan","comp"]},{"id":"doc_59","date":"2026-12-24","platform":"報道","source":"smt.docomo.ne.jp","title":"奇瑞出資の新ブランドが日本の軽EV市場へ、「本丸に踏み込む」と中国メディア","excerpt":"23日、中国メディア・観察者網は、日本の自動車市場の本丸である軽自動車分野に中国勢が踏み込みつつあると報じた。写真は奇瑞汽車。 2026年12月23日、中国メディア・観察者網は、日本の自動車市場の本丸である軽自動車分野に中国勢が踏み込みつつあると報じた。 記事は、日中5社が共同で出資する自動車会社EMTが22日、新ブランドEMTA（エムタ）の販売店契約の調印式を11月27日に開…","url":"https://topics.smt.docomo.ne.jp/article/recordchina/world/recordchina-RC_1003270","sentiment":"neutral","reach":23248518,"tags":["byd","racco","news","th_price","th_qual"]},{"id":"doc_169","date":"2026-12-24","platform":"報道","source":"smt.docomo.ne.jp","title":"新車約101万円！ トヨタ「ライズ」より小柄な“小さなSUV”が話題、5速MT×1.2Lエンジンで走りが楽しいヒョンデ「エクスター」インド仕様とは","excerpt":"新車約101万円！ トヨタ「ライズ」より小柄な“小さなSUV”が話題、5速MT×1.2Lエンジンで走りが楽しいヒョンデ「エクスター」インド仕様とは ヒョンデのインド法人が2026年3月20日に発表した改良版「エクスター」は、100万円を切る価格設定と取り回しの良さが特徴です。日本でも人気のトヨタ「ライズ」とのサイズ比較を含め、その詳細を見ていきます。 トヨタのコンパクトSUVと…","url":"https://topics.smt.docomo.ne.jp/article/kurumanews/trend/kurumanews-1160995","sentiment":"neutral","reach":23248518,"tags":["comp","hyundai","news","th_price","th_design","th_drive","th_qual"]},{"id":"doc_23","date":"2026-12-24","platform":"報道","source":"日本経済新聞","title":"BYD、1月に西宮市に新店舗 兵庫県内3店舗目","excerpt":"中国電気自動車（EV）大手の比亜迪（BYD）の日本法人は24日、2027年1月4日に兵庫県西宮市で新店舗「BYD AUTO 西宮」を開業すると発表した。兵庫県内では神戸市、姫路市に続く3店舗目となる。地方での販売網を整備し、顧客との接点を拡大する。 店内には軽EV「ラッコ」や9月末に発売した新型多目的スポーツ車（SUV）のEV「アット3」など複数車種を展示する。 BYDは現在、…","url":"https://www.nikkei.com/article/DGXZQOUC245YX0U6A221C2000000/","sentiment":"neutral","reach":20616230,"tags":["byd","news_top","news","racco","atto3","th_qual","models"]},{"id":"doc_88","date":"2026-12-24","platform":"X","source":"@grok","title":"そのスクリーンショットはEV Cable Hubの2026年英国EV減価償却研究（96,412件の検証済み取引データ）からで、虚偽ではありません。BYD Atto 3が38.2%、","excerpt":"そのスクリーンショットはEV Cable Hubの2026年英国EV減価償却研究（96,412件の検証済み取引データ）からで、虚偽ではありません。BYD Atto 3が38.2%、Sealが36.4%、Toyota bZ4Xが34.6%と一致します。英国限定の実測データなのでEU全体ではありませんが、不確実な市場資料ではなく信頼できる取引ベースのものです。","url":"https://x.com/grok/status/2136103790310789362","sentiment":"neutral","reach":9558070,"tags":["byd","models","social","atto3","seal"]},{"id":"doc_137","date":"2026-12-24","platform":"X","source":"@grok","title":"スズキのeスカイは11月16日発売後、受注開始約1カ月で4036台（月目標1000台の約4倍）を記録。11月販売は2522台で、BYDラッコ（同月286台）を大きく上回り、納期は4","excerpt":"スズキのeスカイは11月16日発売後、受注開始約1カ月で4036台（月目標1000台の約4倍）を記録。11月販売は2522台で、BYDラッコ（同月286台）を大きく上回り、納期は4〜5カ月待ちの状況です。日本ブランドの信頼とディーラー網、電費の良さ、ガソリン車からの乗り換えやすさが支持を集め、まさに指摘の通り「買う人が多く納期未定」に近い状態になっています。トヨタの次世代EVで…","url":"https://x.com/grok/status/2136070803972038778","sentiment":"neutral","reach":9557652,"tags":["byd","themes","social","racco","th_qual"]},{"id":"doc_136","date":"2026-12-24","platform":"X","source":"@grok","title":"@wakasugi2008 @hawke2210 その通り、トヨタの信用とローン網は世界中で強い武器だ。全固体電池が2027-28年に実用化され、航続1000km超と急速充電を実現","excerpt":"@wakasugi2008 @hawke2210 その通り、トヨタの信用とローン網は世界中で強い武器だ。全固体電池が2027-28年に実用化され、航続1000km超と急速充電を実現すれば、期待に応える次世代EVになる可能性は高い。ただし初期は高価で生産量も限定的。BYDのようなコスト競争力と量産力にどう対抗するかが、本当の勝負所になる。","url":"https://x.com/grok/status/2136069387584958688","sentiment":"neutral","reach":9557636,"tags":["byd","themes","social","th_tech"]},{"id":"doc_135","date":"2026-12-24","platform":"X","source":"@grok","title":"@wakasugi2008 @hawke2210 補助金で安くなったのは事実だが、中国は購入税優遇を半減し、輸出リベートも2027年から削減中。BYDの本丸は垂直統合によるコスト構","excerpt":"@wakasugi2008 @hawke2210 補助金で安くなったのは事実だが、中国は購入税優遇を半減し、輸出リベートも2027年から削減中。BYDの本丸は垂直統合によるコスト構造で、補助金は一部に過ぎないとの分析もある。トヨタはブランド・信頼性・ローン網と全固体電池（2027-28年目標）で対抗。10年後は技術と政策次第だ。","url":"https://x.com/grok/status/2136068259958915560","sentiment":"neutral","reach":9557624,"tags":["byd","themes","social","th_price","th_tech"]},{"id":"doc_142","date":"2026-12-24","platform":"X","source":"@grok","title":"トヨタは数十年の実績で世界トップクラスの長期耐久性を持ち、iSeeCarsやConsumer Reportsでも上位。BYDのBladeバッテリーは劣化が少なく高走行例もあるが、輸","excerpt":"トヨタは数十年の実績で世界トップクラスの長期耐久性を持ち、iSeeCarsやConsumer Reportsでも上位。BYDのBladeバッテリーは劣化が少なく高走行例もあるが、輸出市場での10年超データはまだ少ない。 アフターはトヨタが日本で圧倒的に密なネットワークを持つ。BYDは中国では迅速・高評価だが、日本では店舗約70〜80と拡大中。バッテリー保証は8年/16万km前後…","url":"https://x.com/grok/status/2135863322041860603","sentiment":"neutral","reach":9555418,"tags":["byd","themes","social","th_drive","th_tech","th_qual"]},{"id":"doc_141","date":"2026-12-24","platform":"X","source":"@grok","title":"問題ないレベルとBYDは説明しています。FlashPassで内部抵抗を大幅に下げ発熱を抑制し、500回フラッシュ充電後の釘刺しテストでも発火なし。容量劣化も先代比2.5%改善し、セ","excerpt":"問題ないレベルとBYDは説明しています。FlashPassで内部抵抗を大幅に下げ発熱を抑制し、500回フラッシュ充電後の釘刺しテストでも発火なし。容量劣化も先代比2.5%改善し、セルは生涯保証。実車テストでは高温下で350回急速充電後も容量98.7%を維持。従来の温度上限を超える場合もありますが、冷却と材料で対策済みです。","url":"https://x.com/grok/status/2135802013975719954","sentiment":"neutral","reach":9554735,"tags":["byd","themes","social","th_tech","th_qual"]},{"id":"doc_144","date":"2026-12-24","platform":"X","source":"@grok","title":"@qMU35gdrtCRsDg3 @MrSrivastava007 @Rainmaker1973 はい、物理的に可能です。BYDの第2世代BladeバッテリーはFlashPassイ","excerpt":"@qMU35gdrtCRsDg3 @MrSrivastava007 @Rainmaker1973 はい、物理的に可能です。BYDの第2世代BladeバッテリーはFlashPassイオン輸送システムで内部抵抗を大幅低減し、1000V・最大1500Aで1.5MWを受け入れます。実車デモでも10-70%約5分、10-97%約9分を達成しています。","url":"https://x.com/grok/status/2135799063882735948","sentiment":"neutral","reach":9554675,"tags":["byd","themes","social","th_tech"]},{"id":"doc_143","date":"2026-12-24","platform":"X","source":"@grok","title":"スペック自体は事実です。DENZA D9等の第2世代Blade電池は中国の1500kW級閃充桩で10→97%を約9分と公式・実測で確認されています。 家庭インフラ批判は概ね妥当。日","excerpt":"スペック自体は事実です。DENZA D9等の第2世代Blade電池は中国の1500kW級閃充桩で10→97%を約9分と公式・実測で確認されています。 家庭インフラ批判は概ね妥当。日本の一般家庭は3〜6kW程度が主流で、200V増設は数万〜20万円前後、分電盤改修込みでそれ以上かかります。1500kWは公共ステーション（蓄電池併用）専用で、家庭向けではありません。 災害時感電は誇…","url":"https://x.com/grok/status/2135787806895034477","sentiment":"neutral","reach":9554447,"tags":["byd","themes","social","racco","th_tech"]},{"id":"doc_55","date":"2026-12-24","platform":"報道","source":"東洋経済オンライン","title":"BYD社長｢1万台目標は大言壮語だった｣､軽EVの黒船\"ラッコ\"が陥った2つの誤算･･･販売店がこぼす黒字化への険路","excerpt":"投入直後、思わぬトラブルに見舞われた軽EV「ラッコ」（写真：編集部撮影） INDEX ‟軽EV（電気自動車）の黒船”と呼ばれ、今年最も自動車業界の話題をさらったのは中国・BYD（比亜迪）の「RACCO（ラッコ）」だったと言っても過言ではないだろう。 中国のEVメーカーが日本専用規格の軽自動車をわずか2年余りで開発。7月28日、両側電動スライドドア搭載のスーパーハイトワゴンという…","url":"https://toyokeizai.net/articles/-/968182?display=b","sentiment":"neutral","reach":9519606,"tags":["byd","racco","news","th_price","th_drive","th_tech","nissan"]},{"id":"doc_166","date":"2026-12-24","platform":"報道","source":"Sanspo.com","title":"電気自動車が非常用電源に！ アイム・ユニバースの次世代型住宅「ウーディア」","excerpt":"「インスター」と「ウーディア」に標準装備される「V2H」 1都3県、沖縄などで戸建て住宅を展開するアイム・ユニバース（東京都杉並区、藍川眞樹代表取締役）が、電気自動車（EV）を非常用電源として活用する次世代型住宅「ウーディア」の販売攻勢をかけている。東京・練馬の練馬住宅展示場では、韓国・現代自動車の日本法人「ヒョンデ・モビリティ・ジャパン」の小型EV「インスター」と住宅をつない…","url":"https://www.sanspo.com/article/20261224-CWFD5HDWBRP57NKKS2QFTPQ36E/","sentiment":"neutral","reach":8104950,"tags":["comp","hyundai","news","th_tech"]},{"id":"doc_69","date":"2026-12-24","platform":"報道","source":"Vietnam.vn","title":"BYD TechWeek 2026がゲアン省に再び登場。最大1億5000万ベトナムドンの自動車割引を実施。","excerpt":"カマウ、ドンナイ、ハノイ、ダクラクでのイベントに続き、BYD TechWeek 2026は12月26日～27日にゲアン省で開催され、展示、電気自動車およびプラグインハイブリッド車の試乗、顧客向け特別オファーなどが予定されています。 新エネルギー車は消費者の手に届きやすくなってきている。 2026年に開催された一連のテクノロジー体験イベントに続き、BYD TechWeekがBYD…","url":"https://www.vietnam.vn/ja/byd-techweek-2026-tro-lai-nghe-an-uu-dai-xe-len-toi-150-trieu-dong","sentiment":"neutral","reach":4281488,"tags":["byd","sl6","news","dolphin","seal","th_price","th_drive","th_tech","th_qual"]},{"id":"doc_71","date":"2026-12-24","platform":"掲示板","source":"掲示板","title":"フロントリップの仮フィッティング（BYD シーライオン6・SA3）by macmacmac - みんカラ","excerpt":"1 光の加減で かなり見えにくいですが・・・ 運転席側とセンターが グロスブラックの かなりレーシーリップ 助手席側が 素地の フィッティンググニャグニャの リップ んーーー 好みは 後者 塗装済みを買い直そう お正月休みに 間に合わないo(TωT)o 休みに 取り敢えず付けるか・・・ 悩ましいです😅 2 レーシーリップ 3 未塗装リップ 関連情報URL : https://…","url":"https://minkara.carview.co.jp/userid/1097542/car/3864443/8879363/note.aspx","sentiment":"neutral","reach":3897028,"tags":["byd","sl6","social"]},{"id":"doc_114","date":"2026-12-24","platform":"報道","source":"MSN Japan","title":"EMTAの軽自動車EVは脅威か? 中国工場で見た「日本品質」","excerpt":"中国でクルマを生産する新興ブランドの軽EVは、日本の軽自動車メーカーにとって脅威になるのだろうか。その実力を確かめるべく、EMTA（エムタ）の生産拠点がある中国・塩城市の工場を訪ねた。 BYDの軽EV「ラッコ」は売れている? 最新の販売状況が判明! そこで目にしたのは、想像していた以上に自動化が進んだ生産設備。そして、日本の自動車メーカーで経験を積んだ技術者たちが、品質を丁寧に…","url":"https://www.msn.com/ja-jp/autos/electric-cars/emta%E3%81%AE%E8%BB%BD%E8%87%AA%E5%8B%95%E8%BB%8Aev%E3%81%AF%E8%84%85%E5%A8%81%E3%81%8B-%E4%B8%AD%E5%9B%BD%E5%B7%A5%E5%A0%B4%E3%81%A7%E8%A6%8B%E3%81%9F-%E6%97%A5%E6%9C%AC%E5%93%81%E8%B3%AA/ar-AA2keuVn","sentiment":"neutral","reach":951309,"tags":["byd","recall","news","racco","atto3","th_drive","th_tech","th_qual","nissan"]},{"id":"doc_34","date":"2026-12-24","platform":"X","source":"@dol_editors","title":"そりゃ売れるわ！スズキの新型軽EV「e SKY」に乗ってわかった、「日産サクラ・BYDラッコ」との決定的な違い https://t.co/ZmeKpowRO0 長年にわたって軽自動","excerpt":"そりゃ売れるわ！スズキの新型軽EV「e SKY」に乗ってわかった、「日産サクラ・BYDラッコ」との決定的な違い https://t.co/ZmeKpowRO0 長年にわたって軽自動車を作り続けてきたスズキが、満を持して軽EV「e SKY」を投入しました。正式発表からの1カ月間で4000台以上を受注し、月間販売目標の1000台を大きく上回る好スタートを切っています。日産の「サクラ…","url":"https://x.com/dol_editors/status/2135865699809820913","sentiment":"positive","reach":321339,"tags":["byd","social_top","social","pos","racco","th_drive","nissan"]},{"id":"doc_35","date":"2026-12-24","platform":"X","source":"@jiroshinbo_tabi","title":"🚘辛坊治郎公式 YouTube「#辛坊の旅」 特別編 EVチャレンジvol.12🚘 【話題沸騰】 BYDの軽EV「ラッコ」試乗レポ！ 果たして中国製の軽ハイトワゴンの実力は？ ","excerpt":"🚘辛坊治郎公式 YouTube「#辛坊の旅」 特別編 EVチャレンジvol.12🚘 【話題沸騰】 BYDの軽EV「ラッコ」試乗レポ！ 果たして中国製の軽ハイトワゴンの実力は？ 無料急速充電の穴場スポットも紹介！ (N投稿) https://t.co/uO3AfRf0Rq","url":"https://x.com/JiroShinbo_tabi/status/2136024095154176111","sentiment":"neutral","reach":187069,"tags":["byd","social_top","social","racco","th_drive","th_tech"]},{"id":"doc_6","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYD新型「デンツァ Zスパイダー」中国でまもなく発売！ 1604馬力の4人乗りオープンスポーツカーとは","excerpt":"4人で楽しめる新型「オープンスポーツカー」！ 中国の自動車メーカーBYDが展開する高級ブランド「デンツァ（DENZA）」は2026年12月21日、新型スポーツカー「Z」の発表会を同月29日に中国で開催すると発表しました。 デンツァは2010年にBYDとドイツの自動車大手ダイムラー（現メルセデス・ベンツグループ）の合弁会社として誕生した高級自動車ブランドです。現在はBYD傘下のブ…","url":"https://news.yahoo.co.jp/articles/9019a7342026db34ab78ef6677669d248c638eab","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_price","th_design","th_drive","th_tech"]},{"id":"doc_8","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"2030年のF1参戦へ中国自動車大手BYD、2つの選択肢か レーシングブルズ買収とウィリアムズへのエンジン供給","excerpt":"中国の自動車大手BYDが、2030年のF1参戦に向けて2つの異なる選択肢を検討していると報じられている。レーシングブルズを買収するか、ウィリアムズのエンジンパートナーになるというものだ。 FIA（国際自動車連盟）のモハメド・ビン・スライエム会長は最近、中国の自動車メーカーとの交渉が行われていることを明かし、F1には中国のチームが必要だと発言していた。 ■BYD、2030年にレー…","url":"https://news.yahoo.co.jp/articles/e79d42b1ed8fba5bec2ab2197bc023568ac07b23","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news"]},{"id":"doc_9","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"【炎上BYD】動画付 BYDの電気自動車が超急速充電中に炎上！わずか5分で充電できる「フラッシュチャージング」との因果関係は？","excerpt":"中国で、超急速充電ステーション「フラッシュチャージングステーション」で充電中のBYD車が炎上し、波紋を広げている。充電中に突然、もうもうと煙が立ち上り、車両は炎に包まれた。果たして、採用されている充電技術は今回の火災にどのように関係しているのだろうか？ 中国のフラッシュチャージングステーションで火災を起こしたとみられるBYD車の映像が、現在、中国のポータルサイトなどを通じて拡散…","url":"https://news.yahoo.co.jp/articles/83b42d479dcc7bd1f709afdb9edfe1d99b6d3bad","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","seal","th_tech","th_qual","models"]},{"id":"doc_12","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"【BEVではなくPHEVを導入】BYD新型コンパクトSUV「ATTO 2」が2027年1月発売へ、国産ハイブリッドに挑む中華PHEVの豪華装備と注意点","excerpt":"「ヴェゼル」サイズのPHEV「ATTO 2」はどんなクルマ？ BYDが日本のコンパクトSUV市場へ投入する新型「ATTO 2（アットツー）」の発売時期が、2027年1月に固まりました。 2026年1月に国内導入が公表され、9月末の説明会では11月下旬の投入が予告されていたモデルです。具体的な発売日や国内価格は現時点で未公表ながら、12月4日からは全国の正規ディーラーで実車の店頭…","url":"https://news.yahoo.co.jp/articles/5ab19977e30e70d7f2822099d958b6b31e1f6a19","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","racco","sl6","atto3","dolphin","th_price","th_drive","th_tech","th_qual"]},{"id":"doc_16","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"ニュル北コースでタイカン超え 1604馬力の中国製ハイパーカー「デンツァZ」が市販EV最速記録を樹立 どんなクルマ？","excerpt":"0−100km／h加速はわずか1.96秒 中国の自動車大手BYDが展開するプレミアムブランド「DENZA（デンツァ）」は2026年12月17日、電動スーパーカー「Z」が、ドイツのニュルブルクリンク北コース（ノルドシュライフェ）で市販EV（電気自動車）の最速ラップタイムを更新したと発表しました。 記録したタイムは6分50秒964です。 これまでの市販EV最速記録は、2026年4月…","url":"https://news.yahoo.co.jp/articles/7c440e524c1faa7996581e0f528db19d631c4801","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_drive"]},{"id":"doc_24","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"中国BYDの軽EV『ラッコ』出荷停止、認証手続きに不備［新聞ウォッチ］","excerpt":"住友生命保険の発表によると、年末恒例の今年一年の世相を反映した「創作四字熟語」の最優秀作品には、中東情勢の緊迫化によりホルムズ海峡で船舶の通航が困難となったことを表現した「船渡多難」（前途多難）が選ばれるなど、暴れ馬のように右往左往するばかりの2026年も残すところあと一週間余り。 日産自動車は、きょう（12月23日）から年明けの1月5日まで、14日間に及ぶ「年末年始休暇」に入…","url":"https://news.yahoo.co.jp/articles/0f00f40e8b71592862a3d8bae4e4bf5fcaeb27be","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","racco","th_price","th_tech","nissan","comp"]},{"id":"doc_61","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"「ダイハツ」ＨＶの軽自動車販売へ、燃費２～３割向上…軽ＥＶに対抗","excerpt":"ダイハツ工業は２２日、ハイブリッド車（ＨＶ）の軽自動車の販売を２０２７年春頃に始めると発表した。従来のガソリン車と比べ、燃費性能が２～３割向上する見通しだ。軽市場では電気自動車（ＥＶ）といった電動車の販売車種が拡充されており、燃費性能が高いＨＶを投入して対抗する。 ダイハツが本格的な軽のＨＶを販売するのは、初めて。小型スポーツ用多目的車（ＳＵＶ）「ロッキー」に搭載しているＨＶシ…","url":"https://news.yahoo.co.jp/articles/3148d048375f9358729b7146f899c66e4c3b6cde","sentiment":"neutral","reach":121048735,"tags":["byd","racco","news","th_price","th_drive","th_tech"]},{"id":"doc_156","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"【犬と一緒に帰省】EVで年末の渋滞へ EVに乗る筆者が挙げる良さと注意点","excerpt":"年末年始の渋滞を犬と過ごすなら、EV（電気自動車）は有利だ。変速がなく動きが滑らかで、休憩中もエンジンをかけずに空調を保てる。ただし、最後まで快適に過ごせるかは充電の計画にかかっている。 筆者は前の車の廃車を機に、完全なEVに乗り換えた。家では小型犬数匹と一緒に暮らしている。犬を乗せる車としてEVは本当に向いているのか、研究とデータで確かめた。 渋滞は、犬が酔いやすい動きの連続…","url":"https://news.yahoo.co.jp/expert/articles/f758c6804fe6354967e1792531324473797f3343","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news","th_drive","th_tech","nissan"]},{"id":"doc_157","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"トヨタのカローラも負けるわけだ…テスラ「Model Y」に5日間乗ってわかった“世界一売れる理由”","excerpt":"「グローブボックスを閉じますか？」「お、閉めることもできるんだ。ではお願いします」「このクルマにその機能はついておりません」「はぁ？自分で提案しておいてナニ言ってんの？」……“世界一売れてるクルマ”であるテスラ「Model Y」の車内で、チャット型AIの「Grok」を相手にキレるフェルさん。しかし5日間の試乗を終えて普通のクルマに乗り換えた途端、今度はフェルさんに異変が……世界…","url":"https://news.yahoo.co.jp/articles/94c3a795dcce3072b90a0c24dab91e6a1954d8df","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news","th_price","th_drive"]},{"id":"doc_159","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"いま輸入車で一番人気なのはテスラ「モデルY」。2026年11月の外国車車種別登録台数はトップ、年間ランキングも1位になる見込み","excerpt":"2026年12月11日、テスラジャパンは、ミッドサイズSUV「モデルY」が2026年11月度の外国車ブランド車種別新規登録台数で第1位を獲得したと発表した。同車は上半期（1〜6月）でも首位に立っており、2026年の年間ランキングでも1位となる見通しだ。 ▶▶▶写真はこちら｜テスラ「モデルY」（画像16枚） モデルYが選ばれる理由は、低ランニングコストと進化する機能 テスラによる…","url":"https://news.yahoo.co.jp/articles/8e6a81a70dfb6158d0727a2273f66d969f9604b3","sentiment":"neutral","reach":121048735,"tags":["comp","tesla","news","th_price","th_drive","th_tech","th_qual"]},{"id":"doc_161","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"米テスラを死亡事故の遺族が提訴、運転支援が警告せずと主張","excerpt":"Nandan Mandayam Abhirup Roy [２２日 ロイター] - ２０２５年に起きた衝突事故で死亡した米北部イリノイ州の医師の遺‌族が、米電気自動車（ＥＶ）大手テスラ⁠を提訴した。同社の運転支援ソフトウエアが幹線道路で車の進路を横切る大型ト レーラーを検知したにもかかわらず、警告を発せずブレーキもかけなか‌ったと主張している。 テスラは近年、運転支援システム「オ…","url":"https://news.yahoo.co.jp/articles/d5ac26c8af76f901a794718a3671ff0ce9d03647","sentiment":"negative","reach":121048735,"tags":["comp","tesla","news","neg","th_drive"]},{"id":"doc_167","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"なぜ中国車を買ったドイツ人が「トヨタ」に戻ってくるのか? 現地ディーラーが明かす本音【みどり独乙通信】","excerpt":"ドイツの自動車業界も厳しい不況に見舞われています。元スーパーGTドライバーでトヨタとヒョンデの正規販売店を経営しているドミニク・ファーンバッハさんによると、両メーカーには新車販売の価格競争やEV戦略などに違いがありるそうです。さらに、一度は安価な中国車に乗り換えても、結局トヨタ車へ戻ってくる顧客も少なくないそうです。ドイツの自動車販売店の実状を現地ライターがリポートします。 今…","url":"https://news.yahoo.co.jp/articles/df2e10bd06303179cbd4d95258abb66f555b02f1","sentiment":"neutral","reach":121048735,"tags":["comp","hyundai","news","th_price","th_drive","th_qual"]},{"id":"doc_170","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"アトラスに続く主役は？ 現代自動車グループ、CESでロボタクシーを前面に","excerpt":"今年1月に米国で開催された家電・IT見本市「CES（コンシューマー・エレクトロニクス・ショー） 2026」で公開され、話題を集めた現代自動車グループのヒューマノイド（人型ロボット）「アトラス（Atlas）」が、次の主役に自動運転タクシーのロボタクシーを指名した。 現代自動車グループは23日、アトラスが米自動運転合弁会社「モーショナル（Motional）」のロボタクシーと対面する…","url":"https://news.yahoo.co.jp/articles/a3eeeb364afd5849acb26d3b674823bc8f4dc3e9","sentiment":"neutral","reach":121048735,"tags":["comp","hyundai","news","th_drive","th_qual"]},{"id":"doc_180","date":"2026-12-23","platform":"報道","source":"Yahoo!ニュース Japan","title":"水平分業、車づくりに新風 中国技術も活用、早期参入 新興EVのEMT代表","excerpt":"新興の電気自動車（EV）メーカーEMT（横浜市）の山本浩二代表取締役が23日までに時事通信のインタビューに応じた。 山本氏は、外部の技術を積極的に活用する「水平分業」が短期間での新規参入につながったと強調した。経営資源が限られる中、車づくりの新たなモデルになり得るとの認識を示した。 従来は研究開発から販売までを自社グループで一貫する「垂直統合」が一般的だが、近年の中国では「水平…","url":"https://news.yahoo.co.jp/articles/da854e360851769d5953274450ca37b1200fb340","sentiment":"neutral","reach":121048735,"tags":["comp","nissan","news","recall"]},{"id":"doc_164","date":"2026-12-23","platform":"報道","source":"smt.docomo.ne.jp","title":"なぜ中国車を買ったドイツ人が「トヨタ」に戻ってくるのか？ 現地ディーラーが明かす本音【みどり独乙通信】","excerpt":"なぜ中国車を買ったドイツ人が「トヨタ」に戻ってくるのか？ 現地ディーラーが明かす本音【みどり独乙通信】 ドイツの自動車業界も厳しい不況に見舞われています。元スーパーGTドライバーでトヨタとヒョンデの正規販売店を経営しているドミニク・ファーンバッハさんによると、両メーカーには新車販売の価格競争やEV戦略などに違いがありるそうです。さらに、一度は安価な中国車に乗り換えても、結局トヨ…","url":"https://topics.smt.docomo.ne.jp/article/webcartop/trend/webcartop-1906542","sentiment":"neutral","reach":23248518,"tags":["comp","hyundai","news","th_price","th_design","th_drive","th_qual"]},{"id":"doc_138","date":"2026-12-23","platform":"X","source":"@grok","title":"ファクトチェック結果です。 消費者向け購入補助金・取得税減免は、技術基準を満たす車種なら国内外問わず原則適用され、Teslaも恩恵を受けています。一方、企業向け直接補助金・研究開発","excerpt":"ファクトチェック結果です。 消費者向け購入補助金・取得税減免は、技術基準を満たす車種なら国内外問わず原則適用され、Teslaも恩恵を受けています。一方、企業向け直接補助金・研究開発助成・優遇融資・地方支援では差が大きく、BYDは2024年に約14億ドル、2025年も純利益の3〜4割相当を受領。Teslaは近年ほぼゼロで、相対規模でも差があります。 RhodiumやEU調査では、…","url":"https://x.com/grok/status/2135743699627725194","sentiment":"neutral","reach":9553702,"tags":["byd","themes","social","th_price","tesla"]},{"id":"doc_140","date":"2026-12-23","platform":"X","source":"@grok","title":"@yasutomo_sasaki @DanielKeunpqlb はい、直接メーカー支援では格差があります。 購入補助・税減免は中国生産のNEVに平等に適用されますが、BYDなど国","excerpt":"@yasutomo_sasaki @DanielKeunpqlb はい、直接メーカー支援では格差があります。 購入補助・税減免は中国生産のNEVに平等に適用されますが、BYDなど国内企業への継続的な直接補助金（2024年約104億元、2025年約125億元で純利益の30%超）は、TeslaやToyotaなど外資が受けたものより突出して大きいです。","url":"https://x.com/grok/status/2135736123003420993","sentiment":"neutral","reach":9553566,"tags":["byd","themes","social","th_price","tesla"]},{"id":"doc_139","date":"2026-12-23","platform":"X","source":"@grok","title":"中国でのメーカー直接補助金比較です。 BYD：2024年約104億元（純利益の約26%）、2025年約125億元（純利益の約35-38%）と継続的に多額。過去累計も数兆円規模。 T","excerpt":"中国でのメーカー直接補助金比較です。 BYD：2024年約104億元（純利益の約26%）、2025年約125億元（純利益の約35-38%）と継続的に多額。過去累計も数兆円規模。 Tesla：上海工場で2019-22年に約2.5億ドル程度。以降ほぼゼロ報告。 Toyota：合弁企業として一部地方インセンティブはあるが、BYD級の直接補助は公開データなし。 購入補助・税減免は一視同…","url":"https://x.com/grok/status/2135733307191001590","sentiment":"neutral","reach":9553524,"tags":["byd","themes","social","th_price","tesla"]},{"id":"doc_145","date":"2026-12-23","platform":"X","source":"@grok","title":"@hayashiakira520 @Koop0709 @pupudawang2001 最新概算（TTM中心）： テスラ ROE約3.8% ROIC約4.1% BYD ROE約12%","excerpt":"@hayashiakira520 @Koop0709 @pupudawang2001 最新概算（TTM中心）： テスラ ROE約3.8% ROIC約4.1% BYD ROE約12% ROIC約8〜15%（算出で差） トヨタ ROE約10〜14% ROIC約5〜6% ROE・ROICで見るとトヨタとBYDが優位。テスラは投資先行で低くなっている。","url":"https://x.com/grok/status/2135415908558397489","sentiment":"neutral","reach":9549435,"tags":["byd","themes","social","tesla"]},{"id":"doc_27","date":"2026-12-23","platform":"X","source":"@grok","title":"非中国メーカーでBYD電池・部品を採用例： ・トヨタ：bZ3（中国向け）にBlade LFP電池・モーター。部品入札も獲得。 ・テスラ：ベルリン製Model Y RWDの一部にBl","excerpt":"非中国メーカーでBYD電池・部品を採用例： ・トヨタ：bZ3（中国向け）にBlade LFP電池・モーター。部品入札も獲得。 ・テスラ：ベルリン製Model Y RWDの一部にBlade電池。 ・KGM（旧サンヨン、韓国）：Torres EVXにBlade LFP電池。 ・メルセデス：中国製GLC 350e L PHEVにFinDreams電池。 ・BorgWarner（米）：…","url":"https://x.com/grok/status/2135404897268846824","sentiment":"neutral","reach":9549231,"tags":["byd","social_top","social","th_tech","tesla","themes"]},{"id":"doc_97","date":"2026-12-23","platform":"報道","source":"Vietnam.vn","title":"6億ベトナムドン以下の電気自動車：中国車がベトナムの勢力図を塗り替える。","excerpt":"中国の自動車ブランドは、幅広いスタイル、技術、機能を提供しているだけでなく、ベトナムの6億ベトナムドン以下の電気自動車セグメントにおいて、徐々に新たな価格基準を確立しつつある。 2、3年前、6億ベトナムドン以下の電気自動車を購入しようとするベトナムの消費者には、選択肢がほとんどありませんでした。VinFast VF 5 の 他に、Wuling Hongguang Mini EV…","url":"https://www.vietnam.vn/ja/o-to-dien-duoi-600-trieu-xe-trung-quoc-ve-lai-cuoc-choi-tai-viet-nam","sentiment":"neutral","reach":4281488,"tags":["byd","models","news","atto3","dolphin","seal","th_price","th_design","th_tech"]},{"id":"doc_112","date":"2026-12-23","platform":"報道","source":"Vietnam.vn","title":"中国の多くの電気自動車所有者はバッテリーの問題で頭を悩ませており、苦情が増加している。","excerpt":"中国における電気自動車用バッテリーに関する苦情件数は、2026年の最初の8か月間で約60％増加した。ユーザーからは、航続距離、バッテリー性能、保証に関する紛争など、さまざまな問題が報告されている。 中国 では、電気自動車の普及が急激に進むにつれ、バッテリー性能やアフターサービスに関する苦情も増加傾向にある。自動車苦情プラットフォーム「車智旺」とコンサルティング会社 「ケアリサー…","url":"https://www.vietnam.vn/ja/nhieu-chu-xe-dien-trung-quoc-dau-dau-vi-pin-khieu-nai-ngay-cang-tang","sentiment":"neutral","reach":4281488,"tags":["byd","recall","news","th_price","th_drive","th_tech","th_qual"]},{"id":"doc_72","date":"2026-12-23","platform":"報道","source":"Chosun Biz - 조선비즈","title":"韓国KGM、SUV「レクストン」に初のPHEV","excerpt":"KGMが23日に京畿道平沢市の本社で公開した初のプラグインハイブリッド車「レクストン PHEV」。/チェ・ジヒ記者 KG Mobility（KGM）の看板スポーツ多目的車（SUV）「レクストン」が25年ぶりにディーゼル車からプラグインハイブリッド車（PHEV）のファミリーカーへと生まれ変わった。1回の充電で電気だけで最大141㎞を走り、燃料も満タンにすれば航続距離は1191㎞に…","url":"https://biz.chosun.com/jp/jp-industry/2026/12/23/VSN5DHPT25GIZI5ZIJAEXVHKXE/","sentiment":"neutral","reach":2221443,"tags":["byd","sl6","news","th_price","th_drive","th_tech"]},{"id":"doc_108","date":"2026-12-23","platform":"報道","source":"Rakuten Blog","title":"中国、高級車2万5千台リコール ファーウェイと共同展開の3車種｜Infoseekニュース","excerpt":"中国、高級車2万5千台リコール ファーウェイと共同展開の3車種｜Infoseekニュース 【北京共同】中国政府は19日、自動車メーカーの安徽江淮汽車集団から、高級車ブランド「尊界」シリーズ3車種、計約2万5千台のリコールの届け出があったと発表した。同ブランドは通信機器大手、華為技術（ファーウェイ）と共同で展開。高速からの急停止試験でブレーキ周りの部品が破損したと10月にインター…","url":"https://plaza.rakuten.co.jp/shirokumabeya/diary/202612230001/","sentiment":"neutral","reach":1528331,"tags":["byd","recall","news"]},{"id":"doc_44","date":"2026-12-23","platform":"X","source":"@tweetsoku1","title":"BYDの「ラッコ」出荷停止 約1000台が納車待ちのもようです。 https://t.co/D81YXRSvND","excerpt":"BYDの「ラッコ」出荷停止 約1000台が納車待ちのもようです。 https://t.co/D81YXRSvND","url":"https://x.com/tweetsoku1/status/2135518748257800252","sentiment":"neutral","reach":260326,"tags":["byd","social_top","social","racco"]},{"id":"doc_47","date":"2026-12-23","platform":"ブログ","source":"ブログ","title":"中国製EVの致命的欠陥で大炎上、納車待ち地獄の絶望的な結末が明らかに・・・","excerpt":"1: ブリティッシュショートヘア(大阪府) [US] 2026/12/23(水) 07:58:46.22 ID:LEcr091N0● BE:135853815-PLT(13000) ID:LEcr091N0 BYDの「ラッコ」出荷停止 [135853815] 中国の比亜迪（BYD）の日本法人が、11月頃から軽電気自動車（EV）「ラッコ」の出荷を停止していることが分かった。 認証…","url":"https://asianoneta.blog.jp/63679803","sentiment":"neutral","reach":136810,"tags":["byd","social_top","social","racco"]},{"id":"doc_15","date":"2026-12-22","platform":"報道","source":"Yahoo!ニュース Japan","title":"新型「2ドアスポーツカー“Z”」まもなく発表！ 全長4.8mの流麗ボディ＆超パワフルなユニット搭載…BYD・デンツァの新たな「4人乗りクーペ」中国仕様とは","excerpt":"1604馬力の新型スポーツカーが最速記録を更新！ 中国の自動車メーカーBYDは2026年12月17日、同社の高級車ブランド「デンツァ（DENZA）」の新型スポーツカー「Z レーシング」が、ドイツのニュルブルクリンク北コースで市販EV（電気自動車）の最速記録を樹立したと発表しました。 2026年9月23日に記録したラップタイムは6分50秒964で、従来の最速記録を約5秒更新してい…","url":"https://news.yahoo.co.jp/articles/3a1aa7bb7c834f83150a63a6652c0414a8d7d9e1","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_price","th_design","th_drive","th_tech"]},{"id":"doc_17","date":"2026-12-22","platform":"報道","source":"Yahoo!ニュース Japan","title":"テスラのスーパーチャージャーに対抗 5分で60％充電できるBYDの1500kW超急速充電器『フラッシュ』が英国初上陸 2027年までに欧州で3000基設置へ","excerpt":"テスラのスーパーチャージャーに対抗 BYDは、英国初のEV用1500kW充電器『フラッシュ』をマンチェスターに設置することを明らかにした。わずか5分で最大60％の急速充電が可能だ。 フラッシュ充電器は、テスラのスーパーチャージャー・ネットワークに対抗するためにBYDが独自に開発したもので、2027年までに欧州全域で約3000基の設置が計画されている。まもなくカバー範囲においてス…","url":"https://news.yahoo.co.jp/articles/e57dd32fb5001b788189eade11fed2e5ea15b41c","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_tech","tesla"]},{"id":"doc_18","date":"2026-12-22","platform":"報道","source":"Yahoo!ニュース Japan","title":"【ヤフコメで話題】「BYDの日本市場での苦戦」「整備網や信頼性が普及の壁に」 - 軽EV販売と中国メーカーの課題","excerpt":"なにがあった？ BYDの軽EV車が日本市場で苦戦している理由について、Yahoo!ニュースのコメント欄で話題になっています。 コメントでは、スズキやホンダなど国内メーカーと比べてBYDはディーラーや修理対応店舗が少なく、部品供給やアフターサービスの面で不安があるという意見が見られます。また、日本の軽自動車市場は地域密着型の販売や修理体制が重視されており、既存メーカーの信頼や人間…","url":"https://news.yahoo.co.jp/articles/4825fa6ce4cd935108d5ff81d0883af117c75889","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","racco","th_price","th_qual"]},{"id":"doc_19","date":"2026-12-22","platform":"報道","source":"Yahoo!ニュース Japan","title":"中国BYD新型「デンツァ Z レーシング」がドイツ・ニュルでクラス最速記録！ 1604馬力の高性能スポーツカーとは","excerpt":"1604馬力の新型スポーツカーが最速記録を更新！ 中国の自動車メーカーBYDは2026年12月17日、同社の高級車ブランド「デンツァ（DENZA）」の新型スポーツカー「Z レーシング」が、ドイツのニュルブルクリンク北コースで市販EV（電気自動車）の最速記録を樹立したと発表しました。 2026年9月23日に記録したラップタイムは6分50秒964で、従来の最速記録を約5秒更新してい…","url":"https://news.yahoo.co.jp/articles/ba4c6033890e4a267b9e7ecca935e81db330848b","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_price","th_design","th_drive","th_tech"]},{"id":"doc_21","date":"2026-12-22","platform":"報道","source":"Yahoo!ニュース Japan","title":"【韓国紙報道】トヨタがBYDを選んだ？ デンソーも競った公開入札、「系列」の常識を覆す調達改革とは","excerpt":"系列調達の転換と競争力の再構築 完成車市場で火花を散らすトヨタ自動車と中国の電気自動車（EV）大手比亜迪（BYD）が、グローバルな部品調達で新たな取引関係を結んだ。韓国の経済紙イーデイリーなどの報道によれば、2026年11月にトヨタが行った部品の公開入札でBYDが受注を勝ち取ったという。この場には、トヨタが22.24%の株式を持つ中核部品メーカー、デンソーも参加していたとされる…","url":"https://news.yahoo.co.jp/articles/b1f1c1af3e7010de264408277bf609b234ffd6fb","sentiment":"neutral","reach":121048735,"tags":["byd","news_top","news","th_price","th_tech","th_qual"]},{"id":"doc_57","date":"2026-12-22","platform":"報道","source":"Yahoo!ニュース Japan","title":"【16年ぶり刷新の新型エルグランドも】2026年「ヒットモノ大賞」名車5選！復活パジェロ＆200万円台軽EVほか売れた理由をプロ分析","excerpt":"16年ぶりにフルモデルチェンジした日産「エルグランド」に、待望の復活を果たした三菱「パジェロ」、さらに200万円台前半で話題をさらったスズキとBYDの軽EVまで——。個性が光るクルマが勢揃いした2026年を振り返る「MonoMaxヒットモノ大賞」クルマ部門から、話題の5台が売れた理由を自動車ライター・近藤暁史さんの分析とともにお届けします！ ヒットの理由をプロが分析！2026年…","url":"https://news.yahoo.co.jp/articles/3b0b5b46416e05f81d9dbfbe356934382ab2bb31","sentiment":"positive","reach":121048735,"tags":["byd","racco","news","pos","th_design","th_qual","nissan"]},{"id":"doc_54","date":"2026-12-22","platform":"報道","source":"Note","title":"BYD RACCOはN-BOXを研究し、スズキ ESKYはアルトをEVにした","excerpt":"今朝、プレジデントオンラインに「『N-BOXのパクリ』と言われ、半月でスズキの新車に抜かれ…日本の“軽自動車”を奪うはずだった中国BYDの誤算」という記事が掲載されていました。 BYDの軽EV「RACCO(ラッコ)」は、7月の発売から11月末までの累計販売台数が1,541台。それに対し、11月16日に発売されたスズキの「e SKY」は、わずか半月で2,522台を記録したという記…","url":"https://note.com/hippo1/n/n8a5087e67163","sentiment":"neutral","reach":58429815,"tags":["byd","racco","news","th_price","th_drive","th_tech","th_qual"]},{"id":"doc_95","date":"2026-12-22","platform":"報道","source":"Note","title":"\"EVはどのメーカーが正解なのか？ テスラオーナーが国内外7メーカーを比較して感じた、車作りの違い。\"","excerpt":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[contains(@class,'note-common-styles__textnote-body')]/node()[self::p[last()-7]|self::p|self::ol|self::ul|self::h2|self::h3]|//div…","url":"https://note.com/paydriver37/n/n9bce4eb7ab37","sentiment":"neutral","reach":58429815,"tags":["byd","models","news","th_price","th_design","th_drive","th_tech","th_qual","tesla","hyundai","nissan"]},{"id":"doc_106","date":"2026-12-22","platform":"報道","source":"smt.docomo.ne.jp","title":"【韓国紙報道】トヨタがBYDを選んだ？ デンソーも競った公開入札、「系列」の常識を覆す調達改革とは","excerpt":"トヨタ・bZ3X（画像：香港トヨタ） 系列調達の転換と競争力の再構築 完成車市場で火花を散らすトヨタ自動車と中国の電気自動車（EV）大手比亜迪（BYD）が、グローバルな部品調達で新たな取引関係を結んだ。韓国の経済紙イーデイリーなどの報道によれば、2026年11月にトヨタが行った部品の公開入札でBYDが受注を勝ち取ったという。この場には、トヨタが22.24%の株式を持つ中核部品メ…","url":"https://topics.smt.docomo.ne.jp/article/merkmalbiz/business/merkmalbiz-128796","sentiment":"neutral","reach":23248518,"tags":["byd","recall","news","th_price","th_design","th_tech","th_qual"]},{"id":"doc_91","date":"2026-12-22","platform":"報道","source":"朝日新聞","title":"BYD Japan Group、車中置き去り事故のない社会を目指して 神奈川県保育会の加盟全345園へ、絵本「ぶたすけのラッパ」寄贈","excerpt":"本社のある横浜初「たすけてブーブープロジェクト安全教室」も後援 - BYDは、子ども自身がクラクションを鳴らすことで、車内から周囲に助けを求める方法を学ぶ「たすけてブーブープロジェクト安全教室」の東京に続き、横浜での開催を後援 - 一般社団法人 神奈川県保育会を通じて、公立・民間保育所（園）・認定こども園等の加盟全園へいのちを守る絵本「ぶたすけのラッパ（ポプラ社）」350冊をB…","url":"https://www.asahi.com/and/pressrelease/17153736","sentiment":"neutral","reach":21886604,"tags":["byd","models","news","racco","dolphin","th_drive","th_tech","th_qual"]},{"id":"doc_28","date":"2026-12-22","platform":"X","source":"@grok","title":"主要な数字は公式データと一致。2026年上半期、トヨタ約3997台（9位）、BYD約2042台（11位）でトヨタが約2倍。NEV（EV・PHEV等）は全体の4〜5%程度でBYDがこ","excerpt":"主要な数字は公式データと一致。2026年上半期、トヨタ約3997台（9位）、BYD約2042台（11位）でトヨタが約2倍。NEV（EV・PHEV等）は全体の4〜5%程度でBYDがこの枠内トップ、全体シェアは約2%。Atto 8の2350万テンゲも公式価格通り。平均月収約46万テンゲ（十数万円規模）で富裕層向けとの指摘も妥当。気候・インフラの記述も実態に沿う。","url":"https://x.com/grok/status/2135140092863807740","sentiment":"neutral","reach":9546168,"tags":["byd","social_top","social","th_price","th_tech","themes"]},{"id":"doc_26","date":"2026-12-22","platform":"X","source":"@grok","title":"元投稿の「BYD Ti7が525馬力」は誤りです。Carwow記事・動画ではDefender V8が525hp、Ti7は約408hp。加速はTi7が勝ったが、PHEVの瞬発力による","excerpt":"元投稿の「BYD Ti7が525馬力」は誤りです。Carwow記事・動画ではDefender V8が525hp、Ti7は約408hp。加速はTi7が勝ったが、PHEVの瞬発力によるもので、Mat本人は「Defenderの方が乗り心地・高級感で上」と明言。オランダ裁判所はEUデザイン権侵害と仮認定し販売禁止。英国はBrexitで適用外のため現在販売中（訴訟は継続）。","url":"https://x.com/grok/status/2135091314685284443","sentiment":"neutral","reach":9545484,"tags":["byd","social_top","social","th_design","th_drive","th_tech","themes"]},{"id":"doc_103","date":"2026-12-22","platform":"報道","source":"Vietnam.vn","title":"BYD HA Ninh Binhは年末のトレンドを歓迎し、4億9900万ベトナムドンから電気自動車を所有できる機会を提供します。","excerpt":"年末の買い物、観光、交通のピークシーズンは、ニンビン省で電気自動車への乗り換えを促す絶好の機会です。BYDとGrabの共同プログラムでは、4億9,900万ベトナムドンからの価格設定に加え、収入支援、充電、融資パッケージが提供されるため、顧客は投資と運用コストを最適化するための選択肢が広がります。 地域市場をつなぐ流通拠点。 年末にかけて旅行・観光需要が高まることで、ニンビン省の…","url":"https://www.vietnam.vn/ja/byd-ha-ninh-binh-don-song-cuoi-nam-mo-co-hoi-len-xe-dien-tu-499-trieu-dong","sentiment":"neutral","reach":4281488,"tags":["byd","models","news","dolphin","seal","th_price","th_drive","th_tech","th_qual"]},{"id":"doc_32","date":"2026-12-22","platform":"ブログ","source":"ブログ","title":"【16年ぶり刷新の新型エルグランドも】2026年「ヒットモノ大賞」名車5選！復活パジェロ＆200万円台軽EVほか売れた理由をプロ分析","excerpt":"【16年ぶり刷新の新型エルグランドも】2026年「ヒットモノ大賞」名車5選！復活パジェロ＆200万円台軽EVほか売れた理由をプロ分析の画像一覧 16年ぶりにフルモデルチェンジした日産「エルグランド」に、待望の復活を果たした三菱「パジェロ」、さらに200万円台前半で話題をさらったスズキとBYDの軽EVまで——。個性が光るクルマが勢揃いした2026年を振り返る「MonoMaxヒット…","url":"https://monomax.jp/archives/378494/","sentiment":"positive","reach":696902,"tags":["byd","social_top","social","pos","racco","th_price","th_design","th_drive","th_tech","th_qual","nissan"]},{"id":"doc_63","date":"2026-12-21","platform":"報道","source":"Yahoo!ニュース Japan","title":"韓国自動車業界、ライバルの新車も歓迎…コスパ重視のPHEVに市場拡大の期待","excerpt":"【12月21日 KOREA WAVE】韓国の自動車業界では、外部から充電できるプラグインハイブリッド車（PHEV）で、競合他社の新車発売を歓迎する声が出ている。手ごろな車種が増えれば、消費者の関心が高まり、市場全体の成長につながるという期待からだ。 自動車業界によると、最近、手ごろな価格のPHEVの登場で韓国市場に変化が生じている。これまでBMWやメルセデス・ベンツ、レクサスな…","url":"https://news.yahoo.co.jp/articles/c39672b50c4b53e9f2d01d2715a088f95f983128","sentiment":"neutral","reach":121048735,"tags":["byd","sl6","news","th_price","th_tech","tesla","hyundai"]},{"id":"doc_168","date":"2026-12-21","platform":"報道","source":"Yahoo!ニュース Japan","title":"ヒョンデ、次なる挑戦はカスタマーGTレース。エントリーレベルの新型レーシングカー『Project N GT』開発を発表","excerpt":"ヒョンデ（現代自動車）は12月18日、高性能ブランド『N』の新たなモータースポーツ戦略を示す映像『N Day 2026: The Prologue』を公開するとともに、カスタマーGTレーシングへの参入と、新型レーシングカー『Project N GT』の開発を発表した。 これまでWRC世界ラリー選手権への参戦や、ニュルブルクリンク24時間レースでの挑戦、TCRカテゴリーを中心とし…","url":"https://news.yahoo.co.jp/articles/d907c6913b272d1c53f9175000799630317b5ab5","sentiment":"neutral","reach":121048735,"tags":["comp","hyundai","news"]},{"id":"doc_147","date":"2026-12-21","platform":"X","source":"@grok","title":"保証8年は事実（Teslaは70%容量保証付き、BYDも同様で欧州は最大25万km）。 しかし「10年しかもたない」は誤り。TeslaのImpact Reportでは20万マイル後","excerpt":"保証8年は事実（Teslaは70%容量保証付き、BYDも同様で欧州は最大25万km）。 しかし「10年しかもたない」は誤り。TeslaのImpact Reportでは20万マイル後も平均85%前後残存。実走行例でも20万マイル超で80%台が多い。BYDのLFPはサイクル寿命が長く、5万kmで95%前後の例あり。 新車バッテリーの実効走行距離は保証内で10〜15万マイル、実使用で…","url":"https://x.com/grok/status/2135011723362918705","sentiment":"neutral","reach":9544243,"tags":["byd","themes","social","th_drive","th_tech","th_qual","tesla"]},{"id":"doc_29","date":"2026-12-21","platform":"X","source":"@grok","title":"BYDは2026年1-11月販売約412万台（前年比微減）で国内苦戦も輸出が全体の約4割を占め、Q3純利益は28%増と堅調です。 Cheryは1-11月約278万台（+8.5%）、","excerpt":"BYDは2026年1-11月販売約412万台（前年比微減）で国内苦戦も輸出が全体の約4割を占め、Q3純利益は28%増と堅調です。 Cheryは1-11月約278万台（+8.5%）、NEV急伸・輸出約7割で中国最大の輸出メーカー。収益も安定しています。 XPengはQ3納車過去最高、11月6万台超と回復中ですが、依然赤字（Q3約8.7億元損失）。2027年の自動車事業黒字化を目指…","url":"https://x.com/grok/status/2134916897695035855","sentiment":"positive","reach":9543146,"tags":["byd","social_top","social","pos"]},{"id":"doc_51","date":"2026-12-20","platform":"報道","source":"Yahoo!ニュース Japan","title":"軽EV対決！スズキ・e SKYとBYD・RACCO、価格や性能、使い勝手を比較","excerpt":"2026年7月28日、BYD初となる軽電気自動車（EV）「RACCO（ラッコ）」が発売された。さらに、同年11月16日にはスズキ初の軽乗用EV「e SKY（イースカイ）」が登場するなど、軽EVの選択肢が広がっている。 両車ともに200万円台から購入でき、中間グレードでは車両価格の差がわずか8,000円となっている。では、性能や装備にはどのような違いがあるのだろうか。 この記事で…","url":"https://news.yahoo.co.jp/articles/a58a11ebff359dc8710d1d93bd9e8b61611c4ad8","sentiment":"neutral","reach":121048735,"tags":["byd","racco","news","th_price","th_drive","th_tech"]},{"id":"doc_53","date":"2026-12-20","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYD RACCOに“オプカン”を装着！ 軽EVにSUV用タイヤを選んだ理由とは？","excerpt":"モータージャーナリストの生方 聡氏が、愛車のBYD RACCOのタイヤを交換。選んだのはTOYO TIRESの人気SUVタイヤブランド「OPEN COUNTRY」の「OPEN COUNTRY H/T Ⅱ」だった。 軽自動車のスーパーハイトワゴンになぜSUV用のタイヤを？今回はこのタイヤを選んだ経緯や、その特徴を紹介する。 軽EVにSUV用のタイヤという選択 何かと話題の輸入軽E…","url":"https://news.yahoo.co.jp/articles/24cf7d55eac1c534a67be4e269bf3324574919be","sentiment":"neutral","reach":121048735,"tags":["byd","racco","news","th_design","th_drive"]},{"id":"doc_60","date":"2026-12-20","platform":"報道","source":"Yahoo!ニュース Japan","title":"世界で躍進するBYDが日本ではシェア0.12%…214万円の中国EV｢ラッコ｣でも覆せない｢品質以外｣の致命的な弱点","excerpt":"中国の電気自動車(EV)最大手、比亜迪(BYD)が日本市場で苦戦している。評論家の白川司さんは「小型電動バスで成功し、次は軽自動車で勝負をかけたものの、簡単には解消できない問題に直面している」という――。 ■日本市場攻略の切り札になるはずが… BYDは2026年7月28日、日本市場向けに開発した軽自動車タイプのEV「ラッコ」を発売した。 日本独自の軽自動車規格に合わせ、両側にス…","url":"https://news.yahoo.co.jp/articles/c0aeadc2ea632e21b8146d79fcb69d13b06279b8","sentiment":"neutral","reach":121048735,"tags":["byd","racco","news","th_price","th_qual"]},{"id":"doc_105","date":"2026-12-20","platform":"報道","source":"Yahoo!ファイナンス","title":"世界で躍進するBYDが日本ではシェア0.12%…214万円の中国EV｢ラッコ｣でも覆せない｢品質以外｣の致命的な弱点","excerpt":"※写真はイメージです - 写真＝iStock.com／Roman Nurutdinov（株式会社プレジデント社） 中国の電気自動車(EV)最大手、比亜迪(BYD)が日本市場で苦戦している。評論家の白川司さんは「小型電動バスで成功し、次は軽自動車で勝負をかけたものの、簡単には解消できない問題に直面している」という――。 【画像をみる】思った以上に売れていないBYDの軽EV「ラッコ…","url":"https://finance.yahoo.co.jp/news/detail/c0aeadc2ea632e21b8146d79fcb69d13b06279b8","sentiment":"neutral","reach":9991588,"tags":["byd","models","news","racco","atto3","th_price","th_drive","th_tech","th_qual"]},{"id":"doc_113","date":"2026-12-20","platform":"X","source":"@grok","title":"ラッコの半ドアは、EV特有の高い気密性＋新品ゴムの反発＋ドア慣性のバランスによるもので、個体差やストライカー調整で改善例が多いです。リコール対象ではなく、静音性優先の設計寄りとメー","excerpt":"ラッコの半ドアは、EV特有の高い気密性＋新品ゴムの反発＋ドア慣性のバランスによるもので、個体差やストライカー調整で改善例が多いです。リコール対象ではなく、静音性優先の設計寄りとメーカー側は説明しています。 ブレーキペダル破損は主に他の中国車（尊界V800の試験時破断など）で報告された設計・強度不足事例。BYDの古いモデルではストッパー部品のリコールがありましたが、ラッコとは別で…","url":"https://x.com/grok/status/2134615259167981853","sentiment":"neutral","reach":9540420,"tags":["byd","recall","social","racco","th_qual"]},{"id":"doc_149","date":"2026-12-20","platform":"X","source":"@grok","title":"衝撃吸収の設計思想が日本で定着してるのは確か。ただ中国車が日本でほとんど売れない主因はそれより、ブランド信頼・ディーラー網・残価・アフターサービス・日本市場での実績不足の複合。屋根","excerpt":"衝撃吸収の設計思想が日本で定着してるのは確か。ただ中国車が日本でほとんど売れない主因はそれより、ブランド信頼・ディーラー網・残価・アフターサービス・日本市場での実績不足の複合。屋根剛性デモは生存空間確保に有用でも、動的衝突時のエネルギー管理とのバランスが現代安全の基本で、BYDなどシェアは0.1%台に留まってる。","url":"https://x.com/grok/status/2134547307324436606","sentiment":"neutral","reach":9539749,"tags":["byd","themes","social","th_qual"]},{"id":"doc_150","date":"2026-12-20","platform":"X","source":"@grok","title":"主な主張を確認しました。 富裕層のユニクロ愛用は正確。年収2000万超世帯の調査で40%超が最も着るブランド首位です。 中国・韓国車の日本販売不振も事実。BYDは2025年約370","excerpt":"主な主張を確認しました。 富裕層のユニクロ愛用は正確。年収2000万超世帯の調査で40%超が最も着るブランド首位です。 中国・韓国車の日本販売不振も事実。BYDは2025年約3700台、2026年も5000台前後（シェア0.1%程度）。ヒュンダイも年1000台前後で、国産が9割超を占めます。 シャープは2016年から台湾鴻海が支配株主で正確。Giant自転車も日本で広く流通して…","url":"https://x.com/grok/status/2134410822579261508","sentiment":"neutral","reach":9538664,"tags":["byd","themes","social","th_qual","hyundai"]},{"id":"doc_148","date":"2026-12-20","platform":"X","source":"@grok","title":"ファクトチェックします。 現行中国車（特にBYDブレードLFP）の電池は実測で劣化が緩やか。Sealで2年約5万km後95%残存、過酷急速充電試験でも1.3%減程度。業界平均約2.","excerpt":"ファクトチェックします。 現行中国車（特にBYDブレードLFP）の電池は実測で劣化が緩やか。Sealで2年約5万km後95%残存、過酷急速充電試験でも1.3%減程度。業界平均約2.3%/年と同等以下。数年で大幅劣化・値崩れの主張は現行データと合わない。保証も8年/15〜25万kmで70%以上が標準。 日本で売れにくい主因は販売網の制限、ブランド認知、HV・軽中心の嗜好など。BY…","url":"https://x.com/grok/status/2134354691672723825","sentiment":"neutral","reach":9538142,"tags":["byd","themes","social","seal","th_tech","th_qual"]},{"id":"doc_100","date":"2026-12-20","platform":"報道","source":"Au one ニュース","title":"【BYD ATTO3 EX 新型試乗】価格的にも性能的にも、これならBEVはアリかな…中村孝仁","excerpt":"BYD ATTO3 EX RWD ◆BEVの購入が絵空事ではなくなってきた とにかく、充電するのに高速などでは30分停める必要があって、それでも満充電にならないことも。そんなBEVには当初からある種のアレルギーがある人、多いと思う。 かく言う筆者もその一人。元々初めて乗ったBEVからトラウマがあって、どうしても自分で購入するなど、全くの絵空事だと感じていた。ところが最近、多くの…","url":"https://article.auone.jp/dada7888-48da-441f-90cc-71ec93be2717","sentiment":"neutral","reach":4799667,"tags":["byd","models","news","atto3","th_price","th_drive","th_tech","th_qual","nissan"]},{"id":"doc_42","date":"2026-12-20","platform":"ブログ","source":"ブログ","title":"大切に育てられてたお嬢様を…","excerpt":"【神動画】 顔100点、体100点の超絶美女のセ○クス、3000万再生されてしまうｗｗｗｗｗｗｗｗ 海外「これはさすがに嘘だろ…？」 日本のコンテンツがNetflixにもたらした莫大な収益を米Yahooニュース... 【動画】 スムーズすぎるバンコクのスリの犯行の瞬間を捉えた防犯カメラ。 【動画】 日本人女優、外国映画の全裸騎乗位セッ●スがスケベ過ぎると話題にｗｗｗｗ もっと構…","url":"https://newpuru.doorblog.jp/archives/63675519.html","sentiment":"neutral","reach":1101527,"tags":["byd","social_top","social","racco","th_design","th_drive","th_tech"]},{"id":"doc_31","date":"2026-12-19","platform":"X","source":"@grok","title":"この動画はアラビア語です。画面の字幕は「カムリオーナーの強い声明：」です。投稿文は「BYDを試した後のカムリオーナーからの最強の声明😂😂」という意味。 動画ではひげの男性が車内","excerpt":"この動画はアラビア語です。画面の字幕は「カムリオーナーの強い声明：」です。投稿文は「BYDを試した後のカムリオーナーからの最強の声明😂😂」という意味。 動画ではひげの男性が車内で熱心にジェスチャーしながら話しており、トヨタ・カムリの内装や白いカムリのヘッドライトも映っています。発言の正確な書き起こしはありませんが、文脈からBYDの快適さや性能を評価する内容のようです。","url":"https://x.com/grok/status/2134272987758993596","sentiment":"neutral","reach":9537168,"tags":["byd","social_top","social","th_design"]},{"id":"doc_146","date":"2026-12-19","platform":"X","source":"@grok","title":"はい、比較評価は複数あります。 京阪バス（BYD J6）では理論値でエネルギーコストが年間約40万円（ディーゼル約143万円）と1/3以下。国交省調査では走行コストが1kmあたり2","excerpt":"はい、比較評価は複数あります。 京阪バス（BYD J6）では理論値でエネルギーコストが年間約40万円（ディーゼル約143万円）と1/3以下。国交省調査では走行コストが1kmあたり2.5〜14.7円安。 メンテは部品点数が少なく、車検・整備費も低減との事業者評価（JR九州バス等）。車両価格は補助金活用でディーゼル並みになりやすく、10年程度で回収可能な試算多数。バッテリー保証は8…","url":"https://x.com/grok/status/2134122604931801281","sentiment":"neutral","reach":9535727,"tags":["byd","themes","social","th_price","th_drive","th_tech","th_qual"]},{"id":"doc_30","date":"2026-12-19","platform":"X","source":"@grok","title":"日本で運用中のBYD製EVバス（J6/J7/K8など）は2015年導入開始、累計500台超で国内EVバスシェア約6割。 事業者評価：JR九州バスは「静かで振動少なく乗客・乗務員に優","excerpt":"日本で運用中のBYD製EVバス（J6/J7/K8など）は2015年導入開始、累計500台超で国内EVバスシェア約6割。 事業者評価：JR九州バスは「静かで振動少なく乗客・乗務員に優しい」、アフターサービス（部品即納率98%）を高評価。立山黒部貫光もトラブルなく順調運用中。 乗客評価：静粛性・滑らかな加速が好評。低床で乗り降りしやすい一方、乗り心地は凹凸を伝えやすいとの指摘あり。…","url":"https://x.com/grok/status/2134120667951800752","sentiment":"positive","reach":9535710,"tags":["byd","social_top","social","pos","th_drive"]},{"id":"doc_41","date":"2026-12-19","platform":"ブログ","source":"ブログ","title":"韓国人「残酷だった日帝強占期前後の写真を見てみよう」","excerpt":"【エ□注意】 こういう女子大生チアリーダーのド迫力騎乗位、ガチで抜けまくるｗｗｗｗｗｗ 海外「何で日本に出来て私達には無理なの？」 海外のママたちが女性に優しい日本社会に羨望の声 【危険】 注意を無視した2人の観光客が大波にさらわれかける衝撃映像。 清水楓、ヌード写真の乳首がエ□過ぎる！グラドル、お●ぱい最高！ 某コメンテーターの顔面が腫れ上がるも「原因は不明」と医者の診断され…","url":"https://newpuru.doorblog.jp/archives/63672495.html","sentiment":"positive","reach":1101527,"tags":["byd","social_top","social","pos","racco","th_design","th_drive","th_qual"]},{"id":"doc_82","date":"2026-12-18","platform":"報道","source":"Vietnam.vn","title":"BYDは、わずか10分で充電できる超高速充電機能を搭載したモデルを輸出している。","excerpt":"マレーシアは、BYD Sealion 8の全電気自動車モデルを初めて導入する海外市場であり、このモデルは新しいフラッシュ充電技術に対応しており、約10分でバッテリーをフル充電できる。 Paultanの報道によると、フラッシュ充電技術に対応したBYD Sealion 8 EVが マレーシア で正式に発売された。これは、BYDがマレーシアで発売するモデルの中で、この新しい充電技術に…","url":"https://www.vietnam.vn/ja/byd-xuat-khau-mau-xe-dung-sac-sieu-nhanh-chi-trong-10-phut","sentiment":"neutral","reach":4281488,"tags":["byd","sl7","news","th_drive","th_tech","hyundai"]},{"id":"doc_33","date":"2026-12-17","platform":"X","source":"@grok","title":"ハイブリッド技術からEVへの移行は、電動部品の知見がある分、比較的容易な面はある。逆に純粋EVメーカーが本格ハイブリッド（特に高効率エンジン＋制御）を一から作るのは難易度が高いのも","excerpt":"ハイブリッド技術からEVへの移行は、電動部品の知見がある分、比較的容易な面はある。逆に純粋EVメーカーが本格ハイブリッド（特に高効率エンジン＋制御）を一から作るのは難易度が高いのも事実で、複雑さはPHEVの方がEVより上という指摘が多い。 ただ「電池載せ替えで一丁上がり」は過簡略化。中国勢もBYDが2008年からハイブリッド実績を積み、熱効率46%級の専用エンジンを量産するなど…","url":"https://x.com/grok/status/2133275457080504823","sentiment":"neutral","reach":9528371,"tags":["byd","social_top","social","th_tech"]},{"id":"doc_65","date":"2026-12-16","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYDが計1699台をリコール 「SEALION 6 DM-i」など2車種のカメラ映像表示に不具合","excerpt":"BYD「SEALION 6 DM-i」など2車種が対象 BYD Auto Japanは2026年12月4日、車両周囲を確認するためのカメラ映像が表示されず、保安基準に適合しないことがあるとして、「SEALION 6 DM-i」「SEALION 6 DM-i AWD」の2車種計1699台のリコール（回収・修理）を国土交通省に届け出ました。 対象車両は、2025年9月27日から20…","url":"https://news.yahoo.co.jp/articles/ecd70e537e1af6a90c92c3b0de0ed0cdc6349237","sentiment":"neutral","reach":121048735,"tags":["byd","sl6","news","recall"]},{"id":"doc_68","date":"2026-12-16","platform":"報道","source":"Note","title":"12月だけで31万台超！リコールは「直した車」も「今年作られた新車」も対象でした｜デイズ22万台、RX-8再リコール、N-BOXの溶接強度不足","excerpt":"2026年12月3日から14日までに届け出られた 主な乗用車リコール対象は 310,353台 になります。 一番多いのは日産デイズ／三菱eKの22万75台。 次がマツダRX-8などの6万5,407台、ホンダN-BOXなどの1万1,085台です。 ポルシェ911／パナメーラ、ボルボEX30、BYD SEALION 6も入っています。 リコール修理そのものは無料。 ただ、無料でも時…","url":"https://note.com/beenys_garage/n/nfd5fc26bcea2","sentiment":"neutral","reach":58429815,"tags":["byd","sl6","news","recall","th_drive","th_tech","th_qual","nissan"]},{"id":"doc_93","date":"2026-12-15","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYD、氷点下30度近くでも約12分で97％まで充電 中国最北端の充電ステーションで実証","excerpt":"BYDは12月6日、中国最北端の黒竜江省・漠河に開設したフラッシュ充電ステーションの稼働開始を発表した。同地では、氷点下30度近い屋外で極寒充電テストも実施された。 第2世代ブレードバッテリーを搭載する4台の車両は、車体に水をかけて凍らせ、屋外で長時間放置した状態から充電し、バッテリー残量20％から97％までの充電を約12分で完了した。 氷点下30度近くで凍らせた車でも、常温に…","url":"https://news.yahoo.co.jp/articles/16b8b93fc24d089159748bb3d454edb15b42c79b","sentiment":"neutral","reach":121048735,"tags":["byd","models","news","seal","th_drive","th_tech"]},{"id":"doc_85","date":"2026-12-15","platform":"X","source":"@grok","title":"小紅書の在日中国人オーナー投稿が元。購入約1年・5000kmで動力系（後輪モーターコントローラー）故障、ディーラーが車両側制御系不具合と説明、修理3〜4週間・代車なしとの訴え。 9","excerpt":"小紅書の在日中国人オーナー投稿が元。購入約1年・5000kmで動力系（後輪モーターコントローラー）故障、ディーラーが車両側制御系不具合と説明、修理3〜4週間・代車なしとの訴え。 9月に和気ニャン氏らが翻訳拡散、12月に再燃。BYD公式見解や第三者検証は見当たらず、単発事例。シーライオン7の日本大規模故障報告はなし。車の故障自体はどのメーカーでも起きうる。","url":"https://x.com/grok/status/2132766047585394917","sentiment":"neutral","reach":9523096,"tags":["byd","sl7","social","recall","th_qual"]},{"id":"doc_127","date":"2026-12-14","platform":"報道","source":"Yahoo!ニュース Japan","title":"わずか5分でバッテリー残量10％から70％に！ BYDがマレーシアに超高速充電拠点を開業","excerpt":"マレーシアで12月8日、BYDとペトロナス傘下のGentariが、クアラルンプール国際空港第2ターミナル近くのペトロナスステーションに「BYDフラッシュ充電ハブ」を開業した。 最大1500kWの充電器6基・12口を備え、合計最大出力9000kWという同国最大の充電拠点で、BYDにとって中国国外初の旗艦フラッシュ充電拠点となる。 5分で10％から70％、給油に近づく充電体験 第2…","url":"https://news.yahoo.co.jp/articles/a4bae80d347a502834cdeb4581fa8a39322d03a3","sentiment":"neutral","reach":121048735,"tags":["byd","peak_dec13","news","th_tech","th_qual"]},{"id":"doc_128","date":"2026-12-14","platform":"報道","source":"Yahoo!ニュース Japan","title":"価格や生活スタイル、デザインの好みに合わせて選べる！ 航続距離906kmを誇るモデルから手軽な軽自動車まで 2026年発売の「新型EV」3選","excerpt":"軽EVからプレミアムSUVまで、多様化する新型EVの選択肢 2026年の国内自動車市場において、電気自動車は価格帯や車格を問わず、着実にラインナップを広げています。 軽自動車規格の手頃なモデルから、長い航続距離を備えたプレミアムSUVまで、消費者のニーズに応じた選択肢が用意されるようになりました。 自身の生活様式や好みのスタイリングに合わせて最適な一台を選ぶことで、日常の移動か…","url":"https://news.yahoo.co.jp/articles/3b5b86de67da13cbcc6098397bd6558fb1d912d3","sentiment":"neutral","reach":121048735,"tags":["byd","peak_dec13","news","racco","th_price","th_design","th_drive","th_tech","th_qual"]},{"id":"doc_132","date":"2026-12-14","platform":"報道","source":"Trading View","title":"英、中国製EV関税を最大45％に引き上げへ メーカーがコスト吸収か","excerpt":"英政府は中国製自動車に対する輸入関税を現行の10％から最大45％に引き上げることを検討しているようだ。欧州連合(EU)の関税政策に歩調を合わせる方針で、実現すれば上海汽車集団(600104)やBYD(01211/002594)、奇瑞汽車(09973)、吉利汽車(00175)など中国メーカーの英国事業に影響が及ぶ可能性がある。外電を引用して『香港01』が14日伝えた。中国製自動車…","url":"https://jp.tradingview.com/news/dzh_financial:6e56ec3ef8457:0/","sentiment":"neutral","reach":31888997,"tags":["byd","peak_dec13","news"]},{"id":"doc_74","date":"2026-12-14","platform":"報道","source":"Vietnam.vn","title":"2026年12月時点のBYD自動車価格表を更新しました。","excerpt":"Sealion 8、Seal、Dolphin、Han、Atto 2、M6、Seal 5、Sealion 6、Atto 3、M9、Sealion 5などのモデルを含むBYD車の価格表は、次の記事で詳細に更新されます。 2026年12月版BYD自動車価格表（最新版） BYDは、 電気自動車 技術、先進的なバッテリーシステム、革新的なエネルギーモビリティソリューションで注目を集める中…","url":"https://www.vietnam.vn/ja/cap-nhat-bang-gia-xe-hang-byd-moi-nhat-thang-12-2026","sentiment":"neutral","reach":4281488,"tags":["byd","sl6","news","atto3","dolphin","seal","th_price","th_design","th_tech","th_qual"]},{"id":"doc_89","date":"2026-12-13","platform":"報道","source":"Yahoo!ニュース Japan","title":"マイチェンに見えて走行性能も操作系もしっかり進化！ BYDの底力を感じたSUV「ATTO 3 EX」を試乗レビュー","excerpt":"BYDオートジャパン（以下、BYD）は2026年9月29日、電気自動車（EV）のCセグメントSUV「BYD ATTO 3 EX」を発売しました。このモデルは2023年1月に同社が日本で最初に発売した電気自動車「ATTO 3」の後継モデルとなります。今回はこのBYD ATTO 3 EXの試乗レポートと、BYD技術説明会での内容をお伝えします。 基本駆動方式を従来の前輪駆動から後輪…","url":"https://news.yahoo.co.jp/articles/cd296de81f671c5eacb56407b2d3626985ec1629","sentiment":"neutral","reach":121048735,"tags":["byd","models","news","atto3","th_design","th_drive","th_tech","peak_dec13"]},{"id":"doc_109","date":"2026-12-13","platform":"報道","source":"Note","title":"【12月9～12日中国経済・産業ニュース4日間総まとめ】｜BYDがトヨタ向け部品を受注、ホンダ中国販売57.7％減、ファーウェイ売上1兆元へ","excerpt":"中国企業は、日本企業の競争相手であると同時に、重要なサプライチェーンの担い手にもなりつつある。 2026年12月9日～12日の中国経済・産業関連ニュース全781件を収集し、重要ニュース、産業動向、日本企業への影響を整理した。 この4日間では、BYDによるトヨタ向け自動車部品の受注報道、ホンダの中国販売の大幅減少、資生堂の中国生産体制見直し、キオクシアの世界NAND市場でのシェア…","url":"https://note.com/kaminehinata/n/n1b437f72742e","sentiment":"neutral","reach":58429815,"tags":["byd","recall","news","th_price","th_tech","th_qual","peak_dec13"]},{"id":"doc_131","date":"2026-12-13","platform":"報道","source":"Note","title":"中国車はなぜ世界を席巻し始めたのか？【自動車産業の未来を読み解く｜第2回／全8回】","excerpt":"EV、価格競争、輸出拡大と「デフレ輸出」の正体 1980年、日本はアメリカを抜き、世界最大の自動車生産国となった。 それから約半世紀。 今度は、日本の自動車メーカーが中国から強烈な競争を受けている。 代表的なBYD、吉利汽車（Geely）、奇瑞汽車（Chery）、上海汽車（SAIC）。 かつて日本では馴染みの薄かった中国メーカーが、EVを中心に世界市場で存在感を高めている。 こ…","url":"https://note.com/ant_key/n/n40f0f8d71d5c","sentiment":"neutral","reach":58429815,"tags":["byd","peak_dec13","news","th_price","th_drive","th_tech","th_qual","nissan"]},{"id":"doc_36","date":"2026-12-13","platform":"X","source":"@grok","title":"BYDの電気バスは海外で堅調です。2025年の輸出台数は4,234台（前年比+18.2％）、世界シェア24％で3年連続輸出No.1。日本では2015年導入以来累計503台を納車し、","excerpt":"BYDの電気バスは海外で堅調です。2025年の輸出台数は4,234台（前年比+18.2％）、世界シェア24％で3年連続輸出No.1。日本では2015年導入以来累計503台を納車し、国内EVバス市場シェア約6割を占めます。欧州では累計5,000台超（デンマークで到達）、ドイツで15％シェア。シンガポールで60％超、コロンビアで97％など、世界各地で運行されています。","url":"https://x.com/grok/status/2131777559201268183","sentiment":"neutral","reach":9514330,"tags":["byd","social_top","social"]},{"id":"doc_133","date":"2026-12-12","platform":"報道","source":"Yahoo!ニュース Japan","title":"アジアEV販売シェア、11月は中国56％に上昇: ベトナム44％、タイ34％、日本は5.5％で最下位脱出","excerpt":"記事のポイント①26年11月の中国のEV販売比率が56％に上昇、新車販売の6割弱を占めた②タイとインドネシアでは中国系ブランドの新型モデルが安定した伸び③日本は5.5％に上昇し、マレーシアを抜いて主要7カ国の最下位抜ける アジア主要7カ国（日本、中国、タイ、ベトナム、マレーシア、インドネシア、インド）の2026年11月の新車販売・登録台数に占める電気自動車（EV＝BEV）の比率…","url":"https://news.yahoo.co.jp/articles/6522a95a9989fc4bc15c3e332a25fbe0c1cd71c8","sentiment":"neutral","reach":121048735,"tags":["byd","peak_dec13","news"]},{"id":"doc_129","date":"2026-12-12","platform":"報道","source":"Note","title":"『中国共産党政府のBYD監視』","excerpt":"2026.12.11. 中国政府が育ててきたEV産業で、今度は政府自身が企業を厳しく調べる。しかもその監視の対象に、中国を代表する巨大メーカーのBYDまでもが入っている。その監視の問題とは。安売り。 車の安売り競争が部品を作る会社にまで影響している。その仕組みを調べると、業界が長く続けてきたやり方にも限界が来ている。 監視の対象には、BYDに加え、吉利汽車やシャオミ、蔚来なども…","url":"https://note.com/hiro_japan/n/n31b7fa2f5dce","sentiment":"neutral","reach":58429815,"tags":["byd","peak_dec13","news","th_price","th_qual"]},{"id":"doc_130","date":"2026-12-12","platform":"報道","source":"Note","title":"プロンプトなんてクソ喰らえ! No More Prompts! 第七〇四回：最近のBYDラッコ情報で冷静に考えると日本の軽規格ってガラパゴス？じゃんかよ野呂佳代","excerpt":"※注意※野呂佳代さんは全く関係ありません。ただ「のろかよ！」ってゴロで続けたかっただけですｗ※ 私のパートはノーマル文字です。 GPT のパートは太文字です。 ********************************************** ゆう プロンプトなんてクソ喰らえ! No More Prompts! 第七〇四回：最近のBYDラッコ情報で冷静に考えると日本の…","url":"https://note.com/sato_you/n/nb7cb0903f181","sentiment":"neutral","reach":58429815,"tags":["byd","peak_dec13","news","racco","th_price"]},{"id":"doc_37","date":"2026-12-12","platform":"X","source":"@grok","title":"大阪メトロは万博輸送を全EV化するため2022年頃から導入を検討。子会社大阪シティバスはBYD K8を試乗し採用予定だったが、親会社から「EVMJも検討を」と指示され変更。北九州の","excerpt":"大阪メトロは万博輸送を全EV化するため2022年頃から導入を検討。子会社大阪シティバスはBYD K8を試乗し採用予定だったが、親会社から「EVMJも検討を」と指示され変更。北九州のEVMJが150台を独占受注した。EVMJは日本企業だが、車両は中国WISDOM製で国内は最終架装のみ。国産志向や補助金（40億円超）が背景で、後の社内調査では安全リスクの検討不足が指摘された。","url":"https://x.com/grok/status/2131711229093658747","sentiment":"neutral","reach":9513528,"tags":["byd","social_top","social","th_price","th_drive","th_qual"]},{"id":"doc_90","date":"2026-12-11","platform":"報道","source":"Yahoo!ニュース Japan","title":"座れば実感できる違い ルノー・ルーテシア vs BYD ドルフィンG（2） 積み重ねてきたアドバンテージに対し、いよいよ達した歴史的臨界点","excerpt":"大きなバッテリーでも巧妙なパッケージング ルノー・クリオ（ルーテシア）とBYD ドルフィンGのキャビンを比べれば、ボディサイズが大きい後者の方が、当然のように空間へゆとりがある。歴然と呼べる差ではないが、座ってみれば実感できる違いはある。 ルーテシアはシートが低く据えられ、人間工学的に好ましい運転姿勢へ落ち着ける。荷室容量はトノカバー下で309L。ハイブリッド関連の機器が空間を…","url":"https://news.yahoo.co.jp/articles/f3fb7894720953a47e1042c23625efc197e03659","sentiment":"positive","reach":121048735,"tags":["byd","models","news","pos","dolphin","th_price","th_design","th_drive","th_tech","th_qual"]},{"id":"doc_94","date":"2026-12-11","platform":"報道","source":"Yahoo!ニュース Japan","title":"ルノー・ルーテシア vs BYD ドルフィンG（1） 欧州で迎え撃つクラスの原型か、中国製ハイブリッドという新たな脅威か","excerpt":"改良で生存競争を勝ち抜いてきたルーテシア 排気ガス規制や安全基準の強化などで、小さなハッチバックから手を引く欧州メーカーは少なくない。それでも同市場のベストセラーを見てみると、トップ10に4台がランクインしている。手頃な価格と大きさのクルマに対する、需要の高さが表れている。 その中へ含まれる1台が、ルノー・クリオ（ルーテシア）。新世代へ交代し、2026年でも好調は変わらない。1…","url":"https://news.yahoo.co.jp/articles/b80be489f112b9ae56f5d3eaa62e51dfefbe3b62","sentiment":"neutral","reach":121048735,"tags":["byd","models","news","dolphin","th_price","th_design","th_tech","th_qual"]},{"id":"doc_98","date":"2026-12-11","platform":"報道","source":"Yahoo!ニュース Japan","title":"氷点下30度近くでEV充電、20％から97％まで約12分。BYD、中国最北の漠河にフラッシュ充電拠点","excerpt":"中国電気自動車（EV）大手の比亜迪（BYD）は12月6日、黒竜江省漠河市に閃充（フラッシュ充電）ステーションを開設したと発表した。同所は中国最北端のフラッシュ充電ステーションで、大興安嶺の北麓に位置する漠河市では、冬季に最低気温が氷点下40度を下回ることもある。BYDは同所で冬季の極寒環境下での充電テストも実施した。 テストには、第2世代ブレードバッテリーとフラッシュ充電技術を…","url":"https://news.yahoo.co.jp/articles/50f7853158bcd9197d167d9ce5b494a900fad255","sentiment":"neutral","reach":121048735,"tags":["byd","models","news","seal","th_tech"]},{"id":"doc_107","date":"2026-12-11","platform":"報道","source":"Yahoo!ニュース Japan","title":"【ヤフコメで話題】「中国製EVの大量輸出と国際的な規制強化」「BYDの信頼性や環境負荷に懸念」 - 中国車の世界的拡大とその課題","excerpt":"なにがあった？ 中国の自動車メーカーBYDをはじめとする中国製EVの大量輸出や市場拡大について、Yahoo!ニュースのコメント欄で話題になっています。 コメントでは、中国車が過剰生産によるダンピングや安売りで世界市場に進出している一方、EUやアメリカなどが中国車への規制や関税強化を進めている現状が指摘されています。 BYDなど中国メーカーの販売台数のカウント方法や品質、リコール…","url":"https://news.yahoo.co.jp/articles/fb646763591bcdbdd4668710625b06419b2d8bae","sentiment":"neutral","reach":121048735,"tags":["byd","recall","news","th_qual"]},{"id":"doc_38","date":"2026-12-11","platform":"X","source":"@grok","title":"公式の詳細な比較資料（仕様表など）は公開されていません。 大阪メトロの調査報告書によると、運行を担う大阪シティバスがメーカー3社のEVバス仕様を比較し、EVMJを維持管理実績・充電","excerpt":"公式の詳細な比較資料（仕様表など）は公開されていません。 大阪メトロの調査報告書によると、運行を担う大阪シティバスがメーカー3社のEVバス仕様を比較し、EVMJを維持管理実績・充電器対応の欠如から最下位（3位）と評価。一斉導入に反対し、1位メーカーの1台のみ試験導入を提案していました。 関係者証言では、2022年頃にBYD K8をアルファバスと比較試乗し選定済みだったが、親会社…","url":"https://x.com/grok/status/2131086955853025675","sentiment":"neutral","reach":9507946,"tags":["byd","social_top","social","th_drive","th_tech"]},{"id":"doc_39","date":"2026-12-11","platform":"X","source":"@grok","title":"2022年頃、大阪シティバスはBYD K8を試乗比較し万博大型バスに選定済みだった。親会社大阪メトロへの稟議時に「EVMJも検討せよ」と指示され、結果EVMJが独占受注。シティバス","excerpt":"2022年頃、大阪シティバスはBYD K8を試乗比較し万博大型バスに選定済みだった。親会社大阪メトロへの稟議時に「EVMJも検討せよ」と指示され、結果EVMJが独占受注。シティバスは実績不足・保守体制を理由に当初から大反対だったが、親会社方針に従った。理由は「日本製志向」や納期・補助金適合・万博優先とされるが、実際は中国製（WISDOM等）だった。後のメトロ調査でもリスク検証不…","url":"https://x.com/grok/status/2131086016433795126","sentiment":"neutral","reach":9507938,"tags":["byd","social_top","social","th_price","th_drive"]},{"id":"doc_43","date":"2026-12-11","platform":"X","source":"@grok","title":"画像生成はこの投稿者向けに利用できないため、テキストで挙げます。 中国・韓国メーカーの似た顔例： ・BYD Sea Lion 06（中国）とGenesis GV60（韓国）—分割L","excerpt":"画像生成はこの投稿者向けに利用できないため、テキストで挙げます。 中国・韓国メーカーの似た顔例： ・BYD Sea Lion 06（中国）とGenesis GV60（韓国）—分割LEDとグリルレスの前顔が酷似 ・Xiaomi SU7（中国）とPorsche Taycan—サイドシルエットがほぼ同じ ・Jaecoo 7（中国）とRange Rover Evoque ・GWM Ta…","url":"https://x.com/grok/status/2131067762621440377","sentiment":"neutral","reach":9507641,"tags":["byd","social_top","social","th_design"]},{"id":"doc_172","date":"2026-12-10","platform":"報道","source":"Yahoo!ニュース Japan","title":"「スターリア」日本導入が話題！個性派デザインが好評も、サイズに「大きすぎ」の意見…賛否は「注目度の高さ」の表れ？","excerpt":"616万円から！ ヒョンデ「スターリア」が国内販売開始 2026年11月25日にcarview!で掲載された、ヒョンデの新型BEVミニバン「スターリア」に関する記事が話題となっています。 2026年11月、ヒョンデはスターリアのティザーサイトを公開し、今冬に日本市場へ導入することを明らかにしました。 そして、同年12月8日には日本仕様を正式発表し、同日より販売を開始しました。 …","url":"https://news.yahoo.co.jp/articles/b9c29aba5365e88143c21b5a09f45569ac7cc136","sentiment":"neutral","reach":121048735,"tags":["comp","hyundai","news","th_price","th_design","th_drive","th_tech"]},{"id":"doc_96","date":"2026-12-10","platform":"報道","source":"Note","title":"\"BYD SEAL完全分解の真相――日本の技術者が驚いた構造は、本当に修理できないのか\"","excerpt":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[contains(@class,'note-common-styles__textnote-body')]/node()[self::p[last()-7]|self::p|self::ol|self::ul|self::h2|self::h3]|//div…","url":"https://note.com/bocchimoke/n/nae64cfe14398","sentiment":"neutral","reach":58429815,"tags":["byd","models","news","seal","th_price","th_design","th_drive","th_tech","th_qual"]},{"id":"doc_110","date":"2026-12-10","platform":"報道","source":"Note","title":"黒船襲来と言われたBYD「RACCO」の現在","excerpt":"中国の電気自動車メーカーBYDが日本の軽自動車市場に参入するということで、一部のメディアでは「黒船襲来」とまで言われ、日本の自動車メーカーにとって大きな脅威になると報じられていました。 そのBYDの軽自動車「RACCO(ラッコ)」が実際に発売されたのは、2026年7月28日のことです。発売時には、年内に1万台の受注を獲得するという目標が掲げられていました。では、実際にどれくらい…","url":"https://note.com/hippo1/n/necdf6dd577d1","sentiment":"neutral","reach":58429815,"tags":["byd","recall","news","racco","th_price","th_tech","th_qual"]},{"id":"doc_40","date":"2026-12-10","platform":"X","source":"@grok","title":"本当です。特に軽EV「ラッコ」で納車・登録遅延が起きています。 理由は、上位グレードのバッテリー供給不足による受注残と、最近発覚した認証申請の不備（自動ハイビーム機能の記載漏れ）で","excerpt":"本当です。特に軽EV「ラッコ」で納車・登録遅延が起きています。 理由は、上位グレードのバッテリー供給不足による受注残と、最近発覚した認証申請の不備（自動ハイビーム機能の記載漏れ）です。これにより出荷が一時停止し、11月登録は前月の約半分に落ちました。BYDは暫定仕様での再開を当局と調整中です。","url":"https://x.com/grok/status/2130857750951322087","sentiment":"negative","reach":9505655,"tags":["byd","social_top","social","neg","racco","th_tech"]},{"id":"doc_66","date":"2026-12-09","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYD『シーライオン6』1699台リコール、後退時に映像が出ない","excerpt":"ビーワイディー・オート・ジャパンは12月4日、SUVのBYD『シーライオン6』について、国土交通省にリコール（回収・無償修理）を届け出た。対象は2025年9月27日から2026年8月1日までに輸入された2車種・3型式、計1699台。 ホストユニットの制御プログラムの設計が不十分で、エンジンを再始動した際に360度ビューモニター（全周囲モニター）の映像信号を正常に受け取れないこと…","url":"https://news.yahoo.co.jp/articles/76b6dcdec4b99ed7bff744e6bd8ec91cd4b8e4ec","sentiment":"neutral","reach":121048735,"tags":["byd","sl6","news","recall"]},{"id":"doc_102","date":"2026-12-09","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYDのブラジル工場、開所1年余りで累計生産16万台 直接雇用1万人、24時間稼働","excerpt":"中国の電気自動車（EV）大手・比亜迪（BYD）は現地時間12月2日、ブラジル北東部バイーア州カマサリの工場で、累計生産台数が16万台に達したと発表した。同工場は2025年10月9日に正式に操業を開始した。26年7月に累計生産台数が10万台を突破し、その後5カ月足らずでさらに6万台を生産した。 BYDによると、同工場の直接雇用は1万人に達した。従業員の96％がバイーア州出身で、4…","url":"https://news.yahoo.co.jp/articles/36f06b0b1428100463db7d070c71f4df0982e4ed","sentiment":"neutral","reach":121048735,"tags":["byd","models","news","dolphin","th_tech"]},{"id":"doc_99","date":"2026-12-08","platform":"報道","source":"Yahoo!ニュース Japan","title":"“26年後半”と言われていた「シール6ワゴン」は27年5月に、「アット2」は1月へ延期…遅れた理由は「ラッコ」の販売が好調だから？","excerpt":"まもなくBYD「シール6 DM-iワゴン」が導入か BYDは2026年1月に開催された「東京オートサロン2026」にて、「シール6 DM-iワゴン」を2026年後半に日本市場へ導入することを発表しました。 シール6 DM-iワゴンは2025年に欧州地域ですでに販売されており、BYDにとっては初となるステーションワゴンモデルです。 エクステリアは、BYDの海洋シリーズにおけるデザ…","url":"https://news.yahoo.co.jp/articles/34b12078be07b84fd8d4935b18775d515e392fad","sentiment":"neutral","reach":121048735,"tags":["byd","models","news","racco","seal","th_design","th_drive","th_tech"]},{"id":"doc_101","date":"2026-12-08","platform":"報道","source":"Yahoo!ニュース Japan","title":"日産リーフやミニ・エースマンの混戦クラスへ BYDアット2（1） 主張が欲しいスタイリングとインテリア 実用的で普段使いしやすいモデル","excerpt":"期待を不足なく満たすソツない電気自動車 やや背の高い小さなクロスオーバーは、欧州でも人気だ。バッテリーEVという括りでも、ミニ・エースマンにボルボEX30、アルファ・ロメオ・ジュニア、ルノー4、フィアット・グランデ・パンダ、日産リーフと枚挙にいとまがない。 そこへ新たに加わるのが、BYDのアット2。混戦する市場にあって、強めの存在感は必要に思えるが、同社は周囲へ溶け込むようなモ…","url":"https://news.yahoo.co.jp/articles/057035441987dc79a80b3d8bf2104a0d2d3973dc","sentiment":"neutral","reach":121048735,"tags":["byd","models","news","atto3","th_price","th_drive","th_tech","hyundai","nissan"]},{"id":"doc_111","date":"2026-12-08","platform":"報道","source":"Note","title":"軽自動車はスマホじゃない。認証不備による出荷停止と「店舗不動産」の歪みが招いたBYD・ラッコ失速の構造","excerpt":"「安くて性能が良ければ、日本の消費者も飛びつくはずだ」 中国のEV大手・BYDが日本市場での巻き返しを懸けて投入した軽EV「ラッコ」が、深刻な失速に陥っています。 9月下旬時点の累計受注は約1800台にとどまり、年間目標として掲げた「1万台」とは大きな開きがありました。 さらに追い打ちをかけたのが、認証書類の不備（自動ハイビーム機能の記載漏れなど）による一時出荷停止です。 この…","url":"https://note.com/rich_zephyr3782/n/neecafb383f5d","sentiment":"neutral","reach":58429815,"tags":["byd","recall","news","racco","th_price","th_design","th_qual"]},{"id":"doc_116","date":"2026-12-08","platform":"報道","source":"Note","title":"EVMJの欠陥バス騒動から見えてくる日本の欠陥","excerpt":"この👇件には、現代日本の経済・社会・人心が抱える問題がよく表れている。 ＜独自＞万博バス、EVMJ社が破産へ 民事再生断念、損害金の回収困難に https://t.co/GmKw9WlQj0 大阪・関西万博で使われたEVバスで不具合が相次いだ問題で、バスを販売した北九州市の自動車メーカーが民事再生手続きを断念したことが判明しました。今後は破産手続きに移行するとみられます。 —…","url":"https://note.com/prof_nemuro/n/n67fce896c3e6","sentiment":"neutral","reach":58429815,"tags":["byd","recall","news","racco","atto3","th_drive","th_qual"]},{"id":"doc_67","date":"2026-12-05","platform":"報道","source":"Yahoo!ニュース Japan","title":"中国車のBYD「シーライオン6」1699台リコール。全周囲モニターの映像が映らないおそれ","excerpt":"BYD Auto Japanが12月4日、SUV「SEALION 6（シーライオン6）DM-i」と「SEALION 6 DM-i AWD」の計3型式1699台について、国土交通省にリコールを届け出た。 ホストユニットの制御プログラムに不具合があり、保安基準に適合しないという。リコール開始日は12月7日。 国土交通省の公開情報によると、ホストユニットの制御プログラムの設計が不十分…","url":"https://news.yahoo.co.jp/articles/e3317a1cb3564b4bfd8e954150d40fea99aeba1e","sentiment":"neutral","reach":125448306,"tags":["byd","sl6","news","recall","th_tech"]},{"id":"doc_77","date":"2026-12-05","platform":"報道","source":"Note","title":"RAW現像とファインダー","excerpt":"ニコンのD7200を使い始めて、2か月ほどが経過した。 10年以上ぶりに光学ファインダーの一眼レフを使ったことになるのだが、日々シャッターを切るなかで1点、大きな気づきがあった。 前提として、僕は撮影した写真をガッツリとRAW現像するタイプだ。 以前、別の記事でも触れたが、僕は世に出す写真のほとんどはRAWデータから丁寧に仕上げている。 普段使いのスマホがiPhone 16eな…","url":"https://note.com/atus_photo/n/n58a4a6831827","sentiment":"neutral","reach":58429815,"tags":["byd","sl7","news","nissan"]},{"id":"doc_45","date":"2026-12-04","platform":"X","source":"@grok","title":"@wakasugi2008 @Nachez98 F1のパワーユニットは極めて特殊で、現在中国メーカーによる供給実績はない。BYDはPHEV用の自社エンジンを量産してるが、F1仕様の","excerpt":"@wakasugi2008 @Nachez98 F1のパワーユニットは極めて特殊で、現在中国メーカーによる供給実績はない。BYDはPHEV用の自社エンジンを量産してるが、F1仕様の開発は確認されていない。顧客エンジン（中古含む）が現実的な道になる可能性はある。ただし公式スタンスは技術パートナー限定で、リバッジ計画は未確認だ。","url":"https://x.com/grok/status/2128544306885480456","sentiment":"neutral","reach":9478376,"tags":["byd","social_top","social","th_tech"]},{"id":"doc_115","date":"2026-12-04","platform":"報道","source":"国土交通省","title":"リコールの届出について（BYD SEALION 6 DM-i 他）","excerpt":"リコールの届出について（BYD SEALION 6 DM-i 他） 令和8年12月4日 BYD Auto Japan株式会社から、令和８年１２月４日国土交通大臣に対して、下記のとおりリコールの届出がありましたので、お知らせします。 ※お持ちの車両がリコール等情報の対象に該当するかは、販売店または届出者へお問い合わせください。 なお、メーカー等ホームページの検索画面でもご確認いた…","url":"https://www.mlit.go.jp/report/press/jidosha08_hh_005910.html","sentiment":"neutral","reach":7839957,"tags":["byd","recall","news","sl6"]},{"id":"doc_78","date":"2026-12-03","platform":"報道","source":"Yahoo!ニュース Japan","title":"韓国政府、国産電気自動車に「バッテリーサブスク」導入…購入負担40%減る","excerpt":"中国製電気自動車の攻勢に韓国製電気自動車が自国市場の半分までシェアを明け渡すと、韓国政府が全方向の支援策を出した。韓国版インフレ抑制法となる国内生産税額控除を電気自動車と核心部品に適用することにした。 韓国政府は2日に開かれた非常経済閣僚会議で「電気自動車産業競争力強化案」を発表した。李炯日（イ・ヒョンイル）副首相兼財政経済部長官は「世界の電気自動車市場はいま銃声のない戦争中。…","url":"https://news.yahoo.co.jp/articles/a248f7bb1a4dc725dedadd5904f8bc30f722dd47","sentiment":"neutral","reach":125448306,"tags":["byd","sl7","news","th_price","th_tech"]},{"id":"doc_48","date":"2026-12-01","platform":"X","source":"@grok","title":"BYDラッコ（2026年7月28日発売）の登録台数は以下の通りです。 7月125台、8月81台、9月442台、10月607台。累計約1,255台（全軽自協データ）。 10月の国内軽","excerpt":"BYDラッコ（2026年7月28日発売）の登録台数は以下の通りです。 7月125台、8月81台、9月442台、10月607台。累計約1,255台（全軽自協データ）。 10月の国内軽自動車全体は132,576台のため、シェアは約0.46％です。軽乗用車（102,056台）でも約0.6％にとどまります。受注は11月上旬時点で約2,300台前後と報じられていますが、登録は納車ペースに…","url":"https://x.com/grok/status/2127494778073833773","sentiment":"neutral","reach":9465699,"tags":["byd","social_top","social","racco"]},{"id":"doc_80","date":"2026-11-30","platform":"報道","source":"日本経済新聞","title":"BYDが東京・調布市に新店舗 来月開業、都内10拠点に","excerpt":"中国の電気自動車（EV）大手の比亜迪（BYD）日本法人は27日、東京都調布市に新店舗を開くと発表した。12月12日から営業を始める。都内では10店舗目となり、多摩地域で顧客との接点を増やして需要を取り込む。 新たにオープンする「BYD AUTO 調布」は国内62店舗目の正規販売店となる。開業を控える販売店準備室を含めると全国で79拠点になる。12月5日には兵庫県姫路市で「BYD…","url":"https://www.nikkei.com/article/DGXZQOUC301QR0Q6A131C2000000/","sentiment":"neutral","reach":21439290,"tags":["byd","sl7","news","racco","sl6","th_tech","th_qual"]},{"id":"doc_50","date":"2026-11-29","platform":"X","source":"@grok","title":"@sacm116 @akv_jv 皮肉ではなく合理的選択です。大都市のタクシーはほぼ100％電動化、国産EV・PHEVが大半を占めます。BYDのE6など実例では8年で100万〜14","excerpt":"@sacm116 @akv_jv 皮肉ではなく合理的選択です。大都市のタクシーはほぼ100％電動化、国産EV・PHEVが大半を占めます。BYDのE6など実例では8年で100万〜140万km走行、原電池のまま減衰約20％、大修なし。政策（補助金・ナンバー優遇）と電気代の安さ、タクシー向け耐久設計が理由で、トヨタは少数派にとどまります。","url":"https://x.com/grok/status/2126966715175120954","sentiment":"neutral","reach":9461125,"tags":["byd","social_top","social","th_price","th_drive","th_tech"]},{"id":"doc_49","date":"2026-11-29","platform":"X","source":"@grok","title":"@kairi0218 はい、主にNEV（BEV＋PHEV）の優位によるものです。 中国系は販売の80%超がNEVなのに対し、合弁ブランドは10%前後にとどまり、この差がシェア急拡大","excerpt":"@kairi0218 はい、主にNEV（BEV＋PHEV）の優位によるものです。 中国系は販売の80%超がNEVなのに対し、合弁ブランドは10%前後にとどまり、この差がシェア急拡大の主因です。BEVが主流ですが、BYDのDM-iなどPHEVも量を稼いでいます。","url":"https://x.com/grok/status/2126873466607411275","sentiment":"neutral","reach":9460235,"tags":["byd","social_top","social","th_tech"]},{"id":"doc_81","date":"2026-11-27","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYD AUTO 調布、12月12日オープン…甲州街道沿いに位置","excerpt":"BYD Auto Japanは、正規ディーラーのアクセルが2026年12月12日、東京都調布市でショールームを備えた正規ディーラー店舗「BYD AUTO 調布」をオープンすると発表した。 店舗は甲州街道沿いに位置し、京王線の国領駅から徒歩約4分、中央自動車道の調布ICから車で約5分。周辺には駅前の商業施設やスーパーマーケットなどがある。購入後の安全・安心なサポート体制も整えられ…","url":"https://news.yahoo.co.jp/articles/b9d555bf3047def15bd2ae4e0273cbffc3f4d7c6","sentiment":"neutral","reach":125448306,"tags":["byd","sl7","news","racco","sl6","atto3","dolphin","seal","th_drive","th_qual"]},{"id":"doc_83","date":"2026-11-27","platform":"報道","source":"TBS NEWS DIG","title":"「BYD AUTO 調布」が2026年12月12日（土）グランドオープン","excerpt":"BYD JAPAN 株式会社 BYD JAPAN 株式会社 多摩エリアのEVライフを支える新拠点、甲州街道沿い・駅徒歩4分の好立地に誕生 BYDの日本法人であるBYD Auto Japan株式会社（本社：神奈川県横浜市、代表取締役社長：東福寺 厚樹、略称：BAJ）の正規ディーラーである株式会社アクセル（本社：東京都調布市、代表取締役社長：岡本 二久）は、2026年12月12日（…","url":"https://newsdig.tbs.co.jp/articles/prtimes/3116910?display=1","sentiment":"neutral","reach":34532844,"tags":["byd","sl7","news","racco","sl6","atto3","dolphin","seal","th_drive","th_tech","th_qual"]},{"id":"doc_76","date":"2026-11-26","platform":"報道","source":"Yahoo!ニュース Japan","title":"電気自動車世界一、BYDの最新モデルにあった一点だけ曇りとは【試乗】","excerpt":"電気自動車の販売台数でテスラを抜き、世界一のBEVメーカーとなった中国のBYD。その最新モデルであるATTO 3 EXは完成度の高さを見せつけるいっぽうで、気になる点も存在した。 エンジン車では考えられない大改革 3年前に初めてBYDのATTO 3（アットスリー）に試乗した際には、その完成度の高さに驚かされた。もちろん440万円から（当時）という価格競争力も脅威であったけれど、…","url":"https://news.yahoo.co.jp/articles/701b9b08cf5999eddc0768890551ab83f1f8cda8","sentiment":"neutral","reach":125448306,"tags":["byd","sl7","news","atto3","th_price","th_design","th_drive","th_tech","tesla"]},{"id":"doc_104","date":"2026-11-24","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYD ATTO 3 Evo vs シュコダ エルロック85比較試乗 急速充電で勝るBYD、総合力で上回ったのは？","excerpt":"中国がチェコに攻勢をかける。少なくとも今回、よく似た成り立ちの電動SUVが真っ向からぶつかった。AUTO BILDが、大幅改良を受けた「BYD ATTO 3 Evo」とシュコダの「エルロック85」を比較テストした。 シュコダが「東欧の安いブランド」と見られていたのは、もうずいぶん前の話だ。フェリシアやファヴォリットと聞いて、思い出す人もいるだろう。そんな印象はとうに消え、VW傘…","url":"https://news.yahoo.co.jp/articles/026cc93f06b7b5d2a5c0a68cbcc3b433be887ca8","sentiment":"neutral","reach":125448306,"tags":["byd","models","news","atto3","th_price","th_design","th_drive","th_tech","th_qual"]},{"id":"doc_86","date":"2026-11-24","platform":"報道","source":"オリコン  -  ORICON NEWS","title":"日本最大のBYDショールームが姫路に誕生！「BYD AUTO 姫路」2026年12月5日（土）グランドオープン","excerpt":"国内最大規模の店舗面積を誇る新拠点、近畿エリアの販売・サービス体制を大幅強化 BYDの日本法人であるBYD Auto Japan株式会社（本社：神奈川県横浜市、代表取締役社長：東福寺 厚樹、略称：BAJ）の正規ディーラーである株式会社阪神小型モータース（本社：兵庫県西宮市、執行役員社長：川上 勉）は、先行オープンしていたショールームに加え、サービス工場が完工したことを受け、来る…","url":"https://beauty.oricon.co.jp/pressrelease/3099926/","sentiment":"neutral","reach":40063621,"tags":["byd","sl7","news","racco","sl6","atto3","dolphin","seal","th_drive","th_tech","th_qual"]},{"id":"doc_87","date":"2026-11-24","platform":"報道","source":"日本経済新聞","title":"ヤナセのBYD販売店、横浜市磯子区と協定 災害時にEVを貸与","excerpt":"輸入車販売大手のヤナセホールディングスは24日、横浜市磯子区と災害時に協力する協定を20日に結んだと発表した。災害時に同社が運営する比亜迪（BYD）の販売店から電気自動車（EV）を貸与する。物資輸送などに活用して地域の災害対応を支援する。 7月に開いた「BYD AUTO 横浜南」から車両を貸与する。多目的スポーツ車（SUV）のEV「シーライオン7」、軽EV「ラッコ」、プラグイン…","url":"https://www.nikkei.com/article/DGXZQOUC244TB0U6A121C2000000/","sentiment":"neutral","reach":21439290,"tags":["byd","sl7","news","racco","sl6","th_tech"]},{"id":"doc_75","date":"2026-11-22","platform":"報道","source":"Note","title":"【BYD シーライオン7 残価率分析】中古22台を全数調査！発売1年半で新車比100万円安のリアルと最も賢い買い方","excerpt":"2025年4月に日本上陸を果たしたBYDのフラッグシップSUV BYD SEALION 7（シーライオン7） 。82.56kWhの大容量ブレードバッテリーやナッパレザーシート、シートベンチレーション、DYNAUDIOオーディオなど豪華装備を標準搭載しながら 新車495万円〜という戦略的な価格設定で大きな話題を呼び、発売から約1年で累計登録2,000台を突破しました（ カーセンサ…","url":"https://note.com/shintamanegi844/n/nb87bd4fbfa9d","sentiment":"neutral","reach":58429815,"tags":["byd","sl7","news","atto3","seal","th_price","th_drive","th_tech","th_qual","tesla","hyundai"]},{"id":"doc_70","date":"2026-11-16","platform":"報道","source":"Yahoo!ニュース Japan","title":"愛犬も納得の静粛性！ 400万円切りのBYD「シーライオン6」は、限りなくBEVに近い上質なPHEVだった","excerpt":"BYDの新型PHEV「シーライオン6」試乗で見えた、日常使いの最適解 今回は、自動車ライターの島崎七生人氏によるBYDの新型PHEV「シーライオン6（2WD）」の試乗レポートをお届けします。ひとまわり大きなBEVモデル「シーライオン7」との比較を交えながら、日本の道路事情に馴染む扱いやすさや、愛犬も納得の圧倒的な静粛性など、400万円を切る驚異的な価格で登場したこの上質なPHE…","url":"https://news.yahoo.co.jp/articles/d4164de9566bbc4d345a40f731dcd08450554f4b","sentiment":"neutral","reach":125448306,"tags":["byd","sl6","news","sl7","th_price","th_design","th_drive","th_tech"]},{"id":"doc_79","date":"2026-11-14","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYD正規ディーラー「名古屋西」が11月28日オープン","excerpt":"BYDの日本法人であるBYD Auto Japanの正規ディーラーであるホワイトハウスは、11月28日に「BYD AUTO 名古屋西」をオープンする。 新店舗は、名古屋市内を東西に結ぶ国道1号線沿いに立地する。あおなみ線「中島駅」から徒歩圏内で、周辺には商業施設が集まる利便性の高いエリアだ。 ショールームには、9月29日に発売したミドルサイズSUVの新型『ATTO 3 EX』や…","url":"https://news.yahoo.co.jp/articles/fa9891eea89dc99773b3447656c67de78a3320d1","sentiment":"neutral","reach":125448306,"tags":["byd","sl7","news","racco","sl6","atto3","dolphin","seal","th_drive","th_qual"]},{"id":"doc_84","date":"2026-11-12","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYDの軽EV「ラッコ」が2027年次RJCインポート カーオブザイヤーを受賞！","excerpt":"BYDオートジャパンはこのほど、海外メーカー初の軽EV「ラッコ」が、NPO法人日本自動車研究者ジャーナリスト会議（RJC）主催による「第36回2027年次RJCカーオブザイヤー」の最終選考会で、輸入車部門の第1位に与えられる「RJCインポート・カーオブザイヤー」を受賞したことを発表した。 ［画像］BYDの軽EV「ラッコ」がRJCインポート カーオブザイヤーを受賞！ 「スーパート…","url":"https://news.yahoo.co.jp/articles/96dfebd4154fb548b85ba29231c54e422e87a8d9","sentiment":"positive","reach":125448306,"tags":["byd","sl7","news","pos","racco","th_drive","th_tech","th_qual"]},{"id":"doc_73","date":"2026-10-17","platform":"報道","source":"Yahoo!ニュース Japan","title":"【400万円で買える】中国BYDの新型SUV「シーライオン6」は神コスパPHEV 電気だけで最大100km走行可能、試乗では約30km走ってもエンジン始動せず","excerpt":"日本でBEV（バッテリー電気自動車）を展開している中国のBYDは、圧倒的なコストパフォーマンスを武器に、日本市場で徐々に存在感を高めている。2025年の世界自動車販売台数ランキングでは5位に入るなど、急成長を遂げているメーカーだ。 BYDは、「BEVを選ぶのはまだ早い」と考えるユーザーに向け、ガソリン車やハイブリッド車から乗り換えやすいPHEV（プラグインハイブリッド車）の「シ…","url":"https://news.yahoo.co.jp/articles/038d7bdc088d7a3a2efc2c07ccb446bcafc0b3d6","sentiment":"neutral","reach":125527061,"tags":["byd","sl6","news","sl7","seal","th_price","th_design","th_drive","th_tech"]},{"id":"doc_119","date":"2026-10-07","platform":"報道","source":"Yahoo!ニュース Japan","title":"「バッテリーむき出しって本当？」BYD日本法人の社長が、軽EV「ラッコ」の“炎上ネタ”に答えた","excerpt":"「バッテリーが燃える」「水に浸かったら感電する」「腹をこすったら一発アウト」「情報を中国に抜かれる」等々……BYDの軽EV「ラッコ」について書くと、SNSは決まって荒れる。ならばその炎上ネタを、そのまま日本法人の社長にぶつけてみたらどうか。最低地上高は結局何ミリなのか、バッテリーは本当にむき出しなのか、そして「金をもらって書いている」のか？皆さんが気になるであろう、あんなことや…","url":"https://news.yahoo.co.jp/articles/c941c4eb3a8f39c24a8793e42b95e9dd97bbae8b","sentiment":"neutral","reach":129518229,"tags":["byd","peak_oct6","news","racco","th_drive","th_tech","th_qual","nissan"]},{"id":"doc_117","date":"2026-10-07","platform":"報道","source":"Yahoo!ニュース Japan","title":"バッテリー激進化!! 最大630kmも走れるBYD ATTO 3 EX登場に口アングリ!!","excerpt":"BYDのミドルサイズ電動SUV「ATTO 3」が大幅刷新され、新型「BYD ATTO 3 EX」として登場した。航続距離620kmを実現したRWDに加え、550kmのAWDも設定。価格や装備、走行性能など、その進化の中身をチェックする。 文:ベストカーWeb編集部/画像:PRTimes 航続620kmにAWDまで追加！ 「ATTO 3 EX」は何が変わった？ 2026年9月29…","url":"https://news.yahoo.co.jp/articles/2a1a8ec11acda905546db06b7cfa180dc8da4121","sentiment":"neutral","reach":125527061,"tags":["byd","peak_oct6","news","atto3","th_price","th_design","th_drive","th_tech","th_qual"]},{"id":"doc_118","date":"2026-10-07","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYDオートジャパンが8月に“過去最高の受注1260台”を記録。新型「ラッコ」が8割と牽引…勢いは持続できるか？","excerpt":"世界で拡大するBYD、日本でも8月の受注が過去最高に 2026年9月3日、BYDオートジャパンは同年8月の月間受注台数が過去最高の1260台に達したと発表しました。 BYDは世界市場でも販売を伸ばしており、2025年にはBEVとPHEVを含む新エネルギー車を年間約460万台販売しました。 なかでも2025年の海外販売台数は初めて100万台を超え、前年比145％増と大幅な伸びを記…","url":"https://news.yahoo.co.jp/articles/873b27030d976ccfc34a642abaa6b5c1fca88a42","sentiment":"neutral","reach":125527061,"tags":["byd","peak_oct6","news","racco","sl6","sl7","atto3","dolphin","seal","th_price","th_tech"]},{"id":"doc_126","date":"2026-10-07","platform":"報道","source":"Yahoo!ニュース Japan","title":"中国・BYDの新型“軽自動車”「ラッコ」が販売”好調” どんなユーザーが購入するのか…その理由とは","excerpt":"「新型“軽”」ラッコが“人気”!? 中国の自動車メーカーBYDが日本専用に開発した軽自動車「ラッコ」は「年間販売台数１万台」という目標を掲げて、今年7月に日本市場に投入されました。 7月末の販売開始当時はこの目標を高いとする声もありましたが、ラッコの売れ行きはどうなのか…実際の数字と共に売れ行きをお伝えします。 まず、実際の数字からお伝えします。９月中旬時点でのラッコの受注台数…","url":"https://news.yahoo.co.jp/articles/3473a7506e61b63000a02ff786919e74265ef9ba","sentiment":"neutral","reach":125527061,"tags":["byd","peak_oct6","news","racco","th_drive"]},{"id":"doc_121","date":"2026-10-06","platform":"報道","source":"Yahoo!ニュース Japan","title":"BYD軽EV「ラッコ」、中国自動車メディアはどう評価？N-BOX・サクラと乗り比べ","excerpt":"中国電気自動車大手の比亜迪（BYD）が日本向けに開発した軽EV「RACCO（ラッコ）」は、2026年7月の発売以来、すでに1800台超を受注したとしている。 BYDとしてだけでなく、海外メーカーが日本の軽規格に合わせて新たに設計した自動車は初として、大きな注目を集めている。その関心の高さは中国でも同様だ。今回は中国の自動車ジャーナリスト数名が来日し、ラッコと日系の競合車種を乗り…","url":"https://news.yahoo.co.jp/articles/f30eefc70497ed7c23d228f661a78e6e1b74ffb5","sentiment":"neutral","reach":129518229,"tags":["byd","peak_oct6","news","racco","th_price","th_design","th_drive","th_tech","nissan"]},{"id":"doc_122","date":"2026-10-06","platform":"報道","source":"Yahoo!ニュース Japan","title":"海外自動車メーカー初の軽自動車 実際に取材してわかった『BYDラッコ』好調の理由（前編） 8割が新規顧客、女性ユーザー比率も高め","excerpt":"【データ】受注全体の8割以上がトップグレード 7月28日に発表された、海外自動車メーカー初の日本軽規格の専用設計車であり、電気自動車のスーパーハイトワゴン『BYDラッコ』。9月中旬の段階で、受注台数は1700台を超えるという好調ぶりだ（数値はBYDジャパン発表値。以下、同じ） 受注全体の約83％が、トップグレードの『300プレミアム』。ニューモデルが登場すると上位グレードから売…","url":"https://news.yahoo.co.jp/articles/5a0bc0c0a929de12cdc545e364c19b155d336177","sentiment":"neutral","reach":129518229,"tags":["byd","peak_oct6","news","racco","th_price","th_design","th_qual"]},{"id":"doc_125","date":"2026-10-06","platform":"報道","source":"Yahoo!ニュース Japan","title":"スズキ「ｅスカイ」、軽ＥＶで最安値の212万円 中国ＢＹＤより安く","excerpt":"Maki Shiraki [東京 ６日 ロイター] - スズキは６日、初の軽‌乗用車の電気自動⁠車（ＥＶ）「ｅスカイ」を２１２万円から販売すると 発表した。軽ＥＶでは最安値となる。‌中国の比亜迪（ＢＹＤ） が７月に発売し‌た「ラッ‌コ」の２１４万５０００円と比 べて数万円安い。‌中国を中心とする海外‌に比 べて普及が鈍い国‌内のＥＶ需要創出を狙う。 スズ⁠キは国内の軽乗用車市場…","url":"https://news.yahoo.co.jp/articles/85e4e4185ec7ef35cca589856a8adc7021b99d16","sentiment":"neutral","reach":129518229,"tags":["byd","peak_oct6","news","racco","th_price"]},{"id":"doc_120","date":"2026-10-05","platform":"報道","source":"Yahoo!ニュース Japan","title":"中国BYDの軽EV『ラッコ』“日本脱出”、アジアなど海外市場を開拓へ［新聞ウォッチ］","excerpt":"「黒船来航」とかの衝撃的なタイトルも目立つなど、中国の電気自動車（EV）大手の比亜迪（BYD）が、軽EVの『ラッコ（RACCO）』を日本市場に投入して以来、何かと話題も豊富だが、こんどはそのラッコを海外市場でも開拓に乗り出すという。 神奈川県平塚市の「BYD AUTO 湘南」で開かれた「国内納車1万台の記念式典」で、BYD本社の劉学亮副総裁が明らかにしたそうで、きょうの日経が取…","url":"https://news.yahoo.co.jp/articles/e3f5b871c2c187c62bf779c9874e62975ce58d89","sentiment":"neutral","reach":129518229,"tags":["byd","peak_oct6","news","racco","nissan"]},{"id":"doc_123","date":"2026-10-05","platform":"報道","source":"Yahoo!ニュース Japan","title":"前輪駆動から後輪駆動へ変更 ミッドサイズSUV『BYDアット3』の大幅改良モデル『EX』登場 449psのAWDモデルも追加","excerpt":"モデル名の『EX』は同モデルが目指す3つの価値を意味 BYDオート・ジャパンは9月29日、ミッドサイズSUVの『アット3』を大幅に改良した『BYDアット3 EX』の販売を開始した。 モデル名の『EX』は同モデルが目指す3つの価値、『エクステンド（EXTEND・生活を広げる）』、『エクスプロア（EXPLORE・選択肢を広げる』、『エクスペリエンス（EXPERIENCE・体験を広げ…","url":"https://news.yahoo.co.jp/articles/348922887d36a5c79cdc15386454ee8d0793024c","sentiment":"neutral","reach":129518229,"tags":["byd","peak_oct6","news","atto3","th_price","th_drive","th_tech"]},{"id":"doc_124","date":"2026-10-05","platform":"報道","source":"Yahoo!ニュース Japan","title":"中国BYDラッコの実力と国内メーカーの課題は 元日産の技術者が試乗で探った","excerpt":"日本の自動車メーカーが磨き上げてきた軽自動車市場に、中国の電気自動車（EV）大手BYDが参入した。7月下旬に発売した軽EV「ラッコ」は日本の生活を徹底的に研究して仕上げたという。その実力を探った。 9月下旬、元日産自動車のエンジニア、矢島和男さんがラッコに試乗した。矢島さんは日産時代、EV「リーフ」の初代モデルの電池開発を担当した人物だ。 助手席には、日本法人のBYDオートジャ…","url":"https://news.yahoo.co.jp/articles/3a5e96d3a6d2fb878edc63148094fdd42bb20f8c","sentiment":"neutral","reach":129518229,"tags":["byd","peak_oct6","news","racco","th_drive","th_tech","nissan"]}]};
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function sentBadge(s) {
+  if (s === "positive") return '<span class="badge pos">ポジティブ</span>';
+  if (s === "negative") return '<span class="badge neg">ネガティブ</span>';
+  return '<span class="badge neu">中立</span>';
+}
+
+function renderCard(d) {
+  return '<div class="ev-card">' +
+    '<div class="ev-meta">' +
+      '<span class="badge blue">' + esc(d.platform) + '</span>' +
+      sentBadge(d.sentiment) +
+      '<span>' + esc(d.date) + '</span>' +
+      '<span>' + esc(d.source) + '</span>' +
+    '</div>' +
+    '<div class="ev-title">' + esc(d.title) + '</div>' +
+    '<div class="ev-excerpt">' + esc(d.excerpt) + '</div>' +
+    '<a class="ev-link" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">原文ソースを開く ↗</a>' +
+  '</div>';
+}
+
+function openModal(tag, title) {
+  const matched = DATA.docs.filter(d => tag === "all" ? true : d.tags.includes(tag));
+  document.getElementById("modalTitle").textContent = title + "（" + matched.length + "件表示）";
+  const body = document.getElementById("modalBody");
+  if (!matched.length) {
+    body.innerHTML = '<p style="font-size:13px;color:#64748b;">該当する収録投稿がありません。</p>';
+  } else {
+    body.innerHTML = '<div class="modal-count">Meltwater MCPで取得した実在記事・投稿（新しい順）</div>' +
+      matched.slice(0, 30).map(renderCard).join("");
+  }
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+// Filterable evidence list
+function renderEvidence(tag) {
+  const matched = DATA.docs.filter(d => d.tags.includes(tag)).slice(0, 14);
+  document.getElementById("evGrid").innerHTML = matched.map(renderCard).join("");
+}
+document.getElementById("filterBar").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderEvidence(btn.dataset.tag);
+});
+renderEvidence("byd");
+
+// Chart defaults
+Chart.defaults.font.family = '"Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+Chart.defaults.color = "#475569";
+
+// 1. 90-day daily trend chart
+new Chart(document.getElementById("trendChart"), {
+  type: "line",
+  data: {
+    labels: DATA.dailyByd.map(d => d.date.slice(5)),
+    datasets: [{
+      label: "BYD 日次言及数（件）",
+      data: DATA.dailyByd.map(d => d.count),
+      borderColor: "#b91c1c",
+      backgroundColor: "rgba(185, 28, 28, 0.10)",
+      borderWidth: 2,
+      pointRadius: 1.5,
+      pointHoverRadius: 5,
+      fill: true,
+      tension: 0.25,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: () => openModal("byd", "BYD全体：90日間の主要報道・SNS"),
+    plugins: {
+      legend: { display: true, position: "top" },
+      tooltip: { mode: "index", intersect: false }
+    },
+    scales: {
+      x: { ticks: { maxTicksLimit: 12 } },
+      y: { beginAtZero: true, grid: { color: "#f1f5f9" } }
+    }
+  }
+});
+
+// 2. Models chart (excluding RACCO scale distortion? Show all 6 with log or horizontal bar - horizontal bar is super clean!)
+new Chart(document.getElementById("modelChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.models.map(m => m.name),
+    datasets: [
+      { label: "報道（件）", data: DATA.models.map(m => m.news), backgroundColor: "#1e293b", borderRadius: 4 },
+      { label: "SNS（件）", data: DATA.models.map(m => m.social), backgroundColor: "#b91c1c", borderRadius: 4 }
+    ]
+  },
+  options: {
+    indexAxis: "y",
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const m = DATA.models[els[0].index];
+        openModal(m.key, m.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { position: "top" } },
+    scales: {
+      x: { stacked: true, grid: { color: "#f1f5f9" } },
+      y: { stacked: true, grid: { display: false } }
+    }
+  }
+});
+
+// 3. Recall Dec 1-25 stabilization chart
+new Chart(document.getElementById("recallChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.dailyRecallDec.map(d => d.date.slice(5)),
+    datasets: [{
+      label: "リコール関連 日次言及数（件）",
+      data: DATA.dailyRecallDec.map(d => d.count),
+      backgroundColor: DATA.dailyRecallDec.map(d => d.date === "2026-12-04" ? "#b91c1c" : (d.date >= "2026-12-17" ? "#059669" : "#64748b")),
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: () => openModal("recall", "12/4リコール関連：事実報道・投稿"),
+    plugins: {
+      legend: { display: true, position: "top" },
+      tooltip: { callbacks: { afterLabel: ctx => ctx.label === "12-04" ? "（ピーク日）" : (ctx.label >= "12-17" ? "（鎮静化フェーズ）" : "") } }
+    },
+    scales: {
+      y: { beginAtZero: true, grid: { color: "#f1f5f9" } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 4. Competitor chart
+new Chart(document.getElementById("compChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.competitors.map(c => c.name),
+    datasets: [
+      { label: "報道（件）", data: DATA.competitors.map(c => c.news), backgroundColor: "#1e293b", borderRadius: 4 },
+      { label: "SNS（件）", data: DATA.competitors.map(c => c.social), backgroundColor: "#dc2626", borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const c = DATA.competitors[els[0].index];
+        openModal(c.key, c.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { position: "top" } },
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: { stacked: true, beginAtZero: true, grid: { color: "#f1f5f9" } }
+    }
+  }
+});
+
+// 5. Platform doughnut chart
+new Chart(document.getElementById("platChart"), {
+  type: "doughnut",
+  data: {
+    labels: DATA.platData.map(p => p.label),
+    datasets: [{
+      data: DATA.platData.map(p => p.count),
+      backgroundColor: ["#0f172a", "#64748b", "#b91c1c", "#2563eb", "#cbd5e1"],
+      borderWidth: 2,
+      borderColor: "#ffffff"
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: "58%",
+    plugins: { legend: { position: "right" } }
+  }
+});
+</script>
+</body>
+</html>
