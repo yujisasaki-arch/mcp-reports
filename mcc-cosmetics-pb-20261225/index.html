@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231e3a8a'/><circle cx='8' cy='8' r='4' fill='%23facc15'/></svg>">
+<title>株式会社MCCマネジメント様 化粧品PB 開発・ブランディング＆販促企画インテリジェンスレポート（90日間）| Meltwater MCP</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy-950: #0b132b;
+    --navy-900: #111c3d;
+    --navy-800: #1e3a5f;
+    --accent-gold: #eab308;
+    --accent-gold-soft: #fefce8;
+    --accent-indigo: #4f46e5;
+    --accent-rose: #e11d48;
+    --accent-teal: #0d9488;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-600: #475569;
+    --muted: #64748b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --line: #e2e8f0;
+    --pos: #059669;
+    --pos-bg: #ecfdf5;
+    --neg: #dc2626;
+    --neg-bg: #fef2f2;
+    --neu: #475569;
+    --neu-bg: #f1f5f9;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--slate-800); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy-950) 0%, #1e1b4b 52%, var(--navy-800) 100%);
+    color: #fff; padding: 38px 24px 32px; border-bottom: 4px solid var(--accent-gold);
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: rgba(255,255,255,0.13); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+  }
+  .badge.accent { background: rgba(234, 179, 8, 0.24); border-color: rgba(250, 204, 21, 0.65); color: #fef9c3; }
+  .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; line-height: 1.38; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.88); max-width: 960px; margin-bottom: 16px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 12.5px; color: rgba(255,255,255,0.85); }
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 0 24px;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav a {
+    white-space: nowrap; text-decoration: none; color: var(--muted);
+    font-size: 12.5px; font-weight: 700; padding: 12px 10px; border-bottom: 2px solid transparent;
+    transition: all 0.15s ease;
+  }
+  .nav a:hover { color: var(--navy-900); border-bottom-color: var(--accent-gold); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+  .section { margin-bottom: 34px; scroll-margin-top: 64px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .sec-title { font-size: 18px; font-weight: 800; color: var(--slate-900); display: flex; align-items: center; gap: 9px; }
+  .sec-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 7px; font-size: 12px; font-weight: 800;
+    background: var(--navy-900); color: #fef08a;
+  }
+  .sec-hint { font-size: 12px; color: var(--muted); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+  }
+  .kpi-card:hover { transform: translateY(-2px); border-color: var(--accent-indigo); box-shadow: 0 8px 20px rgba(30,58,138,0.1); }
+  .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .kpi-click { font-size: 10.5px; color: var(--accent-indigo); background: #eef2ff; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+  .kpi-val { font-size: 27px; font-weight: 800; color: var(--slate-900); line-height: 1.2; margin-bottom: 6px; }
+  .kpi-val span { font-size: 14px; font-weight: 700; color: var(--slate-600); margin-left: 4px; }
+  .kpi-sub { font-size: 12px; color: var(--slate-600); line-height: 1.45; }
+  .exec-box {
+    background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+    border: 1px solid #fde047; border-left: 5px solid var(--accent-gold);
+    border-radius: var(--radius); padding: 18px 22px; box-shadow: var(--shadow);
+  }
+  .exec-box h3 { font-size: 14.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 10px; }
+  .exec-list { list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: var(--slate-800); }
+  .exec-list li { padding-left: 16px; position: relative; }
+  .exec-list li::before { content: "▸"; position: absolute; left: 0; color: #ca8a04; font-weight: 900; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-2-wide { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .card-title { font-size: 14.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 4px; }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .chart-wrap { position: relative; height: 290px; width: 100%; }
+  .chart-wrap-sm { position: relative; height: 260px; width: 100%; }
+  .spike-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .spike-card {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .spike-card:hover { background: #eef2ff; border-color: var(--accent-indigo); }
+  .spike-date { font-size: 11.5px; font-weight: 800; color: var(--accent-indigo); margin-bottom: 3px; }
+  .spike-num { font-size: 16px; font-weight: 800; color: var(--slate-900); margin-bottom: 4px; }
+  .spike-desc { font-size: 11.5px; color: var(--slate-600); line-height: 1.45; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+  th {
+    text-align: left; padding: 10px 10px; font-size: 11.5px; font-weight: 800;
+    color: var(--muted); background: #f8fafc; border-bottom: 2px solid var(--line); white-space: nowrap;
+  }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+  td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr.clickable-row { cursor: pointer; transition: background 0.12s ease; }
+  tr.clickable-row:hover { background: #f1f5f9; }
+  tr.highlight-row { background: #fefce8; }
+  tr.highlight-row:hover { background: #fef9c3; }
+  .brand-name { font-weight: 800; color: var(--slate-900); }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .sub-num { font-size: 11px; color: var(--muted); }
+  .row-note { font-size: 11.8px; color: var(--slate-600); }
+  .pill-blue { display: inline-block; padding: 2px 6px; border-radius: 5px; background: #eff6ff; color: #1d4ed8; font-weight: 700; font-size: 11.5px; }
+  .pill-indigo { display: inline-block; padding: 2px 6px; border-radius: 5px; background: #eef2ff; color: #4338ca; font-weight: 700; font-size: 11.5px; }
+  .pill-pos { display: inline-block; padding: 2px 6px; border-radius: 5px; background: var(--pos-bg); color: var(--pos); font-weight: 700; font-size: 11.5px; }
+  .pill-neg { display: inline-block; padding: 2px 6px; border-radius: 5px; background: var(--neg-bg); color: var(--neg); font-weight: 700; font-size: 11.5px; }
+  .pill-neu { display: inline-block; padding: 2px 6px; border-radius: 5px; background: var(--neu-bg); color: var(--neu); font-weight: 700; font-size: 11.5px; }
+  .media-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .media-chip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 11px; cursor: pointer; transition: all 0.12s ease;
+  }
+  .media-chip:hover { border-color: var(--accent-indigo); background: #eef2ff; }
+  .media-chip span { color: var(--accent-indigo); font-weight: 800; }
+  .theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .theme-card {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .theme-card:hover { background: #eef2ff; border-color: var(--accent-indigo); }
+  .theme-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .theme-name { font-size: 13.5px; font-weight: 800; color: var(--slate-900); }
+  .theme-cnt { font-size: 13px; font-weight: 800; color: var(--accent-indigo); }
+  .theme-desc { font-size: 12px; color: var(--slate-600); line-height: 1.5; }
+  .voice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .voice-card {
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent-teal);
+    border-radius: 12px; padding: 15px 16px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .voice-card.warn { border-top-color: var(--accent-rose); }
+  .voice-card.gold { border-top-color: var(--accent-gold); }
+  .voice-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.08); }
+  .voice-tag { font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+  .voice-card h4 { font-size: 13.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 6px; }
+  .voice-card p { font-size: 12.2px; color: var(--slate-600); line-height: 1.55; }
+  .action-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .action-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .action-pill {
+    display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px;
+    border-radius: 999px; margin-bottom: 10px; background: var(--navy-900); color: #fef08a;
+  }
+  .action-card h3 { font-size: 15px; font-weight: 800; color: var(--slate-900); margin-bottom: 8px; }
+  .action-card ul { padding-left: 17px; font-size: 12.8px; color: var(--slate-600); display: grid; gap: 7px; }
+  .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .prompt-card {
+    background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 16px 18px;
+    border: 1px solid #334155; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .prompt-role { font-size: 11px; font-weight: 800; color: #fde047; letter-spacing: 0.03em; }
+  .prompt-text { font-size: 12.5px; line-height: 1.6; color: #f8fafc; }
+  .copy-btn {
+    align-self: flex-end; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 7px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(234, 179, 8, 0.3); border-color: #facc15; }
+  .footer {
+    text-align: center; font-size: 12px; color: var(--muted); padding: 24px 16px;
+    border-top: 1px solid var(--line); background: #fff;
+  }
+  /* Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(3px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; width: 100%; max-width: 860px; max-height: 85vh;
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+  }
+  .modal-head {
+    background: var(--navy-900); color: #fff; padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .modal-title { font-size: 15.5px; font-weight: 800; }
+  .modal-close {
+    background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 8px;
+    width: 32px; height: 32px; font-size: 18px; cursor: pointer;
+  }
+  .modal-tools {
+    padding: 12px 20px; border-bottom: 1px solid var(--line); background: #f8fafc;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .modal-search {
+    flex: 1; min-width: 200px; padding: 7px 11px; border: 1px solid var(--line);
+    border-radius: 8px; font-size: 13px;
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-pill {
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    border: 1px solid var(--line); background: #fff; color: var(--slate-600); cursor: pointer;
+  }
+  .f-pill.active { background: var(--navy-900); color: #fef08a; border-color: var(--navy-900); }
+  .modal-body { padding: 16px 20px; overflow-y: auto; display: grid; gap: 10px; }
+  .doc-item {
+    border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px;
+    transition: border-color 0.12s ease;
+  }
+  .doc-item:hover { border-color: var(--accent-indigo); }
+  .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
+  .doc-title { font-size: 13.8px; font-weight: 800; color: var(--slate-900); margin-bottom: 5px; }
+  .doc-title a { color: inherit; text-decoration: none; }
+  .doc-title a:hover { color: var(--accent-indigo); text-decoration: underline; }
+  .doc-snip { font-size: 12.2px; color: var(--slate-600); line-height: 1.55; }
+  @media (max-width: 960px) {
+    .kpi-grid, .voice-grid, .action-grid { grid-template-columns: 1fr; }
+    .grid-2, .grid-2-wide, .theme-grid, .prompt-grid { grid-template-columns: 1fr; }
+    .spike-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badges">
+      <span class="badge accent">Meltwater MCP 実測インテリジェンスレポート</span>
+      <span class="badge">株式会社MCCマネジメント 化粧品PB 開発・ブランディング・販促企画部様</span>
+      <span class="badge">直近90日間（2026/9/27〜12/25 JST）</span>
+    </div>
+    <h1>マツキヨココカラ 化粧品プライベートブランド<br>市場反響・競合比較＆生活者インサイト分析レポート</h1>
+    <p class="hero-sub">
+      主要化粧品PB 7ライン（ARGELAN・W/M AAA・matsukiyoコスメPB・CONCRED・THE RETINOTIME・MQURE・INJESK）を対象に、過去90日間の国内報道・SNS・美容メディア・生活者口コミをリアルタイム集計。商品開発・ブランディング・販促企画に直結する勝ち筋と改善ヒントを整理しました。
+    </p>
+    <div class="hero-meta">
+      <span>📅 集計期間：2026年9月27日〜12月25日（JST）</span>
+      <span>🌐 対象媒体：日本語 オンライン報道・美容誌・X・Instagram・YouTube・Pinterest・口コミ</span>
+      <span>🔎 ノイズ除外済：食品・医薬品・株価・採用・営業時間ノイズ除外</span>
+      <span>🖱️ 各KPI・表・グラフをクリックすると実在記事／投稿（計220件）を確認可能</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#summary">1. エグゼクティブサマリー</a>
+    <a href="#trend">2. 日次推移＆話題スパイク</a>
+    <a href="#brands">3. 化粧品PB 7ブランド比較</a>
+    <a href="#competitors">4. 競合5社PBベンチマーク</a>
+    <a href="#insights">5. 商品開発・販促インサイト</a>
+    <a href="#actions">6. 部門別アクション＆AI活用</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 1. Executive Summary -->
+  <section id="summary" class="section">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">1</span>エグゼクティブサマリー（90日間実測）</h2>
+      <span class="sec-hint">各KPIカードをクリックすると根拠となる記事・投稿一覧が開きます</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" onclick="openEvidence('all_mcc', 'マツキヨココカラ 化粧品PB 全体（1,442件）')">
+        <div class="kpi-label">化粧品PB 全体言及数 <span class="kpi-click">根拠を見る</span></div>
+        <div class="kpi-val">1,442<span>件</span></div>
+        <div class="kpi-sub">推定リーチ <strong>32.44億</strong> ／ 総エンゲージメント <strong>57,289</strong></div>
+      </div>
+
+      <div class="kpi-card" onclick="openEvidence('all_comp', '競合ドラッグストア・リテール化粧品PB 比較')">
+        <div class="kpi-label">競合5社 シェア・オブ・ボイス <span class="kpi-click">根拠を見る</span></div>
+        <div class="kpi-val">59.0%<span>首位</span></div>
+        <div class="kpi-sub">5社合計2,443件中1,442件。2位スギ薬局（16.3%）・3位ドンキ（15.9%）に圧倒的リード</div>
+      </div>
+
+      <div class="kpi-card" onclick="openEvidence('mcc_sns', 'SNS・生活者口コミ発話（1,167件）')">
+        <div class="kpi-label">SNS vs 報道 構成比 <span class="kpi-click">根拠を見る</span></div>
+        <div class="kpi-val">80.9%<span>SNS</span></div>
+        <div class="kpi-sub">SNS等 <strong>1,167件</strong>（X 833・IG 150・YT 74）に対し報道 <strong>275件（19.1%）</strong></div>
+      </div>
+
+      <div class="kpi-card" onclick="openEvidence('positive', 'ポジティブ評価・高好意度投稿')">
+        <div class="kpi-label">論調バランス（好意度） <span class="kpi-click">根拠を見る</span></div>
+        <div class="kpi-val">28.6%<span>ポジティブ</span></div>
+        <div class="kpi-sub">ネガティブ <strong>1.6%</strong>（23件）。<strong>オンライン報道ネガティブは 0.0%（275件中0件）</strong></div>
+      </div>
+
+      <div class="kpi-card" onclick="openEvidence('brand_injesk', '高エンゲージメント美容PB（INJESK）')">
+        <div class="kpi-label">1件あたり熱量（エンゲージメント） <span class="kpi-click">根拠を見る</span></div>
+        <div class="kpi-val">115.5<span>/件（INJESK）</span></div>
+        <div class="kpi-sub">INJESK（13,394／ネガ0%）とMQURE（95.8/件）が次世代高機能PBとして高熱量</div>
+      </div>
+
+      <div class="kpi-card" onclick="openEvidence('spike_0930', '9/30 最大スパイク：エンハンスドセラム発表')">
+        <div class="kpi-label">90日間 最大話題スパイク <span class="kpi-click">根拠を見る</span></div>
+        <div class="kpi-val">104<span>件/日（9/30）</span></div>
+        <div class="kpi-sub">THE RETINOTIME「エンハンスドセラム」発表で単日推定リーチ <strong>3.02億</strong> を獲得</div>
+      </div>
+    </div>
+
+    <div class="exec-box">
+      <h3>化粧品PB開発・ブランディング・販促企画部向け 3大ハイライト</h3>
+      <ul class="exec-list">
+        <li><strong>「報道止まり」の競合を圧倒するSNS自然発話資産</strong>：ウエルシア（報道71.3%・SNS31件）やツルハ（報道68.9%・SNS33件）がプレスリリース転載中心にとどまる中、マツキヨココカラ化粧品PBは<strong>SNS 1,167件（80.9%）</strong>を獲得し、5社SOV 59.0%の圧倒的首位を確立。TRILL全国300名アンケートでも「保湿ケアが充実しているドラッグストア第1位（139票）」に選出されています。</li>
+        <li><strong>ポートフォリオ内の明確な「2極機能」</strong>：<code>ARGELAN</code>（SNS 95.5%・ポジ40.8%首位）や<code>W/M AAA</code>（SNS 92.1%）が生活者口コミ・リピートを牽引する一方、<code>matsukiyo PB</code>（報道43.4%・リーチ17.61億）や<code>THE RETINOTIME</code>（報道34.6%）・<code>CONCRED</code>（報道29.7%）が美容メディア（MAQUIA ONLINE・美的・mybest等）での信頼・認知を拡大する理想的な相互補完構造です。</li>
+        <li><strong>商品開発に直結する「微細ネガティブ」の早期把握が次の勝ち筋</strong>：全体のネガティブ比率は1.6%と極めて健全ですが、SNS上には「リニューアル後の使用感・パッケージ変化への戸惑い（ARGELAN）」「ダメージ毛との相性ギャップ（MQURE）」「ゆらぎ肌時のシートマスク刺激感（W/M AAA）」など、商品改良・訴求チューニングに直結する生の声が顕在化しています。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Daily Trend & Spikes -->
+  <section id="trend" class="section">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">2</span>90日間 日次推移＆話題スパイク分析</h2>
+      <span class="sec-hint">グラフの棒や下のスパイクカードをクリックすると当日の根拠記事・投稿を確認できます</span>
+    </div>
+
+    <div class="grid-2-wide">
+      <div class="card">
+        <div class="card-title">日次言及数 ＆ 推定リーチ推移（2026/9/27〜12/25）</div>
+        <div class="card-sub">新商品発表（9/30）→ 美容誌ベスコス・戦略特集（11/20）→ 冬保湿＆SNS拡散（11/24・12/3）の波状形成</div>
+        <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">媒体・プラットフォーム別 構成（計1,442件）</div>
+        <div class="card-sub">X（57.8%）とオンライン報道（19.1%）を軸にInstagram・YouTubeへ波及</div>
+        <div class="chart-wrap"><canvas id="platformChart"></canvas></div>
+        <div class="media-chips"><span class="media-chip" onclick="openEvidence('mcc_news', '主要美容・オンライン報道（275件）')"><strong>TRILL</strong> <span>15件</span></span><span class="media-chip" onclick="openEvidence('mcc_news', '主要美容・オンライン報道（275件）')"><strong>mybest</strong> <span>12件</span></span><span class="media-chip" onclick="openEvidence('mcc_news', '主要美容・オンライン報道（275件）')"><strong>MAQUIA ONLINE</strong> <span>11件</span></span><span class="media-chip" onclick="openEvidence('mcc_news', '主要美容・オンライン報道（275件）')"><strong>smt.docomo.ne.jp</strong> <span>10件</span></span><span class="media-chip" onclick="openEvidence('mcc_news', '主要美容・オンライン報道（275件）')"><strong>Yahoo!ニュース Japan</strong> <span>9件</span></span><span class="media-chip" onclick="openEvidence('mcc_news', '主要美容・オンライン報道（275件）')"><strong>美的</strong> <span>9件</span></span><span class="media-chip" onclick="openEvidence('mcc_news', '主要美容・オンライン報道（275件）')"><strong>LINE NEWS</strong> <span>8件</span></span><span class="media-chip" onclick="openEvidence('mcc_news', '主要美容・オンライン報道（275件）')"><strong>Note</strong> <span>7件</span></span></div>
+      </div>
+    </div>
+
+    <div class="spike-grid">
+      <div class="spike-card" onclick="openEvidence('spike_0930', '9/30 最大スパイク（104件）：エンハンスドセラム発表')">
+        <div class="spike-date">2026年9月30日（最大ピーク）</div>
+        <div class="spike-num">104件 ／ リーチ 3.02億</div>
+        <div class="spike-desc">THE RETINOTIME「日本初※4つの有効成分・エンハンスドセラム」発表を日経・ORICON・TBS・毎日新聞が一斉報道。</div>
+      </div>
+      <div class="spike-card" onclick="openEvidence('spike_1120', '11/20 第2スパイク（65件）：LDKベスコス＆WWD特集')">
+        <div class="spike-date">2026年11月20日（第2ピーク）</div>
+        <div class="spike-num">65件 ／ リーチ 1.44億</div>
+        <div class="spike-desc">『LDK the Beauty』2026ベスコス発表＋WWD JAPANビューティ戦略特集＋PB「ナレッジ」新作レポが同時集中。</div>
+      </div>
+      <div class="spike-card" onclick="openEvidence('spike_1124', '11/24 第3スパイク（48件）：冬保湿特集＆公式SNS企画')">
+        <div class="spike-date">2026年11月24日（第3ピーク）</div>
+        <div class="spike-num">48件 ／ リーチ 0.53億</div>
+        <div class="spike-desc">冬のおやすみ前保湿特集に加え、公式IGのボトル「ビジューデコ」企画・ARGELAN当選報告UGCが拡散。</div>
+      </div>
+      <div class="spike-card" onclick="openEvidence('spike_1203', '12/3 第4スパイク（38件）：冬リップ＆ヘアケア比較バズ')">
+        <div class="spike-date">2026年12月3日（第4ピーク）</div>
+        <div class="spike-num">38件 ／ リーチ 0.65億</div>
+        <div class="spike-desc">冬の唇乾燥対策としてマツキヨPBリップ投稿がX拡散。コットン比較Noteや軟毛シャントリ比較でも指名想起。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Brand Portfolio Comparison -->
+  <section id="brands" class="section">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">3</span>主要化粧品PB 7ブランド パフォーマンス比較</h2>
+      <span class="sec-hint">各ブランド行をクリックすると、該当ブランドの報道・SNS投稿一覧が開きます</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 16px;">
+      <div class="card">
+        <div class="card-title">ブランド別 言及数（報道 vs SNS内訳）</div>
+        <div class="card-sub">ARGELAN・W/M AAAはSNS主導、matsukiyo PB・RETINOTIMEは報道比率が高い</div>
+        <div class="chart-wrap-sm"><canvas id="brandVolChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">ブランド別 エンゲージメント総量 ＆ ポジティブ比率</div>
+        <div class="card-sub">INJESK・MQUREは少数投稿でも高反応、ARGELANは40.8%の高好意度を維持</div>
+        <div class="chart-wrap-sm"><canvas id="brandEngChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">化粧品PB 7ブランド 定量比較一覧（90日間・クリックで根拠表示）</div>
+      <div class="card-sub">※複数ブランドを同時言及する記事・投稿があるため、各ブランド計は全体ユニーク件数（1,442件）を上回ります</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PBブランド名 ／ ポジション</th>
+              <th class="num">言及数</th>
+              <th class="num">推定リーチ</th>
+              <th class="num">エンゲージメント</th>
+              <th class="num">報道 / SNS</th>
+              <th class="num">ポジ / ネガ</th>
+              <th>評価・構造的特徴</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr class="clickable-row" onclick="openEvidence('brand_argelan', 'ARGELAN（アルジェラン）（402件）')">
+        <td>
+          <div class="brand-name">ARGELAN（アルジェラン）</div>
+          <div class="brand-sub">オーガニック・精油ケア</div>
+        </td>
+        <td class="num"><strong>402</strong></td>
+        <td class="num">2.02億</td>
+        <td class="num">6,301<div class="sub-num">15.7/件</div></td>
+        <td class="num"><span class="pill-blue">4.5%</span> / <span class="pill-indigo">95.5%</span></td>
+        <td class="num"><span class="pill-pos">40.8%</span> / <span class="pill-neu">1.7%</span></td>
+        <td><span class="row-note">ポジティブ40.8%首位・SNS95.5%のUGC牽引型</span></td>
+      </tr>
+      <tr class="clickable-row" onclick="openEvidence('brand_wmaaa', 'matsukiyo W/M AAA（ウィズメソッド）（340件）')">
+        <td>
+          <div class="brand-name">matsukiyo W/M AAA（ウィズメソッド）</div>
+          <div class="brand-sub">高保湿・ナイアシンアミド/セラミド</div>
+        </td>
+        <td class="num"><strong>340</strong></td>
+        <td class="num">3.95億</td>
+        <td class="num">7,022<div class="sub-num">20.7/件</div></td>
+        <td class="num"><span class="pill-blue">7.9%</span> / <span class="pill-indigo">92.1%</span></td>
+        <td class="num"><span class="pill-pos">28.8%</span> / <span class="pill-neu">1.5%</span></td>
+        <td><span class="row-note">#ウィズメソッド中心にSNS92.1%で高支持</span></td>
+      </tr>
+      <tr class="clickable-row" onclick="openEvidence('brand_mkcosme', 'matsukiyo コスメ・スキンケアPB（309件）')">
+        <td>
+          <div class="brand-name">matsukiyo コスメ・スキンケアPB</div>
+          <div class="brand-sub">超高圧VC・ポリュバリア等</div>
+        </td>
+        <td class="num"><strong>309</strong></td>
+        <td class="num">17.61億</td>
+        <td class="num">17,132<div class="sub-num">55.4/件</div></td>
+        <td class="num"><span class="pill-blue">43.4%</span> / <span class="pill-indigo">56.6%</span></td>
+        <td class="num"><span class="pill-pos">17.5%</span> / <span class="pill-neu">0.6%</span></td>
+        <td><span class="row-note">推定リーチ17.61億・報道43.4%の最大到達力</span></td>
+      </tr>
+      <tr class="clickable-row" onclick="openEvidence('brand_concred', 'matsukiyo CONCRED（コンクレッド）（192件）')">
+        <td>
+          <div class="brand-name">matsukiyo CONCRED（コンクレッド）</div>
+          <div class="brand-sub">高濃度セラムヘアケア・ハンド</div>
+        </td>
+        <td class="num"><strong>192</strong></td>
+        <td class="num">7.12億</td>
+        <td class="num">8,546<div class="sub-num">44.5/件</div></td>
+        <td class="num"><span class="pill-blue">29.7%</span> / <span class="pill-indigo">70.3%</span></td>
+        <td class="num"><span class="pill-pos">23.4%</span> / <span class="pill-neu">1%</span></td>
+        <td><span class="row-note">リーチ7.12億・報道29.7%×SNS70.3%の好バランス</span></td>
+      </tr>
+      <tr class="clickable-row" onclick="openEvidence('brand_retino', 'THE RETINOTIME（ザ・レチノタイム）（162件）')">
+        <td>
+          <div class="brand-name">THE RETINOTIME（ザ・レチノタイム）</div>
+          <div class="brand-sub">エイジングケア・美白/シワ改善</div>
+        </td>
+        <td class="num"><strong>162</strong></td>
+        <td class="num">5.53億</td>
+        <td class="num">6,185<div class="sub-num">38.2/件</div></td>
+        <td class="num"><span class="pill-blue">34.6%</span> / <span class="pill-indigo">65.4%</span></td>
+        <td class="num"><span class="pill-pos">28.4%</span> / <span class="pill-neu">1.9%</span></td>
+        <td><span class="row-note">9/30エンハンスドセラム発表で最大スパイク創出</span></td>
+      </tr>
+      <tr class="clickable-row" onclick="openEvidence('brand_mqure', 'MQURE（エムキュア）（123件）')">
+        <td>
+          <div class="brand-name">MQURE（エムキュア）</div>
+          <div class="brand-sub">高機能ヘアケア・derma×</div>
+        </td>
+        <td class="num"><strong>123</strong></td>
+        <td class="num">2.52億</td>
+        <td class="num">11,779<div class="sub-num">95.8/件</div></td>
+        <td class="num"><span class="pill-blue">26.8%</span> / <span class="pill-indigo">73.2%</span></td>
+        <td class="num"><span class="pill-pos">20.3%</span> / <span class="pill-neg">4.9%</span></td>
+        <td><span class="row-note">エンゲージメント11,779（95.8/件）の高熱量</span></td>
+      </tr>
+      <tr class="clickable-row" onclick="openEvidence('brand_injesk', 'INJESK（インジェスク）（116件）')">
+        <td>
+          <div class="brand-name">INJESK（インジェスク）</div>
+          <div class="brand-sub">次世代エクソソーム・肌管理</div>
+        </td>
+        <td class="num"><strong>116</strong></td>
+        <td class="num">1.78億</td>
+        <td class="num">13,394<div class="sub-num">115.5/件</div></td>
+        <td class="num"><span class="pill-blue">8.6%</span> / <span class="pill-indigo">91.4%</span></td>
+        <td class="num"><span class="pill-pos">12.1%</span> / <span class="pill-neu">0%</span></td>
+        <td><span class="row-note">エンゲージメント13,394（115.5/件）・ネガ0.0%</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Competitor Benchmark -->
+  <section id="competitors" class="section">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">4</span>競合ドラッグストア・リテール化粧品PB ベンチマーク（5社）</h2>
+      <span class="sec-hint">各社行をクリックすると、競合PBの実際の報道・口コミ根拠を確認できます</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 16px;">
+      <div class="card">
+        <div class="card-title">競合5社 シェア・オブ・ボイス（SOV・計2,443件）</div>
+        <div class="card-sub">マツキヨココカラ化粧品PBが59.0%で圧倒的トップ。2位スギ薬局・3位ドンキの約3.6倍</div>
+        <div class="chart-wrap-sm"><canvas id="compSovChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">競合5社 報道 vs SNS 発話構造比較</div>
+        <div class="card-sub">ウエルシア・ツルハは報道依存（約7割）、マツキヨ・スギはSNS自然発話が主戦場</div>
+        <div class="chart-wrap-sm"><canvas id="compMixChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">競合5社 化粧品PB 定量ベンチマーク（90日間・クリックで根拠表示）</div>
+      <div class="card-sub">比較対象：マツキヨココカラ化粧品PB／スギ薬局（プリエクラ・ドリップチューン・エスセレクト美容）／ドン・キホーテ（情熱価格コスメ等）／ウエルシア（からだWelcia美容等）／ツルハ（くらしリズム美容等）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>企業・化粧品PB群</th>
+              <th class="num">言及数</th>
+              <th class="num">SOV</th>
+              <th class="num">推定リーチ</th>
+              <th class="num">エンゲージメント</th>
+              <th class="num">報道 / SNS</th>
+              <th class="num">ポジ / ネガ</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr class="clickable-row highlight-row" onclick="openEvidence('all_mcc', 'マツキヨココカラ 化粧品PB（1,442件）')">
+        <td><strong>★ マツキヨココカラ 化粧品PB</strong></td>
+        <td class="num"><strong>1,442</strong></td>
+        <td class="num"><strong>59%</strong></td>
+        <td class="num">32.44億</td>
+        <td class="num">57,289</td>
+        <td class="num"><span class="pill-blue">19.1%</span> / <span class="pill-indigo">80.9%</span></td>
+        <td class="num"><span class="pill-pos">28.6%</span> / <span class="pill-neu">1.6%</span></td>
+      </tr>
+      <tr class="clickable-row " onclick="openEvidence('comp_sugi', 'スギ薬局（プリエクラ・ドリップチューン等）（398件）')">
+        <td><strong>スギ薬局（プリエクラ・ドリップチューン等）</strong></td>
+        <td class="num"><strong>398</strong></td>
+        <td class="num"><strong>16.3%</strong></td>
+        <td class="num">7.90億</td>
+        <td class="num">4,874</td>
+        <td class="num"><span class="pill-blue">14.3%</span> / <span class="pill-indigo">85.7%</span></td>
+        <td class="num"><span class="pill-pos">29.6%</span> / <span class="pill-neu">0.8%</span></td>
+      </tr>
+      <tr class="clickable-row " onclick="openEvidence('comp_donki', 'ドン・キホーテ（情熱価格コスメ等）（389件）')">
+        <td><strong>ドン・キホーテ（情熱価格コスメ等）</strong></td>
+        <td class="num"><strong>389</strong></td>
+        <td class="num"><strong>15.9%</strong></td>
+        <td class="num">23.46億</td>
+        <td class="num">28,398</td>
+        <td class="num"><span class="pill-blue">53.5%</span> / <span class="pill-indigo">46.5%</span></td>
+        <td class="num"><span class="pill-pos">23.7%</span> / <span class="pill-neu">0.3%</span></td>
+      </tr>
+      <tr class="clickable-row " onclick="openEvidence('comp_welcia', 'ウエルシア（からだWelcia美容等）（108件）')">
+        <td><strong>ウエルシア（からだWelcia美容等）</strong></td>
+        <td class="num"><strong>108</strong></td>
+        <td class="num"><strong>4.4%</strong></td>
+        <td class="num">12.09億</td>
+        <td class="num">401</td>
+        <td class="num"><span class="pill-blue">71.3%</span> / <span class="pill-indigo">28.7%</span></td>
+        <td class="num"><span class="pill-pos">9.3%</span> / <span class="pill-neu">0%</span></td>
+      </tr>
+      <tr class="clickable-row " onclick="openEvidence('comp_tsuruha', 'ツルハ（くらしリズム美容等）（106件）')">
+        <td><strong>ツルハ（くらしリズム美容等）</strong></td>
+        <td class="num"><strong>106</strong></td>
+        <td class="num"><strong>4.3%</strong></td>
+        <td class="num">11.08億</td>
+        <td class="num">107</td>
+        <td class="num"><span class="pill-blue">68.9%</span> / <span class="pill-indigo">31.1%</span></td>
+        <td class="num"><span class="pill-pos">23.6%</span> / <span class="pill-neu">0%</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Consumer Voice & Product Dev / Promo Insights -->
+  <section id="insights" class="section">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">5</span>商品開発・ブランディング・販促企画に直結する生活者インサイト</h2>
+      <span class="sec-hint">各テーマ・ボイスカードをクリックすると該当する生の記事・投稿が開きます</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4大生活者インサイトテーマ 出現構成（全体1,442件に対する重複出現率）</div>
+      <div class="card-sub">「成分・処方」が過半数（53.3%）を占め、ドラッグストアPBでも“成分買い・根拠買い”が定着</div>
+      <div class="chart-wrap-sm"><canvas id="themeChart"></canvas></div>
+
+      <div class="theme-grid">
+        
+          <div class="theme-card" onclick="openEvidence('theme_ingredients', '成分・処方・機能性評価（768件）')">
+            <div class="theme-top">
+              <span class="theme-name">成分・処方・機能性評価</span>
+              <span class="theme-cnt">768件（53.3%）</span>
+            </div>
+            <div class="theme-desc">レチノール・ナイアシンアミド・セラミド・ビタミンC・エクソソーム・精油・濃度設計への評価（ポジティブ 20.6% ／ エンゲージメント 40,061）</div>
+          </div>
+          <div class="theme-card" onclick="openEvidence('theme_feedback', '使用感・香り・詰替・課題の声（663件）')">
+            <div class="theme-top">
+              <span class="theme-name">使用感・香り・詰替・課題の声</span>
+              <span class="theme-cnt">663件（46%）</span>
+            </div>
+            <div class="theme-desc">リニューアル後の使用感・香り（シダーウッド等）・刺激・髪質相性・欠品など商品開発ヒント（ポジティブ 24.6% ／ エンゲージメント 23,609）</div>
+          </div>
+          <div class="theme-card" onclick="openEvidence('theme_promo', '新発売・限定・販促・店頭施策（485件）')">
+            <div class="theme-top">
+              <span class="theme-name">新発売・限定・販促・店頭施策</span>
+              <span class="theme-cnt">485件（33.6%）</span>
+            </div>
+            <div class="theme-desc">新商品リリース・LDK/美容誌受賞・店頭テスター・公式SNSキャンペーン・当選報告の波及（ポジティブ 24.9% ／ エンゲージメント 13,513）</div>
+          </div>
+          <div class="theme-card" onclick="openEvidence('theme_buzz', 'コスパ・バズ・口コミ・リピート（444件）')">
+            <div class="theme-top">
+              <span class="theme-name">コスパ・バズ・口コミ・リピート</span>
+              <span class="theme-cnt">444件（30.8%）</span>
+            </div>
+            <div class="theme-desc">デパコス比較・プチプラ高機能・ベスコス・リピート愛用・冬の乾燥お守りアイテム指名買い（ポジティブ 15.5% ／ エンゲージメント 37,982）</div>
+          </div>
+      </div>
+    </div>
+
+    <div class="voice-grid">
+      <div class="voice-card gold" onclick="openEvidence('brand_argelan', '高評価・差別化資産（TRILL1位・ジェンダーレス需要）')">
+        <div class="voice-tag">🏆 ブランディング資産・新需要の発見</div>
+        <h4>「保湿ケア充実ドラスト1位」＆男性の精油ニーズ</h4>
+        <p>TRILL全国300名調査でマツキヨが139票の1位獲得（ARGELAN・W/M AAAの完成度が決め手）。SNSでは「ARGELANのシダーウッドの香りは男性でも使いやすい」との声もあり、ジェンダーレス訴求の余地が大。</p>
+      </div>
+
+      <div class="voice-card" onclick="openEvidence('brand_mkcosme', '季節×携帯ニーズのヒット（超高圧VCお守りミスト等）')">
+        <div class="voice-tag">🚀 販促・商品企画の勝ちパターン</div>
+        <h4>「成分×利用シーン」の言語化が美容メディアを動かす</h4>
+        <p>12/24掲載の「持ち歩ける“お守りミスト”（超高圧VC第8弾）」や9/30の「日本初※4有効成分（エンハンスドセラム）」のように、機能成分に具体的な季節・シーン文脈を掛け合わせた商品ほど報道→SNS波及が強い。</p>
+      </div>
+
+      <div class="voice-card warn" onclick="openEvidence('negative', '商品開発・改良に活かせるネガティブ／課題ボイス')">
+        <div class="voice-tag">🛠️ 商品開発・改良のリアルヒント（ネガ1.6%深掘り）</div>
+        <h4>リニューアル離反・髪質相性・ゆらぎ肌刺激の検知</h4>
+        <p>①ARGELANシャンプー刷新後の使用感・パケ変化への不満、②MQURE黄シャンプーのダメージ毛修復実感ギャップ、③W/M AAAシートマスクのゆらぎ肌時の微刺激など、処方・パッケージ・適正肌質案内で改善可能な声を確認。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Action Plan & AI/MCP Prompts -->
+  <section id="actions" class="section">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">6</span>部門別アクション提言 ＆ 生成AI（Meltwater MCP）活用プロンプト</h2>
+      <span class="sec-hint">MCCマネジメント様の日常業務（商品企画会議・販促検証・ブランド定例）にそのまま使える実務設計</span>
+    </div>
+
+    <div class="action-grid">
+      <div class="action-card">
+        <span class="action-pill">商品開発チーム向け</span>
+        <h3>リニューアル前後の離反兆候・新コンセプト発掘</h3>
+        <ul>
+          <li><strong>刷新後30日間の処方・パケ反応モニタリング</strong>：ARGELANのように既存ファン比率が高いPBは、刷新直後の「使用感・香り・パケ」ネガティブを週次検知し、店頭POPやFAQで即座にケア。</li>
+          <li><strong>高熱量カテゴリーの横展開</strong>：エンゲージメント効率が突出する<code>INJESK</code>（115.5/件）・<code>MQURE</code>（95.8/件）の「自宅で肌管理／高濃度」文脈を季節アイテム（ミスト・ハンド・リップ）へ展開。</li>
+        </ul>
+      </div>
+
+      <div class="action-card">
+        <span class="action-pill">ブランディングチーム向け</span>
+        <h3>7ブランドの役割明確化と外部評価の資産化</h3>
+        <ul>
+          <li><strong>報道型×UGC型のKPI分離</strong>：<code>THE RETINOTIME</code>・<code>CONCRED</code>は美容誌・リーチ指標、<code>ARGELAN</code>・<code>W/M AAA</code>はポジティブ率・リピート発話数と、ブランド特性別の評価軸を設計。</li>
+          <li><strong>ジェンダーレス＆第三者評価の訴求</strong>：TRILL調査1位やLDK受賞などの第三者実績と、精油系（シダーウッド等）の男女兼用インサイトを店頭・SNSクリエイティブへ反映。</li>
+        </ul>
+      </div>
+
+      <div class="action-card">
+        <span class="action-pill">販促企画チーム向け</span>
+        <h3>美容メディア×公式SNS×店頭の3週間波及設計</h3>
+        <ul>
+          <li><strong>「編集報道→SNS実体験」の橋渡し</strong>：MAQUIA ONLINE・美的・mybest・東京バーゲンマニア掲載のタイミングで、X/IGの「使い切りレビュー」「ビジューデコ」等の参加型企画を連動。</li>
+          <li><strong>競合との差別化ポジション強化</strong>：ドンキ（情熱価格・エンゲージメント2.8万）の話題性に対抗しつつ、マツキヨ独自の「高機能成分×信頼報道（報道ネガ0%）」を店頭販促の軸に据える。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Claude / ChatGPT × Meltwater MCP 連携プロンプト例（ワンクリックでコピー可能）</div>
+      <div class="card-sub">Meltwater MCPを接続することで、担当者様が自然言語で週次レポート・新商品企画・競合監視を数分で完結できます</div>
+      <div class="prompt-grid">
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-role">① 商品開発：リニューアル＆処方課題の自動抽出</div>
+            <div class="prompt-text" id="p1">「直近30日間で、ARGELAN・MQURE・CONCRED・W/M AAAに関して『香り』『使用感』『刺激』『パケ』『詰め替え』『合わなかった』に言及しているSNS投稿を抽出し、ブランド別に商品改良・店頭訴求で改善すべきトップ5課題を根拠URL付きでまとめて。」</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt('p1', this)">プロンプトをコピー</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-role">② ブランディング：次世代美容PBの比較＆ポジショニング分析</div>
+            <div class="prompt-text" id="p2">「過去90日間のINJESK・THE RETINOTIME・MQUREと、スギ薬局（プリエクラ・ドリップチューン）およびドンキ情熱価格コスメの言及数・SNS比率・エンゲージメント・主要キーワードを比較し、マツキヨココカラが勝っている成分文脈と未開拓の訴求軸を提案して。」</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt('p2', this)">プロンプトをコピー</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-role">③ 販促企画：新商品ローンチ後の波及効果（報道→SNS）検証</div>
+            <div class="prompt-text" id="p3">「新商品（例：超高圧VCスキンセラムミスト、エンハンスドセラム）の発売前後2週間の日次言及推移を報道とSNSに分けて集計し、どの美容メディア（MAQUIA・美的・LDK等）やSNS投稿が購買検討・指名買いに繋がったかを実例リンク付きで報告して。」</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt('p3', this)">プロンプトをコピー</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-role">④ 次期企画リサーチ：ドラッグストア美容の“次に来る成分・悩み”検知</div>
+            <div class="prompt-text" id="p4">「直近90日間の日本のSNS・美容メディアで『ドラッグストア コスメ』『プチプラ 美容液』と共起急上昇している美容成分・肌悩み・剤形キーワード上位15個を抽出し、マツキヨココカラの既存7PBのどこに新SKUを追加すべきか提案して。」</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt('p4', this)">プロンプトをコピー</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  本レポートは Meltwater MCP のリアルタイム実測データ（集計期間：2026年9月27日〜12月25日 JST・日本語）に基づき、株式会社MCCマネジメント 化粧品プライベートブランドの開発・ブランディングおよび販促企画部様向けに作成されました。<br>
+  作成：Meltwater Japan（佐々木） ｜ すべての数値・引用・リンクは実測データに基づいています。
+</footer>
+
+<!-- Interactive Evidence Modal -->
+<div class="modal-backdrop" id="evidenceModal" onclick="if(event.target===this) closeEvidence()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">根拠記事・投稿一覧</div>
+      <button class="modal-close" onclick="closeEvidence()" aria-label="閉じる">×</button>
+    </div>
+    <div class="modal-tools">
+      <input type="text" class="modal-search" id="modalSearch" placeholder="キーワードで絞り込み（例：レチノール、香り、LDK、ミスト）..." oninput="renderModalDocs()">
+      <div class="filter-pills">
+        <button class="f-pill active" data-sent="all" onclick="setSentFilter('all', this)">すべて</button>
+        <button class="f-pill" data-sent="positive" onclick="setSentFilter('positive', this)">ポジティブ</button>
+        <button class="f-pill" data-sent="neutral" onclick="setSentFilter('neutral', this)">ニュートラル</button>
+        <button class="f-pill" data-sent="negative" onclick="setSentFilter('negative', this)">ネガティブ</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const REPORT_DATA = {"overall":{"count":1442,"reach":3244230096,"engagement":57289,"newsCount":275,"newsPct":19.1,"newsNeg":0,"snsCount":1167,"snsPct":80.9,"posPct":28.6,"negPct":1.6,"neuPct":69.8,"tones":{"positive":412,"neutral":1007,"negative":23,"unknown":0},"platforms":{"twitter":833,"news":275,"instagram":150,"youtube":74,"pinterest":54,"other":56},"daily":[{"date":"2026-09-27","count":25,"reach":307228},{"date":"2026-09-28","count":9,"reach":82328},{"date":"2026-09-29","count":29,"reach":17043828},{"date":"2026-09-30","count":104,"reach":302454329},{"date":"2026-10-01","count":19,"reach":142225218},{"date":"2026-10-02","count":16,"reach":160457672},{"date":"2026-10-03","count":6,"reach":38934},{"date":"2026-10-04","count":15,"reach":28502475},{"date":"2026-10-05","count":7,"reach":13472},{"date":"2026-10-06","count":23,"reach":32994947},{"date":"2026-10-07","count":9,"reach":1853101},{"date":"2026-10-08","count":9,"reach":643218},{"date":"2026-10-09","count":14,"reach":128674554},{"date":"2026-10-10","count":6,"reach":1820683},{"date":"2026-10-11","count":19,"reach":1555900},{"date":"2026-10-12","count":8,"reach":59793366},{"date":"2026-10-13","count":7,"reach":3294026},{"date":"2026-10-14","count":11,"reach":19226982},{"date":"2026-10-15","count":10,"reach":27020903},{"date":"2026-10-16","count":23,"reach":42773536},{"date":"2026-10-17","count":11,"reach":26996415},{"date":"2026-10-18","count":8,"reach":13722},{"date":"2026-10-19","count":16,"reach":142626},{"date":"2026-10-20","count":5,"reach":125606560},{"date":"2026-10-21","count":9,"reach":26196},{"date":"2026-10-22","count":3,"reach":118},{"date":"2026-10-23","count":13,"reach":166474},{"date":"2026-10-24","count":9,"reach":129844618},{"date":"2026-10-25","count":29,"reach":61411967},{"date":"2026-10-26","count":42,"reach":2060253},{"date":"2026-10-27","count":14,"reach":60975272},{"date":"2026-10-28","count":5,"reach":970426},{"date":"2026-10-29","count":13,"reach":2237855},{"date":"2026-10-30","count":10,"reach":24832445},{"date":"2026-10-31","count":6,"reach":25710094},{"date":"2026-11-01","count":8,"reach":27034192},{"date":"2026-11-02","count":12,"reach":555275},{"date":"2026-11-03","count":7,"reach":30671634},{"date":"2026-11-04","count":18,"reach":44047880},{"date":"2026-11-05","count":12,"reach":2183733},{"date":"2026-11-06","count":10,"reach":2336695},{"date":"2026-11-07","count":8,"reach":131817},{"date":"2026-11-08","count":11,"reach":2797720},{"date":"2026-11-09","count":9,"reach":1720426},{"date":"2026-11-10","count":15,"reach":10407844},{"date":"2026-11-11","count":16,"reach":151911436},{"date":"2026-11-12","count":7,"reach":26148663},{"date":"2026-11-13","count":21,"reach":894451},{"date":"2026-11-14","count":10,"reach":2064130},{"date":"2026-11-15","count":23,"reach":810652},{"date":"2026-11-16","count":32,"reach":127820694},{"date":"2026-11-17","count":24,"reach":28661518},{"date":"2026-11-18","count":14,"reach":63453441},{"date":"2026-11-19","count":18,"reach":128329187},{"date":"2026-11-20","count":65,"reach":144015156},{"date":"2026-11-21","count":13,"reach":125465204},{"date":"2026-11-22","count":13,"reach":16165},{"date":"2026-11-23","count":33,"reach":2176061},{"date":"2026-11-24","count":48,"reach":52922152},{"date":"2026-11-25","count":18,"reach":83907246},{"date":"2026-11-26","count":11,"reach":398627},{"date":"2026-11-27","count":19,"reach":74912923},{"date":"2026-11-28","count":12,"reach":29239568},{"date":"2026-11-29","count":6,"reach":400269},{"date":"2026-11-30","count":15,"reach":415928},{"date":"2026-12-01","count":8,"reach":18518700},{"date":"2026-12-02","count":15,"reach":77824295},{"date":"2026-12-03","count":38,"reach":64824989},{"date":"2026-12-04","count":10,"reach":25816347},{"date":"2026-12-05","count":5,"reach":1637},{"date":"2026-12-06","count":8,"reach":59840},{"date":"2026-12-07","count":6,"reach":2869140},{"date":"2026-12-08","count":11,"reach":5275467},{"date":"2026-12-09","count":9,"reach":11511227},{"date":"2026-12-10","count":32,"reach":84994669},{"date":"2026-12-11","count":19,"reach":24120179},{"date":"2026-12-12","count":9,"reach":6220780},{"date":"2026-12-13","count":6,"reach":6554406},{"date":"2026-12-14","count":23,"reach":160395971},{"date":"2026-12-15","count":18,"reach":3830701},{"date":"2026-12-16","count":18,"reach":649294},{"date":"2026-12-17","count":19,"reach":3051455},{"date":"2026-12-18","count":10,"reach":1551508},{"date":"2026-12-19","count":10,"reach":48948511},{"date":"2026-12-20","count":10,"reach":260760},{"date":"2026-12-21","count":18,"reach":24470383},{"date":"2026-12-22","count":25,"reach":55272781},{"date":"2026-12-23","count":10,"reach":19085401},{"date":"2026-12-24","count":12,"reach":485840},{"date":"2026-12-25","count":3,"reach":13387}],"editorialSources":[{"source":"TRILL","count":15,"reach":385820386},{"source":"mybest","count":12,"reach":213945757},{"source":"MAQUIA ONLINE","count":11,"reach":8137065},{"source":"smt.docomo.ne.jp","count":10,"reach":243005967},{"source":"Yahoo!ニュース Japan","count":9,"reach":1137410865},{"source":"美的","count":9,"reach":18814974},{"source":"LINE NEWS","count":8,"reach":22732424},{"source":"Note","count":7,"reach":417754527}],"hashtags":[{"tag":"マツキヨ","count":196},{"tag":"ウィズメソッド","count":119},{"tag":"ココカラファイン","count":117},{"tag":"pr","count":114},{"tag":"マツモトキヨシ","count":64},{"tag":"自宅で肌管理","count":58},{"tag":"プレゼントキャンペーン","count":53},{"tag":"mqure","count":27},{"tag":"concred","count":25},{"tag":"アルジェラン","count":25}],"keyphrases":[{"phrase":"美容液","count":157},{"phrase":"アイテム","count":146},{"phrase":"スキンケア","count":123},{"phrase":"肌悩み","count":95},{"phrase":"有効成分","count":81},{"phrase":"使用感","count":73},{"phrase":"血色感","count":68},{"phrase":"皮フコンディショニング成分","count":67},{"phrase":"レチノタイム","count":64},{"phrase":"おすすめ","count":63}]},"brands":[{"key":"ARGELAN（アルジェラン）","short":"ARGELAN","tag":"brand_argelan","role":"オーガニック・精油ケア","highlight":"ポジティブ40.8%首位・SNS95.5%のUGC牽引型","count":402,"reach":201965298,"engagement":6301,"engPerDoc":15.7,"newsCount":18,"newsPct":4.5,"snsCount":384,"snsPct":95.5,"posPct":40.8,"negPct":1.7,"newsNeg":0},{"key":"matsukiyo W/M AAA（ウィズメソッド）","short":"W/M AAA","tag":"brand_wmaaa","role":"高保湿・ナイアシンアミド/セラミド","highlight":"#ウィズメソッド中心にSNS92.1%で高支持","count":340,"reach":394912067,"engagement":7022,"engPerDoc":20.7,"newsCount":27,"newsPct":7.9,"snsCount":313,"snsPct":92.1,"posPct":28.8,"negPct":1.5,"newsNeg":0},{"key":"matsukiyo コスメ・スキンケアPB","short":"matsukiyo PB","tag":"brand_mkcosme","role":"超高圧VC・ポリュバリア等","highlight":"推定リーチ17.61億・報道43.4%の最大到達力","count":309,"reach":1761470068,"engagement":17132,"engPerDoc":55.4,"newsCount":134,"newsPct":43.4,"snsCount":175,"snsPct":56.6,"posPct":17.5,"negPct":0.6,"newsNeg":0},{"key":"matsukiyo CONCRED（コンクレッド）","short":"CONCRED","tag":"brand_concred","role":"高濃度セラムヘアケア・ハンド","highlight":"リーチ7.12億・報道29.7%×SNS70.3%の好バランス","count":192,"reach":712496764,"engagement":8546,"engPerDoc":44.5,"newsCount":57,"newsPct":29.7,"snsCount":135,"snsPct":70.3,"posPct":23.4,"negPct":1,"newsNeg":0},{"key":"THE RETINOTIME（ザ・レチノタイム）","short":"THE RETINOTIME","tag":"brand_retino","role":"エイジングケア・美白/シワ改善","highlight":"9/30エンハンスドセラム発表で最大スパイク創出","count":162,"reach":552866698,"engagement":6185,"engPerDoc":38.2,"newsCount":56,"newsPct":34.6,"snsCount":106,"snsPct":65.4,"posPct":28.4,"negPct":1.9,"newsNeg":0},{"key":"MQURE（エムキュア）","short":"MQURE","tag":"brand_mqure","role":"高機能ヘアケア・derma×","highlight":"エンゲージメント11,779（95.8/件）の高熱量","count":123,"reach":251951345,"engagement":11779,"engPerDoc":95.8,"newsCount":33,"newsPct":26.8,"snsCount":90,"snsPct":73.2,"posPct":20.3,"negPct":4.9,"newsNeg":0},{"key":"INJESK（インジェスク）","short":"INJESK","tag":"brand_injesk","role":"次世代エクソソーム・肌管理","highlight":"エンゲージメント13,394（115.5/件）・ネガ0.0%","count":116,"reach":177922012,"engagement":13394,"engPerDoc":115.5,"newsCount":10,"newsPct":8.6,"snsCount":106,"snsPct":91.4,"posPct":12.1,"negPct":0,"newsNeg":0}],"competitors":[{"key":"マツキヨココカラ 化粧品PB","short":"マツキヨココカラ PB","tag":"all_mcc","count":1442,"sov":59,"reach":3244230096,"engagement":57289,"newsCount":275,"newsPct":19.1,"snsCount":1167,"snsPct":80.9,"posPct":28.6,"negPct":1.6},{"key":"スギ薬局（プリエクラ・ドリップチューン等）","short":"スギ薬局 PB","tag":"comp_sugi","count":398,"sov":16.3,"reach":790094104,"engagement":4874,"newsCount":57,"newsPct":14.3,"snsCount":341,"snsPct":85.7,"posPct":29.6,"negPct":0.8},{"key":"ドン・キホーテ（情熱価格コスメ等）","short":"ドン・キホーテ PB","tag":"comp_donki","count":389,"sov":15.9,"reach":2345941992,"engagement":28398,"newsCount":208,"newsPct":53.5,"snsCount":181,"snsPct":46.5,"posPct":23.7,"negPct":0.3},{"key":"ウエルシア（からだWelcia美容等）","short":"ウエルシア PB","tag":"comp_welcia","count":108,"sov":4.4,"reach":1209184705,"engagement":401,"newsCount":77,"newsPct":71.3,"snsCount":31,"snsPct":28.7,"posPct":9.3,"negPct":0},{"key":"ツルハ（くらしリズム美容等）","short":"ツルハ PB","tag":"comp_tsuruha","count":106,"sov":4.3,"reach":1107660343,"engagement":107,"newsCount":73,"newsPct":68.9,"snsCount":33,"snsPct":31.1,"posPct":23.6,"negPct":0}],"themes":[{"key":"成分・処方・機能性評価","tag":"theme_ingredients","desc":"レチノール・ナイアシンアミド・セラミド・ビタミンC・エクソソーム・精油・濃度設計への評価","count":768,"share":53.3,"reach":2846658708,"engagement":40061,"posPct":20.6,"negPct":1.4},{"key":"使用感・香り・詰替・課題の声","tag":"theme_feedback","desc":"リニューアル後の使用感・香り（シダーウッド等）・刺激・髪質相性・欠品など商品開発ヒント","count":663,"share":46,"reach":2284677435,"engagement":23609,"posPct":24.6,"negPct":0.9},{"key":"新発売・限定・販促・店頭施策","tag":"theme_promo","desc":"新商品リリース・LDK/美容誌受賞・店頭テスター・公式SNSキャンペーン・当選報告の波及","count":485,"share":33.6,"reach":2043970927,"engagement":13513,"posPct":24.9,"negPct":0.6},{"key":"コスパ・バズ・口コミ・リピート","tag":"theme_buzz","desc":"デパコス比較・プチプラ高機能・ベスコス・リピート愛用・冬の乾燥お守りアイテム指名買い","count":444,"share":30.8,"reach":2170571787,"engagement":37982,"posPct":15.5,"negPct":0.5}]};
+const EVIDENCE_DOCS = [{"id":"https://x.com/argelanofficial/status/2136277874248450310","url":"https://x.com/argelanofficial/status/2136277874248450310","date":"2026-12-25","title":"@mie_karasing こんにちは！ 心温まるご投稿、ありがとうございます🎅 アルジェランのオーガニックハンド ハンドセラムクリームは、精…","snippet":"@mie_karasing こんにちは！ 心温まるご投稿、ありがとうございます🎅 アルジェランのオーガニックハンド ハンドセラムクリームは、精油100％で香りをつけています。 様々なシーンで、自然の恵みを感じていただけますと嬉しいです🍀","source":"ARGELAN／アルジェラン公式","platform":"twitter","sentiment":"positive","tags":["brand_argelan","all_mcc","mcc_sns","positive","theme_ingredients","theme_feedback"]},{"id":"https://x.com/argelanofficial/status/2136276867497984333","url":"https://x.com/argelanofficial/status/2136276867497984333","date":"2026-12-25","title":"@naonoble こんにちは。 素敵なご感想ありがとうございます！ アルジェランのオーガニック ハンドセラムクリームは、 精油100％で香りを…","snippet":"@naonoble こんにちは。 素敵なご感想ありがとうございます！ アルジェランのオーガニック ハンドセラムクリームは、 精油100％で香りをつけています。 これからも、のーぶる様の生活に、 そっと寄り添えると幸いです。","source":"ARGELAN／アルジェラン公式","platform":"twitter","sentiment":"positive","tags":["brand_argelan","all_mcc","mcc_sns","positive","theme_ingredients","theme_feedback"]},{"id":"https://x.com/argelanofficial/status/2136039181306503400","url":"https://x.com/argelanofficial/status/2136039181306503400","date":"2026-12-24","title":"アルジェランは、地域の農業や環境にも配慮した サステナブルなものづくりを大切にしています。 みなさんがスキンケアを選ぶときに大切にしていることは…","snippet":"アルジェランは、地域の農業や環境にも配慮した サステナブルなものづくりを大切にしています。 みなさんがスキンケアを選ぶときに大切にしていることは何ですか？ ぜひコメントで教えてください💬 #マツキヨ #ココカラファイン https://t.co/ryBjyL5D3j","source":"ARGELAN／アルジェラン公式","platform":"twitter","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_sns"]},{"id":"https://x.com/WMAAA_official/status/2135933506970595423","url":"https://x.com/WMAAA_official/status/2135933506970595423","date":"2026-12-24","title":"＼いつものスキンケアに、ちょっと特別を。🎄✨／ 心躍るクリスマスシーズン🎅 お出かけの予定がある日も、おうちでゆっくり過ごす日も。 いつもの…","snippet":"＼いつものスキンケアに、ちょっと特別を。🎄✨／ 心躍るクリスマスシーズン🎅 お出かけの予定がある日も、おうちでゆっくり過ごす日も。 いつものスキンケアを、少し贅沢な時間にしてみませんか？☺️ そんなひとときにおすすめなのが、 「プレシャスソリューション ピールセラム」🪄 大人の乱れた角層に着目した、毎日使えるピールケア美容液。 洗顔後の肌にな…","source":"W/MAAA／ウィズメソッドトリプルA公式","platform":"twitter","sentiment":"positive","tags":["brand_wmaaa","all_mcc","mcc_sns","positive","theme_buzz"]},{"id":"https://bg-mania.jp/2026/12/24704563.html","url":"https://bg-mania.jp/2026/12/24704563.html","date":"2026-12-24","title":"持ち歩ける\"お守りミスト\"。マツキヨの超高圧ビタミンCシリーズ第8弾は、冬の日中の乾燥ケアにぴったり♡","snippet":"外の冷たい風に、暖房の効いた室内。冬は、顔の乾燥が気になりますよね。 朝にしっかり保湿しても、昼すぎには肌がつっぱったり、夕方にはなんだか疲れた印象に見えたり。そんなときに気軽にうるおいとツヤをチャージできたら......。 そこで注目したのが、マツキヨココカラ＆カンパニーの「超高圧ビタミンC誘導体 (※1) 配合シリーズ」第8弾として2026年1…","source":"東京バーゲンマニア","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_ingredients","theme_feedback"]},{"id":"https://x.com/injesk_official/status/2136039198465364051","url":"https://x.com/injesk_official/status/2136039198465364051","date":"2026-12-24","title":"肌悩みに合わせて選べる3アイテム。 ☑うるおい不足によるくすみが気になる肌に グルタチオン※1を1％※2配合した2剤式美容液。 生凍結※3パウダ…","snippet":"肌悩みに合わせて選べる3アイテム。 ☑うるおい不足によるくすみが気になる肌に グルタチオン※1を1％※2配合した2剤式美容液。 生凍結※3パウダー×リキッド設計で、成分の新鮮さと濃度をキープ。 乾燥によるくすみにアプローチし、透明感のある※4白玉ツヤ肌※5を目指します。 ☑エイジング※6サインに ＮＭＮ※7を1％※2配合した2剤式美容液。 生凍結※…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients","theme_feedback"]},{"id":"https://www.instagram.com/p/DhU-XjszuHp/","url":"https://www.instagram.com/p/DhU-XjszuHp/","date":"2026-12-24","title":". 当選しました🎁 MQURE dermaさんのキャンペーンで、 PDクリームとPDセラム2をいただきました✨ くすみと毛穴が気になってたから…","snippet":". 当選しました🎁 MQURE dermaさんのキャンペーンで、 PDクリームとPDセラム2をいただきました✨ くすみと毛穴が気になってたから、 PDRN配合のセラムを使うのが楽しみ🥺 冬の管釣りで冷たい風に当たった後のケアにも使ってみます🎣 mqure.derma さん、ありがとうございました！ #PR #当選報告 #MQUREderma …","source":"naotanpro_1008","platform":"instagram","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_promo"]},{"id":"https://news.livedoor.com/article/detail/33139797/","url":"https://news.livedoor.com/article/detail/33139797/","date":"2026-12-24","title":"ひたすら試してランキング「あったかインナー」冬の必需品を徹底調査！評価ポイントは着心地や乾きやすさ 薄くて暖かい究極の一枚にオードリー春日俊彰も驚愕【MBSサタプラ】","snippet":"写真拡大 世の中のありとあらゆるものを忖度なしに検証し、独自ランキングを紹介するMBS「サタプラ」の『ひたすら試してランキング』。MBS清水麻椰アナウンサーが「あったかインナー」を徹底調査。ひたすら試してわかった、“サタプラ的おすすめベスト５”を発表した。 【写真を見る】それぞれに個性と良さがある！「あったかインナー」5位〜1位をイッキ見! 【5位…","source":"ライブドアニュース","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://my-best.com/products/1939962","url":"https://my-best.com/products/1939962","date":"2026-12-23","title":"ロート製薬 極潤 ハリパーフェクトゲル クチコミ評価・評判&検証レビュー","snippet":".css-1qps9t7{background-color:#f5f9fd;border-radius:4px;padding-bottom:2px;padding-top:2px;padding-left:4px;padding-right:4px;}@media (min-width: 768px){.css-1qps9t7{padding-b…","source":"mybest","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news"]},{"id":"https://www.instagram.com/p/DhSQYsJoF4p/","url":"https://www.instagram.com/p/DhSQYsJoF4p/","date":"2026-12-23","title":"＼美容成分オタク厳選！ドラコス美白セット／ 今回は美白有効成分の組み合わせを意識したスキンケアルーティンを3つ組んでみました！ 美白ケアはもちろ…","snippet":"＼美容成分オタク厳選！ドラコス美白セット／ 今回は美白有効成分の組み合わせを意識したスキンケアルーティンを3つ組んでみました！ 美白ケアはもちろん、乾燥肌の私的にもうるおい力を実感できる組み合わせです◎ 肌悩みや予算に合わせて参考にしてみてね♡ ＿＿＿＿＿＿＿＿＿＿＿＿ 【01. 敏感肌の美白セット】 総額：約¥11,990 ※かほ調べ ① 肌ラボ…","source":"kaho.skincare","platform":"instagram","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_sns","theme_ingredients","theme_feedback"]},{"id":"https://x.com/matsucoco_co/status/2135647209551228972","url":"https://x.com/matsucoco_co/status/2135647209551228972","date":"2026-12-23","title":"今回登場した商品はこちら👇 ▼クナイプ バスソルト ピスタチオの香り 850g https://t.co/hNnEEwZiO3 ▼matsuk…","snippet":"今回登場した商品はこちら👇 ▼クナイプ バスソルト ピスタチオの香り 850g https://t.co/hNnEEwZiO3 ▼matsukiyo CONCRED ダメージメンテナンス ヘアマスク 200g https://t.co/Z19WflI2mO ▼matsukiyo セラミド化粧水 500ml https://t.co/CROwT3J…","source":"マツキヨココカラ","platform":"twitter","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_sns","theme_ingredients","theme_feedback","brand_concred"]},{"id":"https://www.youtube.com/watch?v=iBKm-VVViVs","url":"https://www.youtube.com/watch?v=iBKm-VVViVs","date":"2026-12-23","title":"【美容ルーティン】クリスマスデート前夜、かわいい私で会うためにやること🎄❤️","snippet":"クリスマスデート前夜、かわいい私で会うためにやること🎄❤️ お風呂から保湿、ヘアケアまで明日のために抜かりなく🫧 大切な日の前日に取り入れたい、自分磨きアイテムをご紹介します🛁✨ 【ご紹介アイテム】 ▼クナイプ バスソルト ピスタチオの香り 850g https://www.matsukiyococokara-online.com/store…","source":"マツキヨココカラ","platform":"youtube","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_sns","theme_ingredients","theme_feedback","brand_concred"]},{"id":"https://www.instagram.com/reel/DhSJwucg0XK/","url":"https://www.instagram.com/reel/DhSJwucg0XK/","date":"2026-12-23","title":"＼ クリスマスデート前夜、 かわいい私で会うためにやること🎄♡ ／ お風呂から保湿、 ヘアケアまで明日のために抜かりなく🫧✨ 自分磨きにぴっ…","snippet":"＼ クリスマスデート前夜、 かわいい私で会うためにやること🎄♡ ／ お風呂から保湿、 ヘアケアまで明日のために抜かりなく🫧✨ 自分磨きにぴったりなアイテムをまとめてみました🛁💕 ぜひ保存して、大切な日の前日ケアの参考にしてね💬 【ご紹介アイテム】 ・クナイプ バスソルト ピスタチオの香り 850g ・matsukiyo CONCRED ダ…","source":"matsukiyococokara","platform":"instagram","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_sns","theme_ingredients","theme_feedback"]},{"id":"https://www.instagram.com/p/DhSQrQ4Fi1v/","url":"https://www.instagram.com/p/DhSQrQ4Fi1v/","date":"2026-12-23","title":"#PR coco_home__ です🐰 マツキヨのシャントリがガチで良い…！ MQURE モレキュラーリペア シャンプー・トリートメント 愛用…","snippet":"#PR coco_home__ です🐰 マツキヨのシャントリがガチで良い…！ MQURE モレキュラーリペア シャンプー・トリートメント 愛用してるMQUREのヘアセラムがいいから期待して使ってみたんだけど、これ想像以上に良かった！ 軽いのにしっとりまとまり感のある仕上がりなの✨ お家ケアでもサロン級のサラツヤ髪になりたい人におすすめ！ トリート…","source":"coco_home__","platform":"instagram","sentiment":"positive","tags":["brand_mqure","all_mcc","mcc_sns","positive","theme_buzz"]},{"id":"https://www.instagram.com/p/DhShjYbmLqM/","url":"https://www.instagram.com/p/DhShjYbmLqM/","date":"2026-12-23","title":"編集部がガチで推す✍🏻 休日のおうち時間何する？ いつものおうち時間が格上げするアイテムをまとめました✨ おうち時間をもっと贅沢に、心身共に綺…","snippet":"編集部がガチで推す✍🏻 休日のおうち時間何する？ いつものおうち時間が格上げするアイテムをまとめました✨ おうち時間をもっと贅沢に、心身共に綺麗になれること間違いなし👀 今回ご紹介したMQURE(mqure.official )の水素*1トリートメントは、髪に馴染ませて60秒*2置くだけ！サロン級のケアができるアイテム🫧おうちで本格的なケアが…","source":"papillon_web","platform":"instagram","sentiment":"positive","tags":["brand_mqure","all_mcc","mcc_sns","positive"]},{"id":"https://x.com/resipi_hyou/status/2135661272012362142","url":"https://x.com/resipi_hyou/status/2135661272012362142","date":"2026-12-23","title":"今年一番使ったヘアケアは、マツキヨのエムキュア モレキュラー リペア ヘア セラム。これ使ったときの髪のまとまりが好きで、つい手が伸びる。美容院…","snippet":"今年一番使ったヘアケアは、マツキヨのエムキュア モレキュラー リペア ヘア セラム。これ使ったときの髪のまとまりが好きで、つい手が伸びる。美容院で買うものも沢山あるけど、ドラストでここまで良いものに出会えたの嬉しい☺️ https://t.co/k7Xv5NBVkf","source":"めし","platform":"twitter","sentiment":"positive","tags":["brand_mqure","all_mcc","mcc_sns","positive"]},{"id":"https://topics.smt.docomo.ne.jp/article/woman_mynavi/life/woman_mynavi-47205","url":"https://topics.smt.docomo.ne.jp/article/woman_mynavi/life/woman_mynavi-47205","date":"2026-12-23","title":"大掃除もおうち時間もおまかせ♪ ドン・キホーテの担当者が選ぶ年末年始のおすすめアイテム9選","snippet":"大掃除にパーティー、家族でのんびり過ごすおうち時間まで。年末年始に活躍しそうなアイテムを、ドン・キホーテの担当者さんにおすすめしてもらいました！ 大掃除はもちろん、毎日の家事をラクに♪ 情熱価格 毎回キレイクエン酸クリーナー／毎回キレイ重曹クリーナー（各20個入） 情熱価格 毎回キレイクエン酸クリーナー 価格：175円（税込） 情熱価格 毎回キレイ…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"positive","tags":["comp_donki","all_comp"]},{"id":"https://x.com/argelanofficial/status/2135314422092468427","url":"https://x.com/argelanofficial/status/2135314422092468427","date":"2026-12-22","title":"イメージじゃない、本気のオーガニック。 19 RULES FOR ORGANIC BEAUTY 本気のオーガニックを、すべての人に。 アルジェラ…","snippet":"イメージじゃない、本気のオーガニック。 19 RULES FOR ORGANIC BEAUTY 本気のオーガニックを、すべての人に。 アルジェランは独自の厳しい基準を設け、 環境や社会の未来をより良いものにみちびくための 19のルールを掲げています。 #マツキヨ #ココカラファイン https://t.co/zcVV9iNHGJ","source":"ARGELAN／アルジェラン公式","platform":"twitter","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://x.com/WMAAA_official/status/2135329501282541908","url":"https://x.com/WMAAA_official/status/2135329501282541908","date":"2026-12-22","title":"＼一年でいちばん長い夜、肌とゆっくり。🌙／ 12月22日は「冬至」。 一年でいちばん夜が長くなる日です。 寒さが深まるこの季節。 今夜は少しだ…","snippet":"＼一年でいちばん長い夜、肌とゆっくり。🌙／ 12月22日は「冬至」。 一年でいちばん夜が長くなる日です。 寒さが深まるこの季節。 今夜は少しだけ時間をかけて、うるおいを重ねるスキンケアを楽しんでみませんか？☺️ 💧 STEP 1｜うるおいを届ける 「モイストインテンシブ ローション」 ナイアシンアミド*を3％配合。たっぷりの水分チャージで、吸い…","source":"W/MAAA／ウィズメソッドトリプルA公式","platform":"twitter","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://www.asahi.com/and/pressrelease/17152283","url":"https://www.asahi.com/and/pressrelease/17152283","date":"2026-12-22","title":"滝沢眞規子、東京・大阪で「TAKIMAKI FAN MEETING 2026」を開催！家族との日常を語るトークや参加型クイズ、豪華ギフトでファンと交流","snippet":"広海・深海との軽快な掛け合いから、子育て相談への率直な回答まで。愛用ブランド各社も、２会場での特別な時間を彩りました。 株式会社NLINEは、2026年11月29日（日）にANAインターコンチネンタルホテル東京、12月６（日）にインターコンチネンタルホテル大阪にて、モデル・滝沢眞規子のファンミーティング「TAKIMAKI FAN MEETING 2…","source":"朝日新聞","platform":"news","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_news","theme_buzz"]},{"id":"https://x.com/injesk_official/status/2135314418208555235","url":"https://x.com/injesk_official/status/2135314418208555235","date":"2026-12-22","title":"低刺激ながら角質ケアに高い効果を発揮する成分ＰＨＡ※1を3%配合。 毛穴へのアプローチを強化するＬＨＡ※2 と、 肌の潤いを守るプラチナ※3を配…","snippet":"低刺激ながら角質ケアに高い効果を発揮する成分ＰＨＡ※1を3%配合。 毛穴へのアプローチを強化するＬＨＡ※2 と、 肌の潤いを守るプラチナ※3を配合する新発想のピールケアセラム。 夜の洗顔後にお使いいただくことで、 翌朝にはなめらかなツヤのある肌に。 毎晩のルーティンとして継続することで、 角質バランスが整い、つるんとした健康的な肌質に導きます。 —…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"positive","tags":["brand_injesk","all_mcc","mcc_sns","positive","theme_ingredients","theme_feedback"]},{"id":"https://project.nikkeibp.co.jp/ESG/atcl/column/00007/121400299/","url":"https://project.nikkeibp.co.jp/ESG/atcl/column/00007/121400299/","date":"2026-12-22","title":"スギホールディングス、顧客や取引先と共に課題解決に挑む","snippet":"PB製造委託先からシステム関連企業へ人権調査の対象を広げ、サプライチェーンで人権課題に取り組む。店舗ではペットボトル回収とポイント付与で顧客が資源循環に参加できる仕組みを広げる。 スギ薬局グループが、取引先と顧客を巻き込んだサステナビリティの取り組みを進めている。2021年にESG推進室（現サステナビリティ推進課）を設け、5つのテーマと16の重要課…","source":"日経BP","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://topics.smt.docomo.ne.jp/article/monomax/trend/monomax-377423","url":"https://topics.smt.docomo.ne.jp/article/monomax/trend/monomax-377423","date":"2026-12-22","title":"【普通のドンキと何が違う？】新スーパー「ロビン・フッド」関東3店舗が誕生！431円カレー詰め放題＆90日返品OKの実力を潜入レポ","snippet":"【普通のドンキと何が違う？】新スーパー「ロビン・フッド」関東3店舗が誕生！431円カレー詰め放題＆90日返品OKの実力を潜入レポの画像一覧 今年、ドン・キホーテの勢いがすさまじかったですよね。トイザらスの買収もありましたが、特に驚いたのはスーパー「Olympic」の完全子会社化。そして「Olympic」は順次、“スーパーみたいでスーパーじゃない”新…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://maquia.hpplus.jp/bikatsu/healthcare-diet/124914/","url":"https://maquia.hpplus.jp/bikatsu/healthcare-diet/124914/","date":"2026-12-21","title":"デリケートゾーンにおすすめの石鹸＆専用ソープ10選！ 正しい洗い方も解説","snippet":"デリケートゾーンにおすすめの石鹸＆専用ソープをまとめてご紹介！ デリケートゾーンはどこまで洗う？ 毎日洗っていい？フェムケアの基本となる正しい洗い方も解説します。 INDEX 【デリケートゾーンの正しい洗い方を解説】“どこまで洗う？”“毎日洗う？”に回答！ デリケートゾーンにおすすめの石鹸＆ソープ10選 全て見る ＋ 【デリケートゾーンの正しい洗い…","source":"MAQUIA ONLINE","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_buzz"]},{"id":"https://girlschannel.net/topics/6373805/1#comment112","url":"https://girlschannel.net/topics/6373805/1#comment112","date":"2026-12-21","title":"いちばん最近購入したコスメを紹介するトピpart3 | ガールズちゃんねる - Girls Channel -","snippet":"ヒロインメイク ラッシュリフトマスカラ。 買ったばかり過ぎて、また使ってない。私の下がりまつ毛に合うと良いなあ。 使った中で最新だと、アルジェラン ローションエンリッチとリップモンスターQ Q02。 Q02、私には淡かったので、手持ちの普通リプモンの濃いめと重ねて使ってる。","source":"social_message_boards","platform":"social_message_boards","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_sns"]},{"id":"https://x.com/argelanofficial/status/2134811822037582183","url":"https://x.com/argelanofficial/status/2134811822037582183","date":"2026-12-21","title":"@gumecooh こんにちは！ うれしいお言葉ありがとうございます🍀 ちなみにですが… アルジェランのヘアケアは全4シリーズ！ どのシリーズ…","snippet":"@gumecooh こんにちは！ うれしいお言葉ありがとうございます🍀 ちなみにですが… アルジェランのヘアケアは全4シリーズ！ どのシリーズがお好みでしたか？ https://t.co/7vSIdXrpf3","source":"ARGELAN／アルジェラン公式","platform":"twitter","sentiment":"positive","tags":["brand_argelan","all_mcc","mcc_sns","positive"]},{"id":"https://www.excite.co.jp/news/article/Angie_326213/","url":"https://www.excite.co.jp/news/article/Angie_326213/","date":"2026-12-21","title":"肌のうるおいは「全層」で考える時代へ。注目のプロテオグリカンを取り入れるインナーケア","snippet":"画像（4枚） 乾燥が気になる季節。保湿のケアに、化粧水やクリームの成分にはこだわっているという人も多いのではないでしょうか。 セラミド、ビタミンC、ヒアルロン酸、コラーゲンなど、保湿効果が期待できる成分はたくさんあります。 そんな中、最近美容の分野で目にするようになったのが「全層保水型プロテオグリカン®」です。 詳しい解説と、「全層保水型プロテオグ…","source":"Excite エキサイト","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_ingredients","theme_feedback"]},{"id":"https://www.instagram.com/p/DhNDit9mOuD/","url":"https://www.instagram.com/p/DhNDit9mOuD/","date":"2026-12-21","title":"#PR reife_life ← 最新トレンド情報はこちら🤍 ＼ マツキヨで浸透型*¹PDRN*²配合の美容液が買えるの知ってた？👀 ／ 冬…","snippet":"#PR reife_life ← 最新トレンド情報はこちら🤍 ＼ マツキヨで浸透型*¹PDRN*²配合の美容液が買えるの知ってた？👀 ／ 冬は頬のカサつきも、肌のハリも気になる…！ マツキヨココカラでチェックしたい 冬のエイジングケア*³アイテムを8つまとめたよ🪞❄️ なかでも注目は「MQURE derma× PDセラム 2」🫧 35mL／…","source":"reife_life","platform":"instagram","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://www.instagram.com/reel/DhNPWGHSMJB/","url":"https://www.instagram.com/reel/DhNPWGHSMJB/","date":"2026-12-21","title":"#PR この前、運動した後に姪っ子からまさかの一言…😂 「頭くさい！！」 さらに追い打ちで「髪の毛もパサパサだよ！」って言われました（笑） 子…","snippet":"#PR この前、運動した後に姪っ子からまさかの一言…😂 「頭くさい！！」 さらに追い打ちで「髪の毛もパサパサだよ！」って言われました（笑） 子どもって本当に正直ですよね🤣 普段から筋トレや運動をすることが多く、汗をかく機会も多い僕。 髪型や服装には気を使っているつもりだったけど、頭皮のニオイや乾燥、髪のパサつきまでは意識できていなかったかも…。…","source":"gotsupoyolife","platform":"instagram","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_sns","theme_feedback"]},{"id":"https://my-best.com/products/19481415","url":"https://my-best.com/products/19481415","date":"2026-12-21","title":"ちふれ化粧品 ちふれ 薬用美白クリーム TA&NA クチコミ評価・評判&検証レビュー","snippet":".css-1qps9t7{background-color:#f5f9fd;border-radius:4px;padding-bottom:2px;padding-top:2px;padding-left:4px;padding-right:4px;}@media (min-width: 768px){.css-1qps9t7{padding-b…","source":"mybest","platform":"news","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_news","theme_ingredients"]},{"id":"https://www.instagram.com/p/DhNmqxSGPX5/","url":"https://www.instagram.com/p/DhNmqxSGPX5/","date":"2026-12-21","title":"友利新先生のイベントでいただいた美容液♡ 今回ご紹介するのは、 マツキヨココカラ＆カンパニーのプライベートブランド INJESK（インジェスク）…","snippet":"友利新先生のイベントでいただいた美容液♡ 今回ご紹介するのは、 マツキヨココカラ＆カンパニーのプライベートブランド INJESK（インジェスク） 「NM 10000 デュオドリップセラム」 こちら、ちょっと珍しいパウダーとリキッドを混ぜて使う2剤式の美容液！ 使う前に2つを混ぜ合わせる工程も新鮮で、 なんだか特別感があって楽しい👯‍♀️ 混ぜた後…","source":"yuk1123cosme","platform":"instagram","sentiment":"positive","tags":["brand_injesk","all_mcc","mcc_sns","positive"]},{"id":"https://x.com/injesk_official/status/2134952025657901292","url":"https://x.com/injesk_official/status/2134952025657901292","date":"2026-12-21","title":"超微細ＰＤＲＮ※1を、3％配合。 攻めのハリアップクリーム。 クリーム状のテクスチャーが小ジワやほうれい線などの 凹凸部分にもしっかり密着し、 …","snippet":"超微細ＰＤＲＮ※1を、3％配合。 攻めのハリアップクリーム。 クリーム状のテクスチャーが小ジワやほうれい線などの 凹凸部分にもしっかり密着し、 弾力あふれる肌へ導きます。 毎日のスキンケアで、ハリ注入※2のＰＤＲＮ※1を実感してください。 化粧水で肌を整えた後、クリームを少量ずつ取り、 指の腹でやさしく押さえるように塗布。 頬や額は下から上、内側か…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns"]},{"id":"https://lipscosme.com/articles/12904","url":"https://lipscosme.com/articles/12904","date":"2026-12-21","title":"口呼吸テープのおすすめ10選！効果や使うメリット・デメリットも紹介","snippet":"口呼吸テープは、口閉じテープ・いびきテープともいわれ、ダイソーや薬局でも買える手軽なアイテムです。一方で「窒息しそうで危ない？」「人中が伸びるって本当？」と不安な人も多いはず。 この記事では、口呼吸テープの仕組みや使用するメリット・デメリット、おすすめ商品まで紹介します。 使い方を間違えた場合の危険性や剥がれるときの対策、セロハンテープで代用できる…","source":"Lipscosme","platform":"news","sentiment":"neutral","tags":["comp_tsuruha","all_comp"]},{"id":"https://x.com/argelanofficial/status/2134589639965184104","url":"https://x.com/argelanofficial/status/2134589639965184104","date":"2026-12-20","title":"地方の過疎化が進み 2040年には全国の自治体の 49.8％が消滅するといわれています。 アルジェランは年間40t以上の オーガニック植物原料を…","snippet":"地方の過疎化が進み 2040年には全国の自治体の 49.8％が消滅するといわれています。 アルジェランは年間40t以上の オーガニック植物原料を使用し、 地方の産業や経済をサポート。 アルジェランだからこそできる社会貢献を。 #マツキヨ #ココカラファイン https://t.co/Aa2W3hTw9q","source":"ARGELAN／アルジェラン公式","platform":"twitter","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://www.instagram.com/reel/DhKm6Vkz935/","url":"https://www.instagram.com/reel/DhKm6Vkz935/","date":"2026-12-20","title":"#PR 今年の冬は髪の毛にフォーカス当ててます。 年齢と共にパサつきや うねりような髪の悩みも増えたし 髪の毛伸びたから綺麗な髪の毛目指したい\ud83d…","snippet":"#PR 今年の冬は髪の毛にフォーカス当ててます。 年齢と共にパサつきや うねりような髪の悩みも増えたし 髪の毛伸びたから綺麗な髪の毛目指したい🗯️ MQUREの水素*¹トリートメントは 週1回たった60秒*²待って流すだけで 指通りもなめらかで、毛先までまとまる仕上がり✨ 高濃度*³水素*¹配合で 髪の内側まで潤いを与えてくれるから 乾燥や年齢を…","source":"juri1104","platform":"instagram","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_sns","theme_ingredients","theme_feedback"]},{"id":"https://www.instagram.com/reel/DhKuh0gS4m1/","url":"https://www.instagram.com/reel/DhKuh0gS4m1/","date":"2026-12-20","title":"#PR my new home hair care❤️🏠 最近ホームケアにハマってる私の おすすめヘアセラム🧑🏼‍🩰🧑🏼‍🩰 mq…","snippet":"#PR my new home hair care❤️🏠 最近ホームケアにハマってる私の おすすめヘアセラム🧑🏼‍🩰🧑🏼‍🩰 mqure.officialの \"MQURE モレキュラーリペアヘアセラム\" アウトバス美容液で、 5種類のペプチド*¹が髪の内部まで ダメージを補修してくれるの！❤️ しかもタオルドライした髪に3〜4プッシュ…","source":"myn__s810","platform":"instagram","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_sns","theme_buzz"]},{"id":"https://x.com/injesk_official/status/2134589626857799783","url":"https://x.com/injesk_official/status/2134589626857799783","date":"2026-12-20","title":"透明感※1あふれる、つるんとした白玉ツヤ肌※2へ。 グルタチオン※3を1％配合※4。 光あふれ明るくツヤのある肌を目指します。 使用前に2剤をミ…","snippet":"透明感※1あふれる、つるんとした白玉ツヤ肌※2へ。 グルタチオン※3を1％配合※4。 光あふれ明るくツヤのある肌を目指します。 使用前に2剤をミックス。 生凍結※5パウダーとリキッドを掛け合わせることで、フレッシュなテクスチャーが完成。 使用方法：化粧水の後に、朝晩のケアに取り入れてください。 混合後は新鮮な状態※6を保つため、1か月以内を目安に使…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns"]},{"id":"https://topics.smt.docomo.ne.jp/article/arne/life/arne-20261219-709707","url":"https://topics.smt.docomo.ne.jp/article/arne/life/arne-20261219-709707","date":"2026-12-19","title":"【2026ベスコス】4309点のガチ検証で厳選！「LDK」受賞コスメまとめ","snippet":"【2026ベスコス】4309点のガチ検証で厳選！「LDK」受賞コスメまとめ コスメ好き必見の情報をお届け！ 今回は、ガチ検証が話題のコスメ批評誌が発表する、2026年「ベストコスメ」をご紹介します。 話題の美容アイテムが集結！LDK the Beautyの「ベストコスメ2026」 今年もやってきたベストコスメの季節。『LDK the Beauty …","source":"smt.docomo.ne.jp","platform":"news","sentiment":"positive","tags":["brand_mkcosme","all_mcc","mcc_news","positive","theme_buzz","theme_promo"]},{"id":"https://news.jp/i/1506932392319795848","url":"https://news.jp/i/1506932392319795848","date":"2026-12-19","title":"【推し活民歓喜】マツキヨから「ぬいぐるみ用洗剤」が出てるぞ～！SNSで話題の\"ぬい風呂\"もできちゃう♡","snippet":"推し活の相棒である「推しぬい」。一緒にお出かけしているうちに「なんだか薄汚れてきたかも...でも、どうやって洗えばいいの！？」と悩んだことはありませんか？ そんな\"ぬいママ・ぬいパパ\"たちの救世主になるアイテムが、マツキヨココカラ＆カンパニーのプライベートブランド「matsukiyo」から登場しました。 2026年10月13日から、全国のマツモトキ…","source":"NEWS jp","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_buzz"]},{"id":"https://www.singtao.ca/7716466/2026-12-18/news-%E5%BB%9A%E6%88%BF%E6%95%91%E6%98%9F%EF%BC%81%E6%97%A5%E6%9C%AC%E3%80%8ALDK%E3%80%8B%E8%A9%95%E6%B8%AC9%E6%AC%BE%E9%A0%91%E5%9E%A2%E5%8E%BB%E6%B1%A1%E5%8A%91+5%E6%AC%BE%E7%8D%B2A%E7%B4%9A+%E8%BC%95%E9%AC%86%E6%B8%85%E9%99%A4%E7%88%90%E9%A0%AD%E7%84%A6%E5%9E%A2/","url":"https://www.singtao.ca/7716466/2026-12-18/news-%E5%BB%9A%E6%88%BF%E6%95%91%E6%98%9F%EF%BC%81%E6%97%A5%E6%9C%AC%E3%80%8ALDK%E3%80%8B%E8%A9%95%E6%B8%AC9%E6%AC%BE%E9%A0%91%E5%9E%A2%E5%8E%BB%E6%B1%A1%E5%8A%91+5%E6%AC%BE%E7%8D%B2A%E7%B4%9A+%E8%BC%95%E9%AC%86%E6%B8%85%E9%99%A4%E7%88%90%E9%A0%AD%E7%84%A6%E5%9E%A2/","date":"2026-12-19","title":"廚房救星！日本《LDK》評測9款頑垢去污劑 5款獲A級 輕鬆清除爐頭焦垢","snippet":"廚房爐頭及抽油煙機的頑固焦垢難以清除，選對清潔劑能省下不少力氣。 日本《LDK》 測試9款頑垢去污劑，其中包括「DAISO」和「花王萬潔靈」等熱門品牌。經過多項嚴格對比後，最終有5款產品脫穎而出，獲得A級評價。 日本《LDK》評測9款頑垢去污劑 5款獲A級 日本權威雜誌《LDK》評測市面上9款頑垢去污劑，各項指標的說明如下： 油污清除力 ：將各款產…","source":"Sing Tao Daily","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_buzz"]},{"id":"https://x.com/injesk_official/status/2134227248656056380","url":"https://x.com/injesk_official/status/2134227248656056380","date":"2026-12-19","title":"次世代ナイアシンアミド ＮＭＮ（※1）を１％（※2）配合。 ナイアシンアミド※3 が肌の中で変換された状態がNMN※1。 フリーズドライで鮮度を…","snippet":"次世代ナイアシンアミド ＮＭＮ（※1）を１％（※2）配合。 ナイアシンアミド※3 が肌の中で変換された状態がNMN※1。 フリーズドライで鮮度を保って、よりダイレクトに肌に届け、美肌サイクルをサポート。 — インジェスク ＮＭ １００００ デュオドリップ セラム パウダー0.5g リキッド18mL / ¥4,290（税込） — #自宅で肌管理 #マ…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://note.com/totem_hal/n/nf48efb2a2cae","url":"https://note.com/totem_hal/n/nf48efb2a2cae","date":"2026-12-19","title":"出張・旅行に。無印良品ペンケースの『じゃない使い方』","snippet":"最低でも月に一度は出張があるんですが、そこで必ず持っていくのが無印良品のペンケースです。 これを僕は2年ほどドップキット(洗面ポーチ)として使っています。 無印良品 ポリエステルペンケース 大容量タイプ 開けると上蓋が大きいメッシュポケットになっていて、歯ブラシのような細長いものを収納するのに丁度いいんです。 フロスと電動歯ブラシを上蓋に、 その他…","source":"Note","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://www.instagram.com/p/DhFYaggk5n8/","url":"https://www.instagram.com/p/DhFYaggk5n8/","date":"2026-12-18","title":"ARGELAN BEST COSMETICS 2026👑 今年、アルジェランの投稿のなかで 「保存数が高かったアイテムTOP5」をご紹介します…","snippet":"ARGELAN BEST COSMETICS 2026👑 今年、アルジェランの投稿のなかで 「保存数が高かったアイテムTOP5」をご紹介します。 多くの方にお買い物の参考として選ばれたのは、 一体どのアイテムなのでしょうか？ 気になるランキングの結果は、ぜひスワイプしてご覧ください🌿 店頭でお探しの際は、 ぜひこちらの投稿を「保存」してご活用く…","source":"argelanofficial","platform":"instagram","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_sns","theme_buzz","theme_promo"]},{"id":"https://www.wwdjapan.com/articles/2578311","url":"https://www.wwdjapan.com/articles/2578311","date":"2026-12-18","title":"マツキヨが大阪・心斎橋に国内最大の旗艦店 プレステージコスメ専用フロアを新設","snippet":"マツキヨココカラ＆カンパニー（以下、マツキヨ）は2027年1月30日、大阪・心斎橋に国内最大規模の旗艦店「シンサイバシ フラッグ（SHINSAIBASHI FLAG）」をオープンする。06年に開業した心斎橋南店を全面改装するもので、売り場面積は約1031平方メートル。地下1階から地上3階までの4フロアで構成し、国内6店舗目、関西初の旗艦店となる。グ…","source":"WWD JAPAN","platform":"news","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_news","theme_promo"]},{"id":"https://x.com/injesk_official/status/2133864870751658178","url":"https://x.com/injesk_official/status/2133864870751658178","date":"2026-12-18","title":"頻繁に美容サロンに通うのは難しいから、 毎日のスキンケアで効果を感じてほしい。 そんな想いから生まれたのが、美容皮膚科学スキンケア INJESK…","snippet":"頻繁に美容サロンに通うのは難しいから、 毎日のスキンケアで効果を感じてほしい。 そんな想いから生まれたのが、美容皮膚科学スキンケア INJESK。 基礎研究に裏付けられた実直な効果、高品質を誇る、 目指すのは一歩先を行くコスメ。 #自宅で肌管理 #マツモトキヨシ #ココカラファイン https://t.co/YiG7p6kXnq","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns"]},{"id":"https://www.ryutsuu.biz/strategy/s121811.html","url":"https://www.ryutsuu.biz/strategy/s121811.html","date":"2026-12-18","title":"ドラッグストア 売上ランキング20社／1兆円企業が4社に、フード＆ドラッグ企業拡大","snippet":"流通ニュースはこのほど、ドラッグストア・調剤薬局チェーンの売上高ランキングを作成した。2026年は、スギホールディングスが売上高1兆円を突破。売上高1兆円を超える企業が4社となり、大手企業への市場集中が進んでいる。また、アインホールディングスがM＆A効果で大幅な増収増益を達成した。食品事業を強化しているクスリのアオキホールディングスなども業績を伸ば…","source":"流通ニュース","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://www.instagram.com/p/DhCzsBboEwh/","url":"https://www.instagram.com/p/DhCzsBboEwh/","date":"2026-12-17","title":"マツキヨで買える名品を6品ガチ厳選！✨ 成分や処方の視点から、毎日使いたくなる本気のアイテムだけを集めました◎ プチプラでコスパよく美肌を目指し…","snippet":"マツキヨで買える名品を6品ガチ厳選！✨ 成分や処方の視点から、毎日使いたくなる本気のアイテムだけを集めました◎ プチプラでコスパよく美肌を目指したい方、ドラストで手軽に買える名品を探している方に特におすすめです！ ▼今回紹介したアイテム6選 ・ビオレ ザ フェイス 水層肌洗顔 ・W/M AAA プレシャスソリューション トリートメント クレンジング…","source":"kaho.skincare","platform":"instagram","sentiment":"positive","tags":["brand_wmaaa","all_mcc","mcc_sns","positive","theme_ingredients","theme_buzz"]},{"id":"https://www.instagram.com/reel/DhDBZJuhHGb/","url":"https://www.instagram.com/reel/DhDBZJuhHGb/","date":"2026-12-17","title":"なくなったら不安になる、マツキヨのガチ愛用品4選🛒💗 色々な美容商品を試してきたけど 結局こういうコスパも使用感も良いものに戻ってくる…🥹…","snippet":"なくなったら不安になる、マツキヨのガチ愛用品4選🛒💗 色々な美容商品を試してきたけど 結局こういうコスパも使用感も良いものに戻ってくる…🥹 ① ザ・レチノタイム リンクルリップエッセンス ② エムキュア 水素トリートメント ③ ロージーローザ マルチファンデパフ ④ matsukiyo 高保湿ボディミルク 次マツキヨに行くときのために保存して…","source":"mamama_ss","platform":"instagram","sentiment":"positive","tags":["brand_retino","all_mcc","mcc_sns","positive","theme_ingredients","theme_buzz","brand_mqure"]},{"id":"https://www.biteki.com/3095705/","url":"https://www.biteki.com/3095705/","date":"2026-12-17","title":"『美的』のリアルイベント「美的祭2026」をレポート！創刊25周年を記念した、キレイを磨く大盛況な4 日間をたっぷりご紹介♡","snippet":"2026年11月20日（金）～23日（月）の期間、東京ミッドタウン日比谷で『美的』のリアルイベント「美的祭」イベントが開催されました！ 中でも11月21日（土）、22日（日）は当選者限定の豪華ビューティイベントも実施！『美的』創刊25周年を記念し過去最大級のイベントとなりました。“美のお祭り”をテーマにした今年は、豪華ゲストステージや、注目のブラン…","source":"美的","platform":"news","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_news","theme_promo"]},{"id":"https://www.instagram.com/reel/DhCoeHHRXVY/","url":"https://www.instagram.com/reel/DhCoeHHRXVY/","date":"2026-12-17","title":"#PR 寒さも増してきてすっかり冬。 年齢を重ねてきて、年々この時期必ず気になる 髪の毛のパサつきとハリツヤ不足。 そんな髪の悩みに取り入れてる…","snippet":"#PR 寒さも増してきてすっかり冬。 年齢を重ねてきて、年々この時期必ず気になる 髪の毛のパサつきとハリツヤ不足。 そんな髪の悩みに取り入れてる mqure.offcial MQUREの水素*1トリートメント 冬はどうしても乾燥が気になるから髪のうるおいも意識してヘアケアしてるよ！ 自宅で手軽にサロン級の高濃度*2水素*1トリートメントを取り入れら…","source":"saori.681","platform":"instagram","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_sns","theme_ingredients","theme_feedback"]},{"id":"https://x.com/injesk_official/status/2133502463873585638","url":"https://x.com/injesk_official/status/2133502463873585638","date":"2026-12-17","title":"低刺激ながら角質ケアに効果を発揮するＰＨＡ※1を3％配合。 さらに、毛穴をケアしてベタつきを軽減するＬＨＡ※2 と、 肌のうるおいを守るプラチナ…","snippet":"低刺激ながら角質ケアに効果を発揮するＰＨＡ※1を3％配合。 さらに、毛穴をケアしてベタつきを軽減するＬＨＡ※2 と、 肌のうるおいを守るプラチナ※3 を加えた、 新発想のピールケアセラムです。 夜の洗顔後に使用すると、翌朝にはなめらかでツヤのある肌※4へ。 毎晩のルーティンとして取り入れることで、 角質バランスが整い、つるんと健康的な肌へ導きます。…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"positive","tags":["brand_injesk","all_mcc","mcc_sns","positive","theme_feedback"]},{"id":"https://ie.pinterest.com/pin/804948133447698267/","url":"https://ie.pinterest.com/pin/804948133447698267/","date":"2026-12-17","title":"成分だけじゃなく「濃度」にまでこだわった 美容皮膚科学スキンケアブランド INJESK（インジェスク） がマツキヨブランドとして誕生𓂃𓈒𓏸 “自宅で肌管理”が叶う、成分主義に新たな衝撃を。 注目は次世代ナイアシンアミド NMN1を1％配合した 「インジェスク NM10000 デュオドリップ セラム」 パウダーとリキッドを使用前に混ぜる2剤設計で、 新鮮さと濃度をキープしたまま肌へ。 さらにナイアシンアミド*2との組み合わせで、 肌が持つ美しさを引き出す美肌サイクルをサポート。 うるおいに満ちて、 ふっくらとしたハリ肌へ導いてくれる。 毎日のケアが、“特別な肌管理”に変わる一本。 お気に入りはチューブタイプの美容液 PD30000 ショットセラム 超微細化PDRN3%配合で べたつかず肌にすっと入っていくので 目元やほうれい線周り中心に毎日愛用してます☺︎ ☑︎NM10000 デュオ ドリップセラム 4,290円 ☑︎GS10000 デュオ ドリップ セラム 4,290円 ☑︎PD30000 ショットセラム 3,190円 ☑︎ PH30000 ＋LHピ...","snippet":"成分だけじゃなく「濃度」にまでこだわった 美容皮膚科学スキンケアブランド INJESK（インジェスク） がマツキヨブランドとして誕生𓂃𓈒𓏸 “自宅で肌管理”が叶う、成分主義に新たな衝撃を。 注目は次世代ナイアシンアミド NMN1を1％配合した 「インジェスク NM10000 デュオドリップ セラム」 パウダーとリキッドを使用前に混ぜる2剤設計…","source":"Line","platform":"pinterest","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients","theme_buzz","theme_feedback"]},{"id":"https://prtimes.jp/main/html/rd/p/000000192.000044523.html","url":"https://prtimes.jp/main/html/rd/p/000000192.000044523.html","date":"2026-12-17","title":"株式会社FinT、延べ3,588票から選ぶSucle cosme「ベストコスメ2026」を発表 編集部がトレンドも解説","snippet":"株式会社FinT（本社：東京都渋谷区、代表取締役：大槻 祐依、以下「FinT」）が運営する20代女性向けコスメメディア「Sucle cosme」（Instagram：@sucle_cosme）は、読者が選ぶ「ベストコスメ2026」を発表します。Instagramストーリーズでのフォロワー投票（11部門・延べ3,588票）と読者アンケートをもとに、総…","source":"PR TIMES","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://x.com/injesk_official/status/2133140082119066071","url":"https://x.com/injesk_official/status/2133140082119066071","date":"2026-12-16","title":"化粧水で肌を整えた後、クリームを少量ずつ手に取り、指の腹で軽く押さえるように塗布。 スルスルと伸びる質感は、 目元や口元の細かい凹凸にも自然にフ…","snippet":"化粧水で肌を整えた後、クリームを少量ずつ手に取り、指の腹で軽く押さえるように塗布。 スルスルと伸びる質感は、 目元や口元の細かい凹凸にも自然にフィット。 頬や額は下から上、内側から外側へ向かってなじませることで、 肌全体に成分を届けます※。 — INJESK インジェスク ＰＤ ３００００ ショット セラム 20g 3,190円（税込） — #自宅…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://www.instagram.com/p/Dg94i2cm6Gr/","url":"https://www.instagram.com/p/Dg94i2cm6Gr/","date":"2026-12-15","title":"マツキヨに行ったらこれ買って🛒 お値段以上の価値ありのアイテムを集めたよ 🤍ビオレ ザフェイス 水層肌洗顔 本体 200mL／1,089円 …","snippet":"マツキヨに行ったらこれ買って🛒 お値段以上の価値ありのアイテムを集めたよ 🤍ビオレ ザフェイス 水層肌洗顔 本体 200mL／1,089円 🤍matsukiyo セラミド化粧水 500mL／547円 🤍エリクシール リフトモイスト ローション ca 170mL／3,630円 🤍matsukiyo W/M AAA プレシャスソリューション …","source":"_risa_beauty_","platform":"instagram","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://news.jp/i/1505350755695215354","url":"https://news.jp/i/1505350755695215354","date":"2026-12-15","title":"メイベリンの\"落ちないリップ\"がハローキティとコラボ！限定2色を含む今だけのパッケージにきゅんっ♡《12月15日発売》","snippet":"MAYBELLINE NEW YORK（メイベリン ニューヨーク） は、 話題の\"落ちないリップ\"「SPステイ ヴィニルインク」とサンリオのキャラクター「ハローキティ」がコラボレーションした限定パッケージ全5色を、2026年12月15日から数量限定で販売 します。 コラボに合わせ、限定色2色をラインアップ 最大16時間、塗りたてのような仕上がりが続…","source":"NEWS jp","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_buzz","theme_promo"]},{"id":"https://www.instagram.com/reel/Dg96_pPTGQi/","url":"https://www.instagram.com/reel/Dg96_pPTGQi/","date":"2026-12-15","title":"＼限界界隈からの脱出！？／ 美容院に行く時間がない！ 仕事に家事に毎日バタバタで、 自分のことはついつい後回し…。 気づけば年々髪のパサつきが気…","snippet":"＼限界界隈からの脱出！？／ 美容院に行く時間がない！ 仕事に家事に毎日バタバタで、 自分のことはついつい後回し…。 気づけば年々髪のパサつきが気になるし、まとまりも悪くなってきた。 そんな私の冬のおこもり美容に仲間入りしたのが♡ MQURE（エムキュア）水素*¹トリートメント なんと週1回、たった60秒*²のおうち集中ヘアケア！ 使い方はとっても簡…","source":"rococo39","platform":"instagram","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_sns"]},{"id":"https://x.com/injesk_official/status/2132777697143407061","url":"https://x.com/injesk_official/status/2132777697143407061","date":"2026-12-15","title":"光あふれる、つやっと白玉肌※1 へ グルタチオン※2を1％配合※3。 使う直前に2剤をミックス。 生凍結※4パウダー×リキッドの2剤設計で フレ…","snippet":"光あふれる、つやっと白玉肌※1 へ グルタチオン※2を1％配合※3。 使う直前に2剤をミックス。 生凍結※4パウダー×リキッドの2剤設計で フレッシュな美容成分をそのまま肌へ届ける、2週間集中ケア。 使用方法：化粧水の後に朝晩使用OK。 新鮮な状態※5を保つため、混ぜた後は1か月を目安に使い切るようにしてください。 — インジェスク ＧＳ １０００…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://x.com/Perfumedesu3569/status/2132849527254344163","url":"https://x.com/Perfumedesu3569/status/2132849527254344163","date":"2026-12-15","title":"ARGELANかニベアのメルティタイプか迷って、オーガニックだしSPF入ってないしと思ってARGELANにしてルンルンで帰ったら、妹にオーガニッ…","snippet":"ARGELANかニベアのメルティタイプか迷って、オーガニックだしSPF入ってないしと思ってARGELANにしてルンルンで帰ったら、妹にオーガニックのリップ、ゴミじゃない？って言われたw 妹のニベア見せてもらったら、うるおいが全然違う ARGELANも使うがニベア買います https://t.co/74whwWG8Gl","source":"お〜ちゃん","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_ingredients"]},{"id":"https://macaro-ni.jp/181368","url":"https://macaro-ni.jp/181368","date":"2026-12-15","title":"ドンキの新業態「ロビン・フッド」が関東進出！朝霞店に行ってわかった5つの特徴と関東限定グルメ","snippet":"ドンキの新業態「ロビン・フッド」がついに関東進出！ Photo by okamagami 2026年4月に愛知県で誕生した、ドン・キホーテの食品強化型業態「驚楽の殿堂 ロビン・フッド」。12月1日の北新宿店を皮切りに、関東エリアへの出店が続いています。 コンセプトは「スーパーみたいでスーパーじゃない」。毎日の買い物は手早く済ませたいけれど、商品を選…","source":"Macaroni","platform":"news","sentiment":"positive","tags":["comp_donki","all_comp"]},{"id":"https://www.instagram.com/p/Dg6-sCgiUlt/","url":"https://www.instagram.com/p/Dg6-sCgiUlt/","date":"2026-12-14","title":"化粧水のパッティングや コットンパックなど、毎日のスキンケアで活躍する コットン☁️ でも、こんなお悩みはありませんか？ ☑ コットンの毛羽立ち…","snippet":"化粧水のパッティングや コットンパックなど、毎日のスキンケアで活躍する コットン☁️ でも、こんなお悩みはありませんか？ ☑ コットンの毛羽立ちが気になる ☑ 肌に当たる感触が気になる ☑ 種類が多くて、どれを選べばいいか分からない そこで今回は、マツキヨココカラで買える 「6種類のコットン」の特徴と違いを 分かりやすくご紹介します💡 用途や好み…","source":"matsukiyococokara","platform":"instagram","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_sns"]},{"id":"https://www.instagram.com/reel/Dg7RFUIy_A7/","url":"https://www.instagram.com/reel/Dg7RFUIy_A7/","date":"2026-12-14","title":"#PR 乾燥する季節😔❄️ 口コミが良かったので取り入れたマツキヨオリジナルのMQURE derma×(エムキュア ダーマバイ) mqure.…","snippet":"#PR 乾燥する季節😔❄️ 口コミが良かったので取り入れたマツキヨオリジナルのMQURE derma×(エムキュア ダーマバイ) mqure.derma 成分ももちろん充実してるんだけど テクスチャーが本当に気に入った‼️🤍 化粧水は馴染んでいく感じ！クリームは保湿してくれるのに朝使っても重くなくて、私にはとても良かったです🫶 浸透型*¹PD…","source":"nishiyamamao","platform":"instagram","sentiment":"positive","tags":["brand_mqure","all_mcc","mcc_sns","positive","theme_ingredients","theme_buzz","theme_feedback"]},{"id":"https://www.instagram.com/p/Dg7Kv1mIBwo/","url":"https://www.instagram.com/p/Dg7Kv1mIBwo/","date":"2026-12-14","title":"最近のドラッグストアコスメ、 成分も処方も本気すぎる…😳❤️‍🔥 今回はマツキヨで買える皮膚科学発想のダーマコスメから、 大人肌におすすめの…","snippet":"最近のドラッグストアコスメ、 成分も処方も本気すぎる…😳❤️‍🔥 今回はマツキヨで買える皮膚科学発想のダーマコスメから、 大人肌におすすめの5品を厳選！ まず注目してほしいのが、 マツキヨの新星「エムキュア ダーマバイ」！ 店頭で見かけたことはあるけど、 どんな商品なのか気になってた方も多いのでは👀💫？ 成分や使用感についてもまとめているの…","source":"ururu_biyo","platform":"instagram","sentiment":"positive","tags":["brand_injesk","all_mcc","mcc_sns","positive","theme_ingredients","theme_buzz","theme_promo"]},{"id":"https://x.com/injesk_official/status/2132415315321479661","url":"https://x.com/injesk_official/status/2132415315321479661","date":"2026-12-14","title":"NMN※1を1％配合。 使う直前に2剤をミックス。 生凍結※2パウダー×リキッドの2剤設計で 新鮮さと濃度をキープしたまま肌へ。 使用方法：化粧…","snippet":"NMN※1を1％配合。 使う直前に2剤をミックス。 生凍結※2パウダー×リキッドの2剤設計で 新鮮さと濃度をキープしたまま肌へ。 使用方法：化粧水の後に朝晩使用。 新鮮な状態※3 を保つため、混ぜた後は1か月を目安に使い切るようにしてください。 — インジェスク ＮＭ １００００ デュオドリップ セラム パウダー0.5g リキッド18mL / ¥4…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://lee.hpplus.jp/100nintai/3834646/","url":"https://lee.hpplus.jp/100nintai/3834646/","date":"2026-12-13","title":"美容も暮らしもヒントがいっぱい！【LEE2027年1・2月合併号】お気に入りを見つけました","snippet":"皆さん、こんにちは。amaneです。 12月とは思えないほど、平年より暖かい日が続いていますね。 実は私、LEE100人隊の就任日に息子のインフルエンザがうつってしまい、病院から帰宅すると、玄関前にはLEE1・2月合併号が届いていました。 なんとも印象深いスタートとなりました（笑）。 思いがけない出来事もありましたが、これもまた私らしいのかな、と。…","source":"HAPPY PLUS","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news"]},{"id":"https://www.youtube.com/watch?v=zFX335eW52c","url":"https://www.youtube.com/watch?v=zFX335eW52c","date":"2026-12-13","title":"15年悩んだ汚肌が、毛穴が目立たなくなるまでにやめたこと・続けたこと【スキンケア・美容医療・生活習慣】","snippet":"🚨【15年間の毛穴ケア記録｜やめたこと、続けたこと】 前回の肌変化の動画で、特にリクエストが多かった毛穴ケア編です！ 僕が試したスキンケアと美容医療を振り返ります。手応えがあったことも、正直悪化した話も全部お話しします。 ※スキンケアや施術の感想はあくまで私自信の体験です。美容医療や内服薬については、必ず医師にご相談ください。 ━━━━━━━━━…","source":"KyoN 美肌研究家 | しゃべる真珠","platform":"youtube","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_sns"]},{"id":"https://x.com/injesk_official/status/2132052915800125952","url":"https://x.com/injesk_official/status/2132052915800125952","date":"2026-12-13","title":"頻繁に美容サロンに通うのは難しいから、 毎日のスキンケアで効果を感じてほしい。 そんな想いから生まれたのが、美容皮膚科学スキンケア INJESK…","snippet":"頻繁に美容サロンに通うのは難しいから、 毎日のスキンケアで効果を感じてほしい。 そんな想いから生まれたのが、美容皮膚科学スキンケア INJESK。 基礎研究に裏付けられた実直な効果、高品質を誇る、 目指すのは一歩先を行くコスメ。 #自宅で肌管理 #マツキヨ #ココカラファイン https://t.co/GcJOCywDSX","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns"]},{"id":"https://news.yahoo.co.jp/articles/e0a2d50d6133414fa874a43b95e307354e308f94","url":"https://news.yahoo.co.jp/articles/e0a2d50d6133414fa874a43b95e307354e308f94","date":"2026-12-13","title":"【ドンキvs無印良品】2週間検証！価格差最大2.6倍の「発酵導入化粧水・美容液」は中身までそっくり？ムジラーが半顔ずつガチで使ってみた","snippet":"ドン・キホーテのプライベートブランド“情熱価格”からこの秋登場した『発酵導入化粧水』と『発酵導入美容液』がネットで話題です。どうやら無印良品の人気スキンケア商品とそっくりなのだとか……。そこで両方購入して並べてみると、「似ている」レベルをはるかに超える“寄せすぎ”疑惑が浮上！ しかも価格は最大2.6倍もの差があります。パッケージはともかく肝心の中身…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://note.com/taku_haitou0125/n/n74c3834a5fb3","url":"https://note.com/taku_haitou0125/n/n74c3834a5fb3","date":"2026-12-13","title":"【日本の配当株紹介 Vol.6】24期連続増配！サンドラッグ（9989）ってどんな会社？","snippet":"はじめに こんにちは、タクです。 今回紹介する日本の配当株は、全国でドラッグストアやディスカウントストアを展開する「 サンドラッグ 」です。 医薬品や化粧品、洗剤、食品など、私たちの日常生活に欠かせない商品を取り扱っています。 また、ドラッグストアだけでなく、ディスカウントストアの「ダイレックス」も展開している企業です。 長年にわたる増配実績に加え…","source":"Note","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp","comp_tsuruha"]},{"id":"https://topics.smt.docomo.ne.jp/article/michill/trend/michill-252755","url":"https://topics.smt.docomo.ne.jp/article/michill/trend/michill-252755","date":"2026-12-12","title":"ドラッグストアのPB、どれも同じじゃなかった！「プラスワン」で見つけた推しアイテム8選","snippet":"ドラッグストアのPB、どれも同じじゃなかった！「プラスワン」で見つけた推しアイテム8選 ドラッグストアのPB、なんとなく選んでいませんか？ お菓子に飲み物、サプリまで、ドラッグストアには、お店のオリジナル商品、プライベートブランド（PB）がたくさん並んでいますよね。 種類が多いぶん、お値段だけ見てなんとなくカゴに入れている人も多いのでは？ でもよく…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp"]},{"id":"https://www.instagram.com/p/DgzW1wzk3tb/","url":"https://www.instagram.com/p/DgzW1wzk3tb/","date":"2026-12-11","title":"大切な人へも、自分へも。 癒やしの時間を贈るご褒美ギフト 1年の終わりに、植物の恵みと豊かな精油の香りを。 心身を解きほぐす、アルジェランの特別…","snippet":"大切な人へも、自分へも。 癒やしの時間を贈るご褒美ギフト 1年の終わりに、植物の恵みと豊かな精油の香りを。 心身を解きほぐす、アルジェランの特別なアイテムをご紹介します。 大切な方への贈り物や、ご自身へのご褒美に。 日常のケアを至福の時間へと導くラインナップです。 ・オーガニック ハンドセラムクリーム ・オーガニック モイストリップスティック ・バ…","source":"argelanofficial","platform":"instagram","sentiment":"positive","tags":["brand_argelan","all_mcc","mcc_sns","positive","theme_ingredients","theme_feedback"]},{"id":"https://topics.smt.docomo.ne.jp/article/eclat/trend/eclat-207401","url":"https://topics.smt.docomo.ne.jp/article/eclat/trend/eclat-207401","date":"2026-12-11","title":"マツキヨコスメの進化が止まらない！ 有効成分4種盛りの“全方位美容液”に夢中【50代編集者 マーヴェラス原田のウェルビー日記】","snippet":"マツキヨコスメの進化が止まらない！ 有効成分4種盛りの“全方位美容液”に夢中【50代編集者 マーヴェラス原田のウェルビー日記】 シミ・シワ・肌あれ・大人ニキビなどを1本でケア。マツキヨで買える“全方位型”美容液「ザ・レチノタイム エンハンスドセラム」は、渾身の成分と技術の粋を集めた驚異のドラコス。大人の肌の複合的なお悩みに幅広くアプローチします！ …","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients"]},{"id":"https://x.com/injesk_official/status/2131328151435550797","url":"https://x.com/injesk_official/status/2131328151435550797","date":"2026-12-11","title":"超微細化ＰＤＲＮ※1を3％配合。 ハリケアで注目のＰＤＲＮ※1 × ペプチド※2 で、 活力のあふれる、ぷるんと弾むイキイキとした肌へ。 — イ…","snippet":"超微細化ＰＤＲＮ※1を3％配合。 ハリケアで注目のＰＤＲＮ※1 × ペプチド※2 で、 活力のあふれる、ぷるんと弾むイキイキとした肌へ。 — インジェスク ＰＤ ３００００ ショット セラム 20g / ¥3,190（税込） — #自宅で肌管理 #マツモトキヨシ #ココカラファイン ※1 加水分解ＤＮＡ－Ｎａ（皮フコンディショニング成分） ※2 パ…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://prtimes.jp/main/html/rd/p/000000551.000005126.html","url":"https://prtimes.jp/main/html/rd/p/000000551.000005126.html","date":"2026-12-10","title":"@cosmeに投稿されたクチコミから、今後のトレンドの兆しを発掘するニュースレター「@cosmeのトレンドの芽」～No.46 2026年12月版～","snippet":"株式会社アイスタイル（本社:東京都港区、代表取締役社長 遠藤 宗）は、日本最大のコスメ・美容の総合サイト「@cosme」に投稿されたクチコミから、今後のトレンドの兆しを発掘するニュースレター「@cosmeのトレンドの芽」を配信いたします。 ■@cosmeのトレンドの芽とは 国内外4万以上のブランド、42万点以上ものコスメの商品データベースと、クチコ…","source":"PR TIMES","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news"]},{"id":"https://bg-mania.jp/2026/12/10704370.html","url":"https://bg-mania.jp/2026/12/10704370.html","date":"2026-12-10","title":"たった1本で複数の肌悩みをケア！マツキヨPB「ザ・レチノタイム」の\"ブランド最高峰\"美容液が1年頑張った自分へのご褒美にぴったりだった《編集部レビュー》","snippet":"2026年も気づけば残り1か月を切り、2027年まであと少しとなりました。日中もすっかり寒くなり、肌でも本格的な冬がやってきたと感じる今日この頃。 この1年を振り返ってみると、寒さ厳しく乾燥が気になった季節から始まり、花粉で肌あれにも悩まされた春。紫外線に日々立ち向かい、酷暑日もあった夏にはたくさんの汗をかいたり、秋の長雨で高湿度に悩まされたり..…","source":"東京バーゲンマニア","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_feedback"]},{"id":"https://note.com/senbiz/n/n78de59df577d","url":"https://note.com/senbiz/n/n78de59df577d","date":"2026-12-10","title":"長居させるドンキが、あえて10分で帰れる店を作った理由とは!? 新業態「ロビン・フッド」の驚きの経営戦略","snippet":"「ちょっと買い物するだけのつもりが、気づいたら1時間も経っていた！」 ドン・キホーテで、そんな経験をしたことはありませんか？ 豊富な品揃え、インパクトのある商品、思わず足を止めてしまう売り場。 何が見つかるかわからない、宝探しのような買い物体験は、ドンキの大きな魅力です。 しかし、そのドンキが、あえて短時間で買い物を終えられる店舗づくりに挑戦してい…","source":"Note","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://maquia.hpplus.jp/skincare/matome/124679/","url":"https://maquia.hpplus.jp/skincare/matome/124679/","date":"2026-12-09","title":"乾燥肌におすすめの「クレンジング(メイク落とし）」20選！ オイル・ミルク・クリームのタイプ別にご紹介","snippet":"乾燥肌の方や秋冬は乾燥が気になる…という方におすすめの「乾燥しないクレンジング」をお届け！ オイル・ミルク・クリームなどタイプ別にご紹介します。乾燥肌に合うクレンジングの選び方も解説！ ぜひ参考に。 INDEX 乾燥肌に合うクレンジングの選び方 【ベストコスメ受賞】乾燥肌におすすめのクレンジング6選 乾燥肌におすすめの「クレンジングミルク」 乾燥肌…","source":"MAQUIA ONLINE","platform":"news","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_news","theme_buzz","theme_promo","theme_feedback"]},{"id":"https://www.biteki.com/341156/","url":"https://www.biteki.com/341156/","date":"2026-12-08","title":"エイジング対策に！ベスコス受賞のケアコスメ・顔型＆パーツ別ケア方法を紹介","snippet":"エイジングケアにおすすめのスキンケア、ケア方法を紹介します。ベスコスランキング受賞からカテゴリー別おすすめ、顔型・パーツ別今からやるべき未来逆算ケアをお届けします。 EDIT： 美的.com編集部 美的.com編集部 2001年に小学館が創刊した美容専門誌『美的』の公式WEBサイト『美的.com』と、全ての公式SNSを運営しています。美容を愛し、ト…","source":"美的","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_promo"]},{"id":"https://nonno.hpplus.jp/beauty/bestcosme/425853/","url":"https://nonno.hpplus.jp/beauty/bestcosme/425853/","date":"2026-12-08","title":"ハンドケア大賞は、matsukiyo コンクレッドのハンドパック！美容液レベルのハンドケアが叶う！【2026下半期ベストコスメ】","snippet":"美容はいつだって頑張るみんなの味方。ビューティーのプロが厳選した神コスメを使えばもっと可愛さと美しさに磨きがかかって、自分らしくポジティブな毎日を過ごせるはず！ matsukiyo コンクレッドハイスキンコンディション ナイトリッチリペア ハンドパック 大学生のためのベストコスメを選ぶ目利きの審査員（五十音順） VIEW MORE ハンドケア大賞 …","source":"Non-No Web","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news"]},{"id":"https://news.yahoo.co.jp/articles/185b370a07adf894c478d368e35977e96147caae","url":"https://news.yahoo.co.jp/articles/185b370a07adf894c478d368e35977e96147caae","date":"2026-12-08","title":"やってくれたなドンキ！ シートマスクの「くり抜かれた部分」だけで商品化。1枚11円の“ちびマスク”を40代が重宝するワケ","snippet":"40代になると、顔全体の乾燥というより、目元や口元、小鼻の横など、部分的なカサつきが気になることはありませんか？ シートマスクで顔全体をケアしていても、目の下や小鼻の横など、シートがうまく届かない場所って意外とあるもの。ここもしっかりケアしたいのに……と思うことがあります。 ヴァセリンの「シートマスクパック」を発見！吸いつくように密着、肌がモチッ …","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://www.stheadline.com/food-safety/3644379/%E4%B8%BB%E5%A9%A6%E5%BF%85%E7%9D%87%E6%97%A5%E6%9C%ACLDK%E8%A9%95%E6%B8%AC14%E6%AC%BE%E8%AD%B7%E6%89%8B%E9%9C%9C-11%E6%AC%BE%E7%8D%B2A%E7%B4%9A-%E6%9C%89%E6%95%88%E4%BF%9D%E6%BF%95%E6%8A%97%E7%9A%BA%E7%BE%8E%E7%99%BD","url":"https://www.stheadline.com/food-safety/3644379/%E4%B8%BB%E5%A9%A6%E5%BF%85%E7%9D%87%E6%97%A5%E6%9C%ACLDK%E8%A9%95%E6%B8%AC14%E6%AC%BE%E8%AD%B7%E6%89%8B%E9%9C%9C-11%E6%AC%BE%E7%8D%B2A%E7%B4%9A-%E6%9C%89%E6%95%88%E4%BF%9D%E6%BF%95%E6%8A%97%E7%9A%BA%E7%BE%8E%E7%99%BD","date":"2026-12-07","title":"主婦必睇！日本《LDK》評測14款護手霜 11款獲A級 有效保濕/抗皺/美白！","snippet":"護手霜能改善手部肌膚的乾燥問題。 日本《LDK》 測試14款護手霜，其中包括「Unlabel Lab」和「hiritu」等知名品牌。經過多項嚴格對比後，最終有11款產品脫穎而出，獲得A級評價。 日本《LDK》評測14款護手霜 11款獲A級 日本權威雜誌《LDK》評測市面上14款護手霜，各項指標的說明如下： 保濕力： 結合產品特性，分別在人體皮膚和測…","source":"星島頭條","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_feedback"]},{"id":"https://note.com/polaris_cross_/n/n69e2bb6f3926","url":"https://note.com/polaris_cross_/n/n69e2bb6f3926","date":"2026-12-07","title":"ドン・キホーテのアジア進出が止まらない件｜なぜ外国人に人気なの？｜台湾・タイ・シンガポール・韓国","snippet":"都内でドン・キホーテの前を通ると、大きなスーツケースを引いた旅行者と、近辺に住んでいるだろう日本人が、同じ入口に吸い込まれていく。 片方はお土産の菓子と化粧品。 もう片方は、日用品や食品のまとめ買い。 同じ店なのに、観光地であり、日常の買い物の場所でもある。 この二つの顔が、ドン・キホーテを運営するパン・パシフィック・インターナショナルホールディン…","source":"Note","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://note.com/makotodayo_age/n/n37155d7464d5","url":"https://note.com/makotodayo_age/n/n37155d7464d5","date":"2026-12-07","title":"ADHD・ASD・鬱持ち主婦のベストバイ2026(美容編)","snippet":"美は1日にして成らず どうも、まことエクストラバガンザです 私、結構美容が好きなんですよね 先日のメガ割もしっかり参加しちゃったし、コスメ・スキンケア用品が部屋で溢れかえってたり…… そしたら こちらの記事が本当に予想以上の方に読んでいただけて……！！ 嬉しくて「じゃあ、好きな美容編も書いちゃおっかな！！」とルンルンで筆を取っております 最近の美容…","source":"Note","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp"]},{"id":"https://article.yahoo.co.jp/detail/4661d0b0481976edeba774079d2603fdefcd3582","url":"https://article.yahoo.co.jp/detail/4661d0b0481976edeba774079d2603fdefcd3582","date":"2026-12-05","title":"リカバリーウェア戦国時代に「ドン・キホーテ」は天下を取れるか 顧客の小さな不満も見逃さない「マジボイス実現委員会」の舞台裏","snippet":"リカバリーウェア市場が、戦国時代さながらの様相を呈している。機能性と価格を武器にする「ワークマン（WORKMAN）」、巨大な商品開発力と販売網を持つ「ニトリ(NITORI）」、そして独自の商法で勢力を広げる「ドン・キホーテ（Don Quijote）」。それぞれが独自の戦略を掲げ、リカバリーウェアの市場を巡る覇権争いを繰り広げている。 その戦いに、「…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://girlschannel.net/topics/6358806/1#comment13","url":"https://girlschannel.net/topics/6358806/1#comment13","date":"2026-12-04","title":"12月になったしオススメのハンドクリーム教えて欲しい | ガールズちゃんねる - Girls Channel -","snippet":"マツキヨで売ってるアルジェランのオーガニックハンドセラムクリーム アロマ好きな人おすすめ","source":"social_message_boards","platform":"social_message_boards","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_sns","theme_ingredients","theme_buzz"]},{"id":"https://topics.smt.docomo.ne.jp/article/liniere/trend/liniere-131063","url":"https://topics.smt.docomo.ne.jp/article/liniere/trend/liniere-131063","date":"2026-12-04","title":"【40代が悩む「うねり髪」におすすめのヘアケア4選】毛髪診断士＆編集部が選ぶ、うねり対策成分を含む実力派アイテム","snippet":"30代、40代、50代と年齢を重ねるにつれて気になり始める、髪のうねりやまとまりにくさ。 毎日のヘアケアでどうにかしたいけれど、種類が多くて何を選べばいいかわからない……。 そんなお悩みに寄り添うアイテムを、毛髪診断士の資格を持つ美容エディター・伊熊奈美さんと編集部が厳選してご紹介します。 「うねり髪」について教えてくれたのは 伊熊奈美さん 毛髪診…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_ingredients","theme_buzz"]},{"id":"https://note.com/kakei_funto_papa/n/nc9e95635d736","url":"https://note.com/kakei_funto_papa/n/nc9e95635d736","date":"2026-12-04","title":"薬局と楽天市場どっちが安い？日用品60品をトータルコスト（額面、ポイント、送料）で比較【楽天スーパーSALE 2026年12月編】","snippet":"※この記事にはアフィリエイトリンク（PR）を含みます。 11月のブラックフライデーでもやった、スギ薬局と楽天の値段比べ、第二弾です‼️今回は楽天スーパーSALE版です。おむつのパンパース・グーン（M・BIG）、洗剤のさらさ・アタック ラク干し、ティッシュを足して、60品で比べました。 比べ方（前提条件） スギ薬局 ：値札の税込価格から、スギポイント…","source":"Note","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://360life.shinyusha.co.jp/articles/-/56982","url":"https://360life.shinyusha.co.jp/articles/-/56982","date":"2026-12-04","title":"大人の肌も満足するプチプラ発見！ スキンケアのいいもの22選【LDK ベストバイ・オブ・ザ・イヤー2026】","snippet":"毎日のごはん作り、掃除に洗濯、自分のケア...。毎日やることがいっぱいで忙しい人のために、雑誌『LDK』は2026年も暮らしに役立つ「本当にいいもの」を探してテスト。今回はその中で選び抜いた「LDKベストバイ オブ・ザ・イヤー 2026」より、プチプラの化粧水やクレンジング、日焼け止めなどリピートしたいスキンケアアイテムのおすすめを紹介します！ 出…","source":"360LiFE (Sanrokumaru)","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://note.com/menma_424/n/n3c3e500f231e","url":"https://note.com/menma_424/n/n3c3e500f231e","date":"2026-12-03","title":"\"【完全自腹】デパコス〜プチプラ、コットン8品をガチ比較｜肌あたり・毛羽立ち・先行乳液の含みで検証しました\"","snippet":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[contains(@class,'note-common-styles__textnote-body')]/node()[self::p[last()-7]|self::p|self::ol|self::ul|self::h2|…","source":"Note","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_buzz","spike_1203"]},{"id":"https://lipscosme.com/tags/6177?page=2","url":"https://lipscosme.com/tags/6177?page=2","date":"2026-12-03","title":"#ふき取り化粧水（2ページ目）","snippet":"これひとつで角質ケアも保湿も完了しちゃうまさにいいとこ取りの拭き取り化粧水なんです！ みずみずしく肌になじんで肌がしっとりもっちり仕上がるの！ アルコールフリーなのをはじめ無香料や無着色など5つのフリー処方だからデリケートになりがちな目元や口元にも気兼ねなく毎日使えるのがうれしいポイント！ 発酵導入美容液は、初めはとろみ感のあるみずみずしい使用感か…","source":"Lipscosme","platform":"news","sentiment":"positive","tags":["brand_mkcosme","all_mcc","mcc_news","positive","theme_ingredients","spike_1203"]},{"id":"https://x.com/moi_countess/status/2128377597906329600","url":"https://x.com/moi_countess/status/2128377597906329600","date":"2026-12-03","title":"男性でも、マツキヨのアルジェランの香りはシダーウッド系があって使いやすいよ そうか？これがなくなったら試すか… 真之からほんのりシダーウッドの香…","snippet":"男性でも、マツキヨのアルジェランの香りはシダーウッド系があって使いやすいよ そうか？これがなくなったら試すか… 真之からほんのりシダーウッドの香りがするとか悪くないかも… そう言われると試したくなる…笑","source":"MOI@Annus Secundus in Schola Primaria","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_feedback"]},{"id":"https://x.com/m_iiikokoko/status/2128330533575012631","url":"https://x.com/m_iiikokoko/status/2128330533575012631","date":"2026-12-03","title":"QT @m_iiikokoko: 細毛インナードライ軟毛大優勝シャントリならリケラ、キュレル、ジアンサー、SHISEIDOサブリミックアクアイン…","snippet":"QT @m_iiikokoko: 細毛インナードライ軟毛大優勝シャントリならリケラ、キュレル、ジアンサー、SHISEIDOサブリミックアクアインテンシブ、コンクレッド🥹‼️キュレルジアンサーは花王の技術詰まりまくってるしコンクレッドは髪質改善系の補修成分ドカドカ入ってるのに2000円以下、もはや元取る気ないやろwwwww https://t.co…","source":"mee｜美容をまるっとレビュー","platform":"twitter","sentiment":"neutral","tags":["spike_1203","all_mcc","mcc_sns","theme_ingredients","theme_feedback"]},{"id":"https://x.com/kigurumi_m/status/2128430786089242950","url":"https://x.com/kigurumi_m/status/2128430786089242950","date":"2026-12-03","title":"RT @hpk_beauty: 冬って何度リップを塗ってもすぐ乾くし、皮むけで口紅もきれいに塗れない…。これからの季節に使いたいのがマツキヨPB…","snippet":"RT @hpk_beauty: 冬って何度リップを塗ってもすぐ乾くし、皮むけで口紅もきれいに塗れない…。これからの季節に使いたいのがマツキヨPBのアルジェラン。天然由来成分100％で、唇に塗った瞬間じゅわ〜ッととろけるようになじむ濃密保湿リップ。寝る前にふわっと香る精油を楽しみながら潤いケアできるのも嬉しい🥹#PR https://t.co/sP…","source":"あきにい","platform":"twitter","sentiment":"neutral","tags":["spike_1203","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://x.com/menoura_dayo/status/2128337473499804071","url":"https://x.com/menoura_dayo/status/2128337473499804071","date":"2026-12-03","title":"RT @m_iiikokoko: 細毛インナードライ軟毛大優勝シャントリならリケラ、キュレル、ジアンサー、SHISEIDOサブリミックアクアイン…","snippet":"RT @m_iiikokoko: 細毛インナードライ軟毛大優勝シャントリならリケラ、キュレル、ジアンサー、SHISEIDOサブリミックアクアインテンシブ、コンクレッド🥹‼️キュレルジアンサーは花王の技術詰まりまくってるしコンクレッドは髪質改善系の補修成分ドカドカ入ってるのに2000円以下、もはや元取る気ないやろwwwww https://t.co…","source":"2nd","platform":"twitter","sentiment":"neutral","tags":["spike_1203","all_mcc","mcc_sns","theme_ingredients","theme_feedback"]},{"id":"https://x.com/hpk_beauty/status/2128413692165517821","url":"https://x.com/hpk_beauty/status/2128413692165517821","date":"2026-12-03","title":"冬って何度リップを塗ってもすぐ乾くし、皮むけで口紅もきれいに塗れない…。これからの季節に使いたいのがマツキヨPBのアルジェラン。天然由来成分10…","snippet":"冬って何度リップを塗ってもすぐ乾くし、皮むけで口紅もきれいに塗れない…。これからの季節に使いたいのがマツキヨPBのアルジェラン。天然由来成分100％で、唇に塗った瞬間じゅわ〜ッととろけるようになじむ濃密保湿リップ。寝る前にふわっと香る精油を楽しみながら潤いケアできるのも嬉しい🥹#PR https://t.co/sPQLaI05Gn","source":"はぴこ","platform":"twitter","sentiment":"neutral","tags":["spike_1203","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://x.com/morimon_biyou/status/2128421118474387545","url":"https://x.com/morimon_biyou/status/2128421118474387545","date":"2026-12-03","title":"MQURE 水素トリートメント（マツキヨ）¥1,700 これ1回で髪の手触りがかなり変わった。パサつきや広がりが落ち着いて、毛先までつるんとまと…","snippet":"MQURE 水素トリートメント（マツキヨ）¥1,700 これ1回で髪の手触りがかなり変わった。パサつきや広がりが落ち着いて、毛先までつるんとまとまる感じ。サロン帰りみたいなツヤ感を自宅で手軽に試したい人におすすめ。 https://t.co/Smnp0KSjlm","source":"もりもんの美容録","platform":"twitter","sentiment":"neutral","tags":["spike_1203","all_mcc","mcc_sns","theme_buzz"]},{"id":"https://x.com/argelanofficial/status/2128429037685182831","url":"https://x.com/argelanofficial/status/2128429037685182831","date":"2026-12-03","title":"地方の過疎化が進み 2040年には全国の自治体の 49.8％が消滅するといわれています。 アルジェランは年間40t以上の オーガニック植物原料を…","snippet":"地方の過疎化が進み 2040年には全国の自治体の 49.8％が消滅するといわれています。 アルジェランは年間40t以上の オーガニック植物原料を使用し、 地方の産業や経済をサポート。 アルジェランだからこそできる社会貢献を。 #マツキヨ #ココカラファイン https://t.co/jPQ5rGXDd2","source":"ARGELAN／アルジェラン公式","platform":"twitter","sentiment":"neutral","tags":["spike_1203","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://x.com/mi7mi3na3mi7mi/status/2128381355285487951","url":"https://x.com/mi7mi3na3mi7mi/status/2128381355285487951","date":"2026-12-03","title":"LIPSに matsukiyo CONCRED matsukiyo コンクレッド ハイストレート メンテナンス シャンプー/トリートメント のク…","snippet":"LIPSに matsukiyo CONCRED matsukiyo コンクレッド ハイストレート メンテナンス シャンプー/トリートメント のクチコミを投稿しました https://t.co/DIGQs6BdTJ","source":"𝑀𝐼 𝑁𝐴 𝑀𝐼","platform":"twitter","sentiment":"neutral","tags":["spike_1203","all_mcc","mcc_sns"]},{"id":"https://x.com/injesk_official/status/2128429032270115305","url":"https://x.com/injesk_official/status/2128429032270115305","date":"2026-12-03","title":"新発想のピールケアセラム。 低刺激ながら角質ケアに高い効果を発揮する成分ＰＨＡ※1 を3%配合。 毛穴へのアプローチを強化するＬＨＡ※2 と、肌…","snippet":"新発想のピールケアセラム。 低刺激ながら角質ケアに高い効果を発揮する成分ＰＨＡ※1 を3%配合。 毛穴へのアプローチを強化するＬＨＡ※2 と、肌の潤いを守るプラチナ※3 も。 夜の洗顔後にお使いいただくことで、翌朝にはなめらかなツヤのある肌に。 毎晩のルーティンとして継続することで、角質バランスが整い、つるんとした健康的な肌質に導きます。 — イン…","source":"INJESK／インジェスク公式","platform":"twitter","sentiment":"positive","tags":["spike_1203","all_mcc","mcc_sns","positive","theme_ingredients","theme_feedback"]},{"id":"https://topics.smt.docomo.ne.jp/article/voce/life/voce-5283635","url":"https://topics.smt.docomo.ne.jp/article/voce/life/voce-5283635","date":"2026-12-02","title":"【40歳・田中みな実の人生ベスコス最新版】何回もリピした殿堂入り名品10選","snippet":"【40歳・田中みな実の人生ベスコス最新版】何回もリピした殿堂入り名品10選 美容界を代表するアイコン、田中みな実さんが40歳を記念してVOCE表紙を飾っていただきました！ “みな実買い”現象を何度も起こしてきた田中みな実さんの最新版「人生ベストコスメ」をご紹介！ 何回もリピした殿堂入り名品 ここにピックアップしたのは、何十個、何十年と愛用し続ける人…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_buzz"]},{"id":"https://www.asahi.com/and/pressrelease/17099144","url":"https://www.asahi.com/and/pressrelease/17099144","date":"2026-12-02","title":"ごぼうの栄養を皮ごと丸ごと、食物繊維たっぷり！「からだとくらしに、＋１（プラスワン）」から国産ごぼうを使用した「焙煎ごぼう茶 粉末スティック」12月2日（水）より順次発売","snippet":"～国産ごぼうの風味を楽しめる便利な粉末スティックタイプ、数量限定のお試し12本入りも展開～ 株式会社ツルハホールディングス（本社：北海道札幌市、代表取締役社長：鶴羽 順、以下「ツルハHD」）のプライベートブランド「からだとくらしに、＋１（プラスワン）」（以下「プラスワン」）から、食物繊維たっぷりの粉末タイプのごぼう茶「焙煎ごぼう茶 粉末スティック」…","source":"朝日新聞","platform":"news","sentiment":"neutral","tags":["comp_tsuruha","all_comp"]},{"id":"https://news.livedoor.com/pr_article/detail/32958492/","url":"https://news.livedoor.com/pr_article/detail/32958492/","date":"2026-12-02","title":"\"ごぼうの栄養を皮ごと丸ごと、食物繊維たっぷり！「からだとくらしに、＋１（プラスワン）」から国産ごぼうを使用した「焙煎ごぼう茶 粉末スティック」12月2日（水）より順次発売\"","snippet":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"if (//*[@class=\\\"articleBody\\\"]) then (//*[@class=\\\"articleBody\\\"]|//header//span[contains(@class,'topicsImgVender')]) e…","source":"ライブドアニュース","platform":"news","sentiment":"neutral","tags":["comp_tsuruha","all_comp"]},{"id":"https://trilltrill.jp/articles/5160228","url":"https://trilltrill.jp/articles/5160228","date":"2026-11-28","title":"2位『ウエルシア薬局』3位『スギ薬局』【保湿ケア用品が充実しているドラッグストア】300名が選ぶ1位に「種類が豊富」「PBが良い」","snippet":"出典元：photoAC（※画像はイメージです） 空気が乾燥する今のシーズンを中心に、顔やボディの保湿ケア用品を選ぶ機会が増える「ドラッグストア」。そこで今回は「保湿ケア用品が充実しているドラッグストア」について、全国の10代〜70代の男女300名にアンケートを実施しました！気になる1位にはどんな魅力があるのか、リアルなコメントとともにランキング形式…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_promo","theme_feedback","brand_wmaaa","comp_sugi","comp_welcia"]},{"id":"https://maquia.hpplus.jp/catalog/bestcosme/124283/","url":"https://maquia.hpplus.jp/catalog/bestcosme/124283/","date":"2026-11-28","title":"【シャンプー＆コンディショナー最新ランキング】美容のプロが認める！ 人気ヘアケア5選","snippet":"MAQUIAベストコスメ2026下半期から、「シャンプー&コンディショナー部門」の結果をお届けします。1位に輝いたのは、秋冬の髪悩みにアプローチできる、ジアンサー「シーズナルケア AW スーパーラメラシャンプー&EXトリートメント ペア」です！ MAQUIAベストコスメ2026下半期 シャンプー&コンディショナー部門 1位 ジアンサー シーズナルケ…","source":"MAQUIA ONLINE","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_buzz"]},{"id":"https://360life.shinyusha.co.jp/articles/-/56532","url":"https://360life.shinyusha.co.jp/articles/-/56532","date":"2026-11-28","title":"【まさに王者】実力派スキンケアが目白押し！今年勝ち抜いたアイテムを一挙公開【LDKベスコス2026】","snippet":"2026年ベストコスメがついに決定！ テストしたアイテムはなんと4309個にものぼりました。膨大なアイテムのなかから選ばれたベストコスメはどれも雑誌『LDK the Beauty』が本気で選んだ優秀なものばかり！ 今回はスキンケア編から、保湿ケアアイテムのベスコスをご紹介します！ 出典：本記事は、雑誌『LDK the Beauty』（晋遊舎刊）編集…","source":"360LiFE (Sanrokumaru)","platform":"news","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_news","theme_ingredients","theme_buzz"]},{"id":"https://360life.shinyusha.co.jp/articles/-/56745","url":"https://360life.shinyusha.co.jp/articles/-/56745","date":"2026-11-27","title":"【2026年】ブラウンの色つきリップクリームのおすすめランキング9選。ドラッグストアなどで買える人気商品をLDKが比較","snippet":"大人っぽく落ち着いた印象を演出できるブラウン系の色つきリップ。唇に彩りをプラスしながら、保湿ケアもできるのが魅力です。でも、色味や発色、塗り心地は製品によってさまざま。そこで今回は、『LDK the Beauty』がプロと一緒に人気商品を徹底検証！ 大人の唇にぴったりの１本を探しました。 出典：本記事は、雑誌『LDK the Beauty』（晋遊舎…","source":"360LiFE (Sanrokumaru)","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_promo"]},{"id":"https://note.com/kishiboka/n/na99569eef68b","url":"https://note.com/kishiboka/n/na99569eef68b","date":"2026-11-27","title":"スパチュラは割り箸｜肌よりも、心が荒れやすい人のスキンケア","snippet":"できれば、物を持ちたくない 掃除機、炊飯器、テレビ、エアロバイク。いままで手放してきたものだ。 私は、ミニマリストに憧れている。 荷物はとにかく少なくしたいと常々思っていて、隙あらば物を捨てている。 捨てすぎて、必要な時にそのものがなくて困ったこともある（セーターとか） 引っ越し業者の方に「荷物が少ないですね」とコメントされた時は言いようもなく嬉し…","source":"Note","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news","brand_mkcosme"]},{"id":"https://mdpr.jp/other/detail/4884154","url":"https://mdpr.jp/other/detail/4884154","date":"2026-11-27","title":"\"乾燥・カサつきを全身ケアしたい！ コスメオタクが選ぶ冬のこだわりボディ＆パーツケア17選\"","snippet":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[contains(@class,'pg-articleDetail__body')]/*[not(matches(@class, 'moki-button__wrapper'))]//text() | //p[@class='p…","source":"モデルプレス","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news","theme_feedback","brand_concred"]},{"id":"https://woman.excite.co.jp/article/beauty/rid_Escala_mw9191328/","url":"https://woman.excite.co.jp/article/beauty/rid_Escala_mw9191328/","date":"2026-11-27","title":"乾燥・カサつきを全身ケアしたい！ コスメオタクが選ぶ冬のこだわりボディ＆パーツケア17選","snippet":"今回のテーマ 乾燥の季節到来。冬のボディ＆パーツケアをどうする？ 気温や湿度が下がり、全身の乾燥やカサつきが本格化する冬。体のゴワつきや手元・唇の乾燥など、顔以外のパーツもいつも以上に丁寧にケアしたくなりますよね。 今回のトークテーマは「冬のボディ＆パーツケアアイテム」。よしかわとにしきおりが、部位ごとに注目の新作アイテムをセレクト。それぞれの使用…","source":"Excite エキサイト","platform":"news","sentiment":"positive","tags":["brand_wmaaa","all_mcc","mcc_news","positive","theme_feedback","brand_concred"]},{"id":"https://bsky.app/profile/sgmwbskz.bsky.social/post/3n3a5jktb3k2b","url":"https://bsky.app/profile/sgmwbskz.bsky.social/post/3n3a5jktb3k2b","date":"2026-11-27","title":"アルジェランのハンドクリームは3種ともめっちゃいい香りでヌルつきも少ないからこまめに塗れてオススメだぜ！パッケージは本当に不便だけどなぁ！","snippet":"アルジェランのハンドクリームは3種ともめっちゃいい香りでヌルつきも少ないからこまめに塗れてオススメだぜ！パッケージは本当に不便だけどなぁ！","source":"瑳神わびすけ（雑記）","platform":"bluesky","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_feedback"]},{"id":"https://note.com/hanako_clajouet/n/n546a1af2335a","url":"https://note.com/hanako_clajouet/n/n546a1af2335a","date":"2026-11-25","title":"【Qoo10メガ割】私のスキンケアレシピ","snippet":"大変お久しぶりです😞 ネタが無い！！のではなこさんがいつも使ってるスキンケア商品紹介でもしようと思います(誰得) ●私の肌質 ・敏感肌×混合肌(脂性肌寄り) ・インナードライ ・薄肌 ・ニキビ肌 ・開き毛穴×メラニン毛穴 ・メイク時の皮脂テカリが気になる ・ベタベタ系のスキンケアは苦手(ニキビとテカリになる) ・グリセリンはなるべく避けたい(ニキ…","source":"Note","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news","theme_feedback"]},{"id":"https://trilltrill.jp/articles/5211063","url":"https://trilltrill.jp/articles/5211063","date":"2026-11-25","title":"【冬のおやすみ前ケア】のど砂漠を回避！就寝マスク＆本格インナーケア3選","snippet":"オトナミューズ ウェブ 空気が一段と冷たく澄み、本格的に乾燥が気になる季節。夜のスキンケアでは、化粧水やクリームを重ねて肌を丁寧に労わっていても、意外と見落としがちなのが『のどの乾燥ケア』。朝起きた瞬間、のどがカラカラに乾いてイガイガする、声が出しにくい……そんな“のど砂漠”状態は、一日のスタートを重たくするだけでなく、ゆらぎやすい冬のコンディショ…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_feedback"]},{"id":"https://topics.smt.docomo.ne.jp/article/osharetecho/trend/osharetecho-113297","url":"https://topics.smt.docomo.ne.jp/article/osharetecho/trend/osharetecho-113297","date":"2026-11-24","title":"翌朝感動！ 50代のゆらぎ肌と疲れを一晩で立て直す「寝ながらケア」10選","snippet":"この時季は朝晩の寒暖差や乾燥で肌はゆらぎやすくなります。 立て直すなら、じっくりと時間をかけられる夜のケアに注力を。眠る前のひと手間で、翌朝の肌が変わります！ 教えてくれたのは・・・ 美容ジャーナリスト 小田ユイコ さん 多くの雑誌やwebメディアで、美容・健康についての記事を執筆するほか、コメンテイターなど多方面でも第一線で活躍中。 https:…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_feedback","spike_1124"]},{"id":"https://topics.smt.docomo.ne.jp/article/otonamuse/trend/otonamuse-otonamuse-jp-guid-278714","url":"https://topics.smt.docomo.ne.jp/article/otonamuse/trend/otonamuse-otonamuse-jp-guid-278714","date":"2026-11-24","title":"【冬のおやすみ前ケア】のど砂漠を回避！就寝マスク＆本格インナーケア3選","snippet":"【冬のおやすみ前ケア】のど砂漠を回避！就寝マスク＆本格インナーケア3選 空気が一段と冷たく澄み、本格的に乾燥が気になる季節。夜のスキンケアでは、化粧水やクリームを重ねて肌を丁寧に労わっていても、意外と見落としがちなのが『のどの乾燥ケア』。朝起きた瞬間、のどがカラカラに乾いてイガイガする、声が出しにくい……そんな“のど砂漠”状態は、一日のスタートを重…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["spike_1124","all_mcc","mcc_news","theme_feedback"]},{"id":"https://www.instagram.com/reel/DgHu8Plh-54/","url":"https://www.instagram.com/reel/DgHu8Plh-54/","date":"2026-11-24","title":"お気に入りのコスメをビジューデコでカスタムしちゃお🥺🩷 毎日のスキンケア気分が上がる、ボトルのビジューデコをご紹介💎✨ シールを詰めすぎず…","snippet":"お気に入りのコスメをビジューデコでカスタムしちゃお🥺🩷 毎日のスキンケア気分が上がる、ボトルのビジューデコをご紹介💎✨ シールを詰めすぎず、余白を残してバランスよく貼るのが可愛く仕上げるコツです◎ 【ご紹介アイテム】 💎matsukiyo ウィズメソッドトリートメントセラム 60ml/1,628円（税込） うるおい感のある使い心地*1が魅力…","source":"matsukiyo_official","platform":"instagram","sentiment":"neutral","tags":["spike_1124","all_mcc","mcc_sns"]},{"id":"https://x.com/3puapua3/status/2124992007643025772","url":"https://x.com/3puapua3/status/2124992007643025772","date":"2026-11-24","title":"RT @massneko626: 当選報告✉️🐈‍⬛⸒⸒⸒⸒🐾 ARGELAN／アルジェラン様(@argelanofficial )のIns…","snippet":"RT @massneko626: 当選報告✉️🐈‍⬛⸒⸒⸒⸒🐾 ARGELAN／アルジェラン様(@argelanofficial )のInstagramキャンペーンにて、カラーリップスティック〈チェリーレッド〉をいただきました💄🌿 100％天然由来で、じんわり血色感とツヤを仕込めるのが魅力的✨ 普段使いにたくさん活躍させていただきます💕 …","source":"ぴゅあ💞💫","platform":"twitter","sentiment":"positive","tags":["spike_1124","all_mcc","mcc_sns","positive","theme_promo"]},{"id":"https://x.com/natsumeg65/status/2125082402829836580","url":"https://x.com/natsumeg65/status/2125082402829836580","date":"2026-11-24","title":"RT @park__make: matsukiyo CONCREDのハイメンテナンスヘアマスク使い切り！ 重め好きの剛毛ストレートの私は好きだっ…","snippet":"RT @park__make: matsukiyo CONCREDのハイメンテナンスヘアマスク使い切り！ 重め好きの剛毛ストレートの私は好きだった🤍 香りもあんまり癖がなくて、他のヘアケアと合わせやすい所も良かった！ (過去LIPSプレゼントで頂きました) https://t.co/Am5EBN6M32","source":"なつめぐ","platform":"twitter","sentiment":"positive","tags":["spike_1124","all_mcc","mcc_sns","positive","theme_feedback"]},{"id":"https://x.com/morimon_biyou/status/2125153320130257263","url":"https://x.com/morimon_biyou/status/2125153320130257263","date":"2026-11-24","title":"matsukiyo ポリュバリア ボディミルク ブライトニング 1,298円（税込） グルタチオン配合で、乾燥しがちな肌にうるおいをプラス。ナイ…","snippet":"matsukiyo ポリュバリア ボディミルク ブライトニング 1,298円（税込） グルタチオン配合で、乾燥しがちな肌にうるおいをプラス。ナイアシンアミドや5種のセラミドなどの保湿成分も配合されていて、しっとりするのにベタつきにくい。お風呂上がりの全身保湿におすすめ https://t.co/uAMerrZA9L","source":"もりもんの美容録","platform":"twitter","sentiment":"neutral","tags":["spike_1124","all_mcc","mcc_sns","theme_ingredients","theme_buzz","theme_feedback"]},{"id":"https://x.com/argelanofficial/status/2125167552867582432","url":"https://x.com/argelanofficial/status/2125167552867582432","date":"2026-11-24","title":"レモンの清々しさ。 ユーカリとパチョリの奥行き。 ヒノキとシダーウッドの余韻。 \"精油100％調香\"の アルジェランらしいオーガニック ハンドソ…","snippet":"レモンの清々しさ。 ユーカリとパチョリの奥行き。 ヒノキとシダーウッドの余韻。 \"精油100％調香\"の アルジェランらしいオーガニック ハンドソープ。 全3種類の香りから選べるオーガニック ボディソープも発売中。 #マツモトキヨシ #ココカラファイン https://t.co/yaRKcNsSHa","source":"ARGELAN／アルジェラン公式","platform":"twitter","sentiment":"neutral","tags":["spike_1124","all_mcc","mcc_sns","theme_ingredients","theme_promo","theme_feedback"]},{"id":"https://x.com/park__make/status/2125011090698543583","url":"https://x.com/park__make/status/2125011090698543583","date":"2026-11-24","title":"matsukiyo CONCREDのハイメンテナンスヘアマスク使い切り！ 重め好きの剛毛ストレートの私は好きだった🤍 香りもあんまり癖がなくて…","snippet":"matsukiyo CONCREDのハイメンテナンスヘアマスク使い切り！ 重め好きの剛毛ストレートの私は好きだった🤍 香りもあんまり癖がなくて、他のヘアケアと合わせやすい所も良かった！ (過去LIPSプレゼントで頂きました) https://t.co/Am5EBN6M32","source":"ぱーく｜新作コスメ検証","platform":"twitter","sentiment":"positive","tags":["spike_1124","all_mcc","mcc_sns","positive","theme_feedback"]},{"id":"https://x.com/rain8train/status/2125136642881331626","url":"https://x.com/rain8train/status/2125136642881331626","date":"2026-11-24","title":"CL遠征時にシャンプートリートメント持ってくの忘れたから、マツキヨで「CONCRED ハイダメージメンテナンス」 のお試しサイズを買ったんだけど…","snippet":"CL遠征時にシャンプートリートメント持ってくの忘れたから、マツキヨで「CONCRED ハイダメージメンテナンス」 のお試しサイズを買ったんだけど これガチですごいサラサラ https://t.co/5Th6KJgCiw","source":"🌸やまぽん/えいとれいん。","platform":"twitter","sentiment":"positive","tags":["spike_1124","all_mcc","mcc_sns","positive"]},{"id":"https://x.com/rain8train/status/2125137088299544952","url":"https://x.com/rain8train/status/2125137088299544952","date":"2026-11-24","title":"CL遠征時にシャンプートリートメント持ってくの忘れたから、マツキヨで「CONCRED ハイダメージメンテナンス」 のお試しサイズを買ったんだけど…","snippet":"CL遠征時にシャンプートリートメント持ってくの忘れたから、マツキヨで「CONCRED ハイダメージメンテナンス」 のお試しサイズを買ったんだけど これガチですごいサラサラ。感動した https://t.co/STJSb8sYm9","source":"🌸やまぽん/えいとれいん。","platform":"twitter","sentiment":"positive","tags":["spike_1124","all_mcc","mcc_sns","positive"]},{"id":"https://www.wwdjapan.com/articles/2541136","url":"https://www.wwdjapan.com/articles/2541136","date":"2026-11-23","title":"求めるのは香りか？機能性か？「SK-II」「タカミ」「プラダ」「無印良品」など2026年発売のハンドクリーム＆セラムまとめ","snippet":"乾燥対策としてだけでなく、フレグランスやエイジングケアの一環として取り入れられるアイテムが増加しているハンドクリーム＆セラム。2026年も「 プラダ ビューティ（PRADA BEAUTY） 」、「 ジョンマスターオーガニック（JOHN MASTERS ORGANICS） 」、「 リファ（REFA） 」、「無印良品」などから香りを軸に据えた新作が続々…","source":"WWD JAPAN","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_ingredients","theme_promo","theme_feedback"]},{"id":"https://note.com/merry_jacana7620/n/n8c1e3f6d6752","url":"https://note.com/merry_jacana7620/n/n8c1e3f6d6752","date":"2026-11-22","title":"【ポイント大国ニッポン】dポイントの負担者からキャッシュレス推進の４つの裏の狙い、デジタル通貨戦略の中国とアメリカの違いまで","snippet":"Photo by daraoku Gemini に聞きました。 AI は不正確な情報を表示することがあるため、生成された回答を再確認するようにしてください dカード ポイント還元率 dカードの通常決済のポイント還元率は 1.0%（100円税込ごとに1ポイント） ですが、 2027年1月利用分から0.5%（200円税込ごとに1ポイント） へ引き下げら…","source":"Note","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp"]},{"id":"https://news.yahoo.co.jp/articles/b8b6753b30cca2e85b8e8fe444d7164d1e1b8ce1","url":"https://news.yahoo.co.jp/articles/b8b6753b30cca2e85b8e8fe444d7164d1e1b8ce1","date":"2026-11-21","title":"大人の髪のうねり、どうにかしたい！自宅でサロン級仕上げ【インバスヘアケア賞】2026年下半期ベストコスメTOP3｜美ST","snippet":"『美ST』1月号では2026年下半期のベストコスメ、SST「シミ・シワ・たるみベストコスメ」から今回は「インバスヘアケア賞」TOP3を発表。自宅でサロン帰りのような仕上がりを目指せる高機能なヘアケアアイテムがランクイン。大人世代の美容悩みを熟知した審査員62名が、プロの視点で厳選したインバスヘアケアTOP3をご紹介します！ 【第1位】ヘアセオリーラ…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news"]},{"id":"https://x.com/Popo808330997/status/2124087456782053490","url":"https://x.com/Popo808330997/status/2124087456782053490","date":"2026-11-21","title":"#美的祭2026 美的祭とても治安よく、どのブースも丁寧でたくさんお話聞くことができました✨️ お土産も重くてびっくり😳 プレミアで5分先に会…","snippet":"#美的祭2026 美的祭とても治安よく、どのブースも丁寧でたくさんお話聞くことができました✨️ お土産も重くてびっくり😳 プレミアで5分先に会場に入れたけど、4ブース回れませんでした！ 14:00〜行った順↓ ①SOFINA Primavista タッチアップは整理券で4番目14:30の回！目の下からメイク落としてスキンケア、下地、ファンデ、お粉…","source":"ポム🐣","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative"]},{"id":"https://maquia.hpplus.jp/catalog/bestcosme/124089/","url":"https://maquia.hpplus.jp/catalog/bestcosme/124089/","date":"2026-11-20","title":"【MAQUIAベストコスメ2026下半期】全42部門のランキングを一挙ご紹介！","snippet":"美賢者86名が選んだ「MAQUIAベストコスメ2026下半期」ランキングを一覧で紹介。外見を装うだけでなく、私たちの心まで昂らせるコスメが続々登場した今期。 美容を新フェーズに導く、最新コスメのすべてがここに集結！ メイクアップからスキンケア、ヘアケア、ボディケア、インナーケアまで全部門のランキング、要チェックです。 INDEX ベスト・オブ・ベス…","source":"MAQUIA ONLINE","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_buzz","spike_1120"]},{"id":"https://maquia.hpplus.jp/skincare/matome/124005/","url":"https://maquia.hpplus.jp/skincare/matome/124005/","date":"2026-11-20","title":"【リップマスク・唇パックおすすめ18選】寝る前やメイク前の徹底保湿で、しっとりぷるぷるな唇に！","snippet":"乾燥による荒れ・皮むけや縦ジワやが気になる唇には「リップマスク・唇パック」を使った集中保湿ケアがおすすめ！ 今回は、ラネージュなど定番人気のアイテムから美容マニアの推しアイテムまで、いま注目のリップマスク・唇パックを一挙ご紹介します。 INDEX 【夜用】おすすめのリップマスク・唇パック6選 【夜＆日中のケアに】おすすめのリップマスク・唇パック7選…","source":"MAQUIA ONLINE","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_feedback","spike_1120"]},{"id":"https://www.oricon.co.jp/pressrelease/3095941/","url":"https://www.oricon.co.jp/pressrelease/3095941/","date":"2026-11-20","title":"【ベストコスメ発表】4309アイテムのガチテストから選抜！ 2026年イチオシのコスメで今年最高のキレイを叶える!!【LDK the Beauty 2027年1月号】","snippet":"本音のコスメ批評誌『LDK the Beauty』1月号（11月20日発売） 1月号は「ベストコスメ2026」を総力特集！ 徹底テストで選抜した、本気で推せるコスメだけを集めました。他にも「理想の洗顔料ありました！」や「うるもち肌が叶うベージュ系下地」など、今知りたい美容情報をたっぷりとご紹介します。 【特集の一部をご紹介】 1年間のガチテストで見…","source":"オリコン  -  ORICON NEWS","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_buzz","theme_promo","spike_1120"]},{"id":"https://www.wwdjapan.com/articles/2553249","url":"https://www.wwdjapan.com/articles/2553249","date":"2026-11-20","title":"「ジョンマスター買収は序章」マツキヨココカラが描く、ドラッグストアの枠を超えたビューティ戦略","snippet":"PROFILE: 松田崇（まつだ・たかし）／マツキヨココカラ＆カンパニー取締役 グループ営業企画統括副統括、AppBrew社長、ジョンマスターオーガニックグループ取締役会長 PROFILE: 1972年11月9日生まれ。96年4月にマツモトキヨシ入社。営業企画部門などを歴任し、オンラインビジネスにも携わる。2022年6月にマツキヨココカラ＆カンパニ…","source":"WWD JAPAN","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_promo","spike_1120"]},{"id":"https://bg-mania.jp/2026/11/20704123.html","url":"https://bg-mania.jp/2026/11/20704123.html","date":"2026-11-20","title":"ベタつかずにうるおう。マツキヨPB「ナレッジ」の新作ハンドクリーム＆リップは女性が使っても優秀だった！《編集部レポ》","snippet":"すっかり朝晩の冷え込みが厳しくなり、日中も空気がひんやりと感じる日も増えてきました。 冬になると、 やっぱり気になるのは\"乾燥\" 。唇や手肌などのカサつきに悩まされて、ケアする頻度が増えますよね。 でも気になるのは、ケアしたあとのベタつき。 リップクリームを塗ると、顔周りの髪の毛が唇にくっついてしまうことも......。また、ハンドクリームを塗った…","source":"東京バーゲンマニア","platform":"news","sentiment":"neutral","tags":["spike_1120","all_mcc","mcc_news","theme_feedback"]},{"id":"https://x.com/sachi12617/status/2123611252996104437","url":"https://x.com/sachi12617/status/2123611252996104437","date":"2026-11-20","title":"RT @b8y9cYXvF238566: 【#PR】 ウィズ メソッド トリプルA（@WMAAA_official ）様のプレキャンに当選してこ…","snippet":"RT @b8y9cYXvF238566: 【#PR】 ウィズ メソッド トリプルA（@WMAAA_official ）様のプレキャンに当選してこちらを頂きました✨ ☑️matsukiyo ウィズ メソッド トリプルA モイストインテンシブEX リップリペアバーム ☑️matsukiyo ウィズ メソッド トリプルA モイストインテンシブEX エンリ…","source":"さち🌻","platform":"twitter","sentiment":"neutral","tags":["spike_1120","all_mcc","mcc_sns","theme_promo"]},{"id":"https://genicpress.com/2363769/","url":"https://genicpress.com/2363769/","date":"2026-11-20","title":"ベストコスメ2026総力特集！fweeグロスやディオールなど本気で推せるガチテストコスメ15選","snippet":"1月号は「ベストコスメ2026」を総力特集！ 徹底テストで選抜した、本気で推せるコスメだけを集めました。他にも「理想の洗顔料ありました！」や「うるもち肌が叶うベージュ系下地」など、今知りたい美容情報をたっぷりとご紹介します。 【特集の一部をご紹介】 1年間のガチテストで見つけた本気で推せるコスメが大集合！ 総力特集／ベストコスメ2026 今年もベス…","source":"GENIC PRESS(ジェニックプレス)","platform":"news","sentiment":"neutral","tags":["spike_1120","all_mcc","mcc_news"]},{"id":"https://www.instagram.com/p/Df9LewajCKP/","url":"https://www.instagram.com/p/Df9LewajCKP/","date":"2026-11-20","title":"１日頑張った自分へのご褒美に！ とろ〜り温感×贅沢ビタミンケアを取り入れた ナイトルーティンをはじめてみませんか？🛁 🍋 matsukiyo…","snippet":"１日頑張った自分へのご褒美に！ とろ〜り温感×贅沢ビタミンケアを取り入れた ナイトルーティンをはじめてみませんか？🛁 🍋 matsukiyo 超高圧ビタミンC ホットクレンジングジェル 250g 1,408円（税込） ┈┈┈┈┈┈┈┈┈┈┈┈ とろりとしたテクスチャーで 顔に伸ばすとじんわり温かく、 毛穴汚れやメイクになじみやすくて 心地よくオ…","source":"matsukiyococokara","platform":"instagram","sentiment":"neutral","tags":["spike_1120","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://www.instagram.com/p/Df9SMzymclh/","url":"https://www.instagram.com/p/Df9SMzymclh/","date":"2026-11-20","title":"乾燥が深まるこれからの季節。 手元や口元の保湿ケアを見直してみませんか？ 100%精油の香りに心ほぐれる「ハンドセラムクリーム」と、 とろけるよ…","snippet":"乾燥が深まるこれからの季節。 手元や口元の保湿ケアを見直してみませんか？ 100%精油の香りに心ほぐれる「ハンドセラムクリーム」と、 とろけるようになじんで密着する「モイストリップ」。 植物の恵みがたっぷりと詰まった保湿ヴェールで、 乾燥しやすい手肌や唇をしっかり守り、ふっくらなめらかに保ちます。 持ち歩きにも便利なサイズ感で、 ちょっとしたギフト…","source":"argelanofficial","platform":"instagram","sentiment":"positive","tags":["spike_1120","all_mcc","mcc_sns","positive","theme_ingredients","theme_feedback"]},{"id":"https://x.com/WMAAA_official/status/2123612297541337545","url":"https://x.com/WMAAA_official/status/2123612297541337545","date":"2026-11-20","title":"＼唇から、冬の気配。💋❄️／ 「あれ、なんだか唇がカサカサ…？」 朝晩の空気がひんやりしてきて、唇の変化からひと足先に冬の訪れを感じることも。…","snippet":"＼唇から、冬の気配。💋❄️／ 「あれ、なんだか唇がカサカサ…？」 朝晩の空気がひんやりしてきて、唇の変化からひと足先に冬の訪れを感じることも。 そんな季節に取り入れたいのが、W/M AAAの「モイストインテンシブEX リップリペアバーム」💜 リポソーム型セラミド※1とコラーゲンコンプレックス※2を配合した、とろけるようなうるおいバームが唇にピタ…","source":"W/MAAA／ウィズメソッドトリプルA公式","platform":"twitter","sentiment":"neutral","tags":["spike_1120","all_mcc","mcc_sns","theme_ingredients"]},{"id":"https://trilltrill.jp/articles/5160508","url":"https://trilltrill.jp/articles/5160508","date":"2026-11-20","title":"2位『ウエルシア』3位『コスモス』【品揃えが豊富だと思うドラッグストア】300名が選ぶ1位に「助かる」「幅広く揃えてくれている」","snippet":"出典元：photoAC（※画像はイメージです） 風邪薬や衛生用品などの医薬品から、スキンケア・コスメ、日用消耗品、さらには冷凍食品や飲料・お菓子まで、生活必需品を幅広く取り扱う「ドラッグストア」。近年は食品スーパー並みに食料品コーナーを拡充する店舗も増えており、一か所で日常の買い物をまとめて済ませられる利便性が重視されています。 今回は全国の10代…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp"]},{"id":"https://x.com/matsucoco_co/status/2123325875240448322","url":"https://x.com/matsucoco_co/status/2123325875240448322","date":"2026-11-19","title":"今回ご紹介した商品はこちら👇 ▼matsukiyo ウィズメソッド トリートメントセラム ６０ｍｌ https://t.co/vvQwnETq…","snippet":"今回ご紹介した商品はこちら👇 ▼matsukiyo ウィズメソッド トリートメントセラム ６０ｍｌ https://t.co/vvQwnETqNB ▼matsukiyo ウィズメソッド アクティブクレンズ CLオイル（150ml） https://t.co/m848kLSvUH ▼matsukiyo ウィズメソッド モイストインテンシブ ブースト…","source":"マツキヨココカラ","platform":"twitter","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_sns"]},{"id":"https://news.yahoo.co.jp/articles/b99242aa7d60b979107885b19225aac17b6a8cb4","url":"https://news.yahoo.co.jp/articles/b99242aa7d60b979107885b19225aac17b6a8cb4","date":"2026-11-19","title":"【マツキヨココカラ夜間美容5選】寝ているあいだに美を磨く！秋の夜長に試したいマツキヨココカラPB","snippet":"美容にも健康にも、睡眠はとても大切。 睡眠への意識は高まり、「眠りの質を良くする」「寝ている時にアプローチする」アイテムが続々と登場し、わたし達の選択肢はかなり広がっています。 秋の夜長に試したい!マツキヨココカラプライベートブランドで夜間美容アイテム5選 せっかくなら、寝ている時間も、美容時間として有効活用したい! そこで、秋の夜長を活用してキレ…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","brand_concred"]},{"id":"https://note.com/tender_plover900/n/n0205902f71db","url":"https://note.com/tender_plover900/n/n0205902f71db","date":"2026-11-18","title":"ChatGPTと一緒に毛穴ケアを始めてみる。現在のスキンケアと肌の記録！！","snippet":"もう何年も前から鏡を見るたびに気になることがあります。 それは、頬の毛穴と鼻の毛穴と皮脂。 特に頬の毛穴は、ファンデーションを塗っても隠れるどころか、かえって目立ってしまうことも。 鼻は朝きれいにメイクをしても、2〜3時間後にはテカリが気になります。 これまでにもいろいろなスキンケアを試してきましたが、正直なところ、目に見えるほどの変化を感じたこと…","source":"Note","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news"]},{"id":"https://x.com/matsucoco_co/status/2122978313492914648","url":"https://x.com/matsucoco_co/status/2122978313492914648","date":"2026-11-18","title":"＼ 独自技術で角層すみずみへ ／ 『ザ・レチノタイム エンハンスドセラム』新登場👀 うるおいを効率よく届ける「RTダイレクト技術」採用！ 4つ…","snippet":"＼ 独自技術で角層すみずみへ ／ 『ザ・レチノタイム エンハンスドセラム』新登場👀 うるおいを効率よく届ける「RTダイレクト技術」採用！ 4つの有効成分が美白*・シワ改善・肌あれ防止を1本でケア✨ マツキヨココカラでGET🛒 * メラニンの生成を抑え、シミ・そばかすを防ぐ ※医薬部外品 https://t.co/3wkPdEdrcC","source":"マツキヨココカラ","platform":"twitter","sentiment":"positive","tags":["brand_retino","all_mcc","mcc_sns","positive","theme_ingredients","theme_feedback"]},{"id":"https://trilltrill.jp/articles/5193573","url":"https://trilltrill.jp/articles/5193573","date":"2026-11-17","title":"大人の髪のうねり、どうにかしたい！自宅でサロン級仕上げ【インバスヘアケア賞】2026年下半期ベストコスメTOP3","snippet":"『美ST』1月号では2026年下半期のベストコスメ、SST「シミ・シワ・たるみベストコスメ」から今回は「インバスヘアケア賞」TOP3を発表。自宅でサロン帰りのような仕上がりを目指せる高機能なヘアケアアイテムがランクイン。大人世代の美容悩みを熟知した審査員62名が、プロの視点で厳選したインバスヘアケアTOP3をご紹介します！ 【第1位】ヘアセオリーラ…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news"]},{"id":"https://www.biteki.com/3090506/","url":"https://www.biteki.com/3090506/","date":"2026-11-17","title":"40代向け【ドラッグストアコスメ】おすすめ30選！美容プロのリピ買い＆推し名品","snippet":"お値ごろで買いに行きやすい「ドラッグストアコスメ」。こちらの記事では、40代以降の大人向け美容専門誌『美的GRAND』2026年秋号に掲載された「美容の目利きが使い続ける愛しのドラッグストアコスメ」をスキンケア、ベースメイク、ポイントメイク、ヘアケアにわけてお届けします。人気ヘア＆メイクが推す大人のメイク悩みに刺さるドラコス神アイテムもチェック♪ …","source":"美的","platform":"news","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_news","theme_buzz","theme_promo"]},{"id":"https://suginami.goguynet.jp/2026/11/17/sugi-drugstore-ogikubo/","url":"https://suginami.goguynet.jp/2026/11/17/sugi-drugstore-ogikubo/","date":"2026-11-17","title":"【杉並区】荻窪エリアに初出店♪「スギ薬局 荻窪八幡通店」が12月上旬オープン予定であることがわかりました！","snippet":"荻窪駅から歩いて5分ほど、青梅街道沿いにある天沼八幡通りの入口に位置する「荻窪SYビル」。 この建物の1階に「スギ薬局 新店OPEN予定 薬剤師・医療事務・店舗スタッフ募集」と書かれた貼り紙が掲示されていました。 調べをすすめると、 求人情報 から2026年12月上旬ごろに「スギ薬局 荻窪八幡通店」がオープン予定であることがわかりました！以前、この…","source":"地域ニュースサイト号外NET","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://note.com/stannum_g/n/nfc1f46b4d124","url":"https://note.com/stannum_g/n/nfc1f46b4d124","date":"2026-11-17","title":"韓国コスメ市場の進化 - ブランドからエコシステムへ","snippet":"Photo by sz675136q 韓国コスメの輸出は過去最高、世界2位に 韓国コスメの勢いが止まりません。2025年の韓国の化粧品輸出額は 114億ドル （前年比+11.8%）で、過去最高を更新しました。これで韓国は 米国を抜いて、フランスに次ぐ世界2位 の化粧品輸出国になっています。 売れる先も変わってきました。以前は中国頼みと言われていまし…","source":"Note","platform":"news","sentiment":"neutral","tags":["comp_donki","all_comp"]},{"id":"https://www.biteki.com/296324/","url":"https://www.biteki.com/296324/","date":"2026-11-16","title":"口コミ人気のシャンプー13選！ベスコスランキング受賞から厳選","snippet":"シャンプー選びに迷ったら！この記事では、美容専門誌『美的』の2026年上半期ベスコス＆プチプラベスコス受賞のシャンプーをはじめ、美容プロの口コミ好評なおすすめシャンプーを紹介します。さらに、40代・50代におすすめ、40代以降の大人向け美容専門誌『美的GRAND』のベスコス受賞品もピックアップ。気になるシャンプーをまとめてチェックしてみてください。…","source":"美的","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_buzz","theme_promo"]},{"id":"https://news.yahoo.co.jp/articles/8ec4390b94011da0ce4f77d927c23abdda584ce2","url":"https://news.yahoo.co.jp/articles/8ec4390b94011da0ce4f77d927c23abdda584ce2","date":"2026-11-16","title":"肌悩みと成分、合ってる？40代・50代の「たるみ・シミ」に合うスキンケアの選び方｜美ST","snippet":"たるみやシミが気になったら、スキンケアは“成分買い”で賢くアップデート！レチノールやペプチド、トラネキサム酸など、肌悩みや肌質に合った成分の選び方＆使い分けで美肌を目指しましょう。 【たるみ】には再生系成分で攻めのケア 「×（組合わせ）」ではなく「or（肌質）」で選んで スキンケア成分ハンター／竹岡篤史さん 肌質に合わせた使い分けが鉄則。肌が強い方…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_news","theme_ingredients"]},{"id":"https://kizuna.5ch.io/test/read.cgi/ms/1783312003#821","url":"https://kizuna.5ch.io/test/read.cgi/ms/1783312003#821","date":"2026-11-16","title":"50代が着るためのファッション・美容・ヘアメイクを語りましょう 29","snippet":"先日発売されたばかりのマツキヨのレチノタイムって美容液が気になる エリクシールのリンクルクリームが合わなかったのは、もしかしたらレチノールのせいかもと思ってるので怖くて買えないw","source":"social_message_boards","platform":"social_message_boards","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_ingredients","theme_promo"]},{"id":"https://www.biteki.com/370100/","url":"https://www.biteki.com/370100/","date":"2026-11-14","title":"髪のボリュームをアップorダウンする方法は？おすすめケア＆スタイリングを紹介","snippet":"髪のボリュームをアップしたいぺたんこ髪タイプと、ボリュームを抑えたい太めでゴワつきやすい髪タイプ。それぞれにおすすめのヘアケアやスタイリング方法をはじめ、トップのボリュームや髪のハリコシをキープするための頭皮ケア、ボリュームアップとダウンそれぞれにおすすめの髪型やベスコスランキング受賞のヘアケアコスメ・グッズを紹介します。 EDIT： 美的.com…","source":"美的","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_buzz","theme_promo"]},{"id":"https://maquia.hpplus.jp/skincare/news/123709/","url":"https://maquia.hpplus.jp/skincare/news/123709/","date":"2026-11-13","title":"敏感肌におすすめの「弱酸ライトピーリング」コスメ5選！ 正常なターンオーバーを促し、乾燥しにくい肌へ","snippet":"自らも敏感肌と闘ってきた小田ユイコさんとともに、ゆらぎを一時的にしのぐための保湿ではなく、「肌質そのものを向上させる保湿」を考える。今回は、正常なターンオーバーを促し、バリア機能の高い角層を育てる「弱酸ライトピーリング」についてご紹介します。 攻めすぎない、でも諦めない！ 小田ユイコさん流。敏感肌のための保湿論 すべては「うるおい」のために！ 小田…","source":"MAQUIA ONLINE","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_feedback"]},{"id":"https://x.com/nya2og/status/2121225074967720196","url":"https://x.com/nya2og/status/2121225074967720196","date":"2026-11-13","title":"Xでのレビュー必須って書いてなければ当選品のレビューはLIPSでしかしてないんだけど、INJESKのジェル導入美容液使い始めてから毛穴めっちゃ目…","snippet":"Xでのレビュー必須って書いてなければ当選品のレビューはLIPSでしかしてないんだけど、INJESKのジェル導入美容液使い始めてから毛穴めっちゃ目立たなくなってて神","source":"せんぱい","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_promo"]},{"id":"https://x.com/aila_m_baby/status/2121096893560414457","url":"https://x.com/aila_m_baby/status/2121096893560414457","date":"2026-11-13","title":"レチノタイム買おうとレジ横にいた私 やり取り見てたけど どう見ても中国人女性店員さんが カスハラの被害者 あの男は日本人の恥すぎる 店長呼べだの…","snippet":"レチノタイム買おうとレジ横にいた私 やり取り見てたけど どう見ても中国人女性店員さんが カスハラの被害者 あの男は日本人の恥すぎる 店長呼べだの 自分が何様なんだか勘違い発言して いなくなった後 私はレジで 店員さんになぐさめの声かけたら 驚いて泣きそうだったって零れて 本当可哀想だった","source":"あいら☺︎✌️サイ🎀24/11/04","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative"]},{"id":"https://trilltrill.jp/articles/5180437","url":"https://trilltrill.jp/articles/5180437","date":"2026-11-12","title":"肌悩みと成分、合ってる？40代・50代の「たるみ・シミ」に合うスキンケアの選び方","snippet":"たるみやシミが気になったら、スキンケアは“成分買い”で賢くアップデート！レチノールやペプチド、トラネキサム酸など、肌悩みや肌質に合った成分の選び方＆使い分けで美肌を目指しましょう。 【たるみ】には再生系成分で攻めのケア 「×（組合わせ）」ではなく「or（肌質）」で選んで スキンケア成分ハンター／竹岡篤史さん 肌質に合わせた使い分けが鉄則。肌が強い方…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_mqure","all_mcc","mcc_news","theme_ingredients"]},{"id":"https://maquia.hpplus.jp/body/news/123202/","url":"https://maquia.hpplus.jp/body/news/123202/","date":"2026-11-11","title":"【保湿リップ＆バーム20選】乾燥肌におすすめ！持ち歩きたくなる可愛さも満載","snippet":"いつでもどこでも、気になる乾燥やカサつきをケア！持ち歩きに便利な保湿バームは、ポーチに常備しておきたいお守りアイテム。今回は、唇をうるおいで包み込むリップバームと、さまざまなパーツに使えるマルチケアバームを10点ずつご紹介します。 INDEX 【唇の保湿】リップバームのおすすめ10選 1. プラダ ビューティ プラダ リップ ジェリー 2. タリダ…","source":"MAQUIA ONLINE","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_feedback"]},{"id":"https://news.yahoo.co.jp/articles/142d2226a263df222b8efbc8db497c9960e85e80","url":"https://news.yahoo.co.jp/articles/142d2226a263df222b8efbc8db497c9960e85e80","date":"2026-11-11","title":"人気シリーズ第8弾！メイクの上から使える 超高圧ビタミンC誘導体※1美容液が新登場（(株)MCCマネジメント）","snippet":"人気の超高圧ビタミンC誘導体※1配合シリーズから、第8弾となるミスト美容液が登場する。従来ミストの10倍のビタミンC誘導体※1と、5種のセラミド※2・7種のヒアルロン酸※3などを詰め込み、メイクの上から「追い美容液」ができる1本だ。発売は12月11日。 ■「成分買い」シリーズに“お守りミスト”が仲間入り SNSで「成分買いコスメ」として支持を集めて…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_ingredients","theme_promo"]},{"id":"https://trilltrill.jp/articles/5178064","url":"https://trilltrill.jp/articles/5178064","date":"2026-11-11","title":"matsukiyo、メイクの上から使えるミスト美容液を12月11日に発売","snippet":"株式会社マツキヨココカラ＆カンパニーは、プライベートブランドの新作「matsukiyo スキンセラムミスト」を2026年12月11日（金）に発売します。容量は100mLで、価格は1,408円（税込）です。 従来のミスト化粧水と比べ、ビタミンC誘導体を10倍配合 保湿成分のテトラヘキシルデカン酸アスコルビルを、従来の「matsukiyo スキンローシ…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_ingredients","theme_promo"]},{"id":"https://www.yakuji.co.jp/entry141575.html","url":"https://www.yakuji.co.jp/entry141575.html","date":"2026-11-11","title":"【新製品】高機能美容液「エンハンスドセラム」誕生‐マツキヨココカラのロングセラーブランド「THE RETINOTIME」がさらなる進化 マツキヨココカラ＆カンパニー","snippet":"マツキヨココカラ＆カンパニーは、プライベートブランド「THE RETINOTIME（ザ・レチノタイム）」から日本初（発売されているシワ改善の医薬部外品において、日本で初めて4つの有効成分「ナイアシンアミドRF混合体」「トラネキサム酸」「D－パントテニルアルコール」「イソプロピルメチルフェノール」を配合し、「シワ改善」に加え「美白」「肌あれを防ぐ」を…","source":"薬事日報","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_promo","theme_feedback"]},{"id":"https://tarzanweb.jp/post-374841","url":"https://tarzanweb.jp/post-374841","date":"2026-11-10","title":"ピンポイントで、確実に。肌悩みに合わせた、正しい美容液の使い方。","snippet":"教えてくれた人 鵜飼恭子（うかい・きょうこ） ／美容誌の編集者として創刊から13年在籍、MBA取得を経て、美容のアドバイスやベストコスメ審査員、プラントベースのクチコミプラットフォームメディア『&kitto』編集長も務める。 美容液は気になる箇所にだけ使うべし。 美容液の存在は知っていても、そもそも何のために使うのか？ 気になっている人も多いはず。…","source":"Tarzan Web","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news"]},{"id":"https://x.com/reitter917/status/2120163008714510430","url":"https://x.com/reitter917/status/2120163008714510430","date":"2026-11-10","title":"QT @reitter917: W/M AAA ウィズメソッド トリプルA モイストインテンシブシートマスク使い切り🙌 肌が弱ってたので若干刺…","snippet":"QT @reitter917: W/M AAA ウィズメソッド トリプルA モイストインテンシブシートマスク使い切り🙌 肌が弱ってたので若干刺激があり、リピは保留中🥲 変な香りもなく使いやすい お肌の潤い感も良かったので、合わなかったのはとても残念。何がダメだったの… 化粧水は問題ないので継続使用中✨ #使い切りスキンケア https://t.…","source":"れいら","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_buzz","theme_feedback"]},{"id":"https://x.com/reitter917/status/2120167596607865230","url":"https://x.com/reitter917/status/2120167596607865230","date":"2026-11-10","title":"QT @reitter917: 口周りの乾燥の件、進捗なんだけど ヒルマイルドで蓋しても皮むけが治らなかったので、1週間くらいで使用中止して ロ…","snippet":"QT @reitter917: 口周りの乾燥の件、進捗なんだけど ヒルマイルドで蓋しても皮むけが治らなかったので、1週間くらいで使用中止して ロート製薬のケアセラAP 高保湿バリアスキンバームに切り替えたら格段に良くなりまして…🥲遠征先にも持って行きました めっっちゃ良き！お勧め！！！(続く↓) #スキンケア購入品 https://t.co/Y6…","source":"れいら","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_ingredients","theme_feedback"]},{"id":"https://xtrend.nikkei.com/atcl/contents/18/00480/00254/","url":"https://xtrend.nikkei.com/atcl/contents/18/00480/00254/","date":"2026-11-09","title":"26年12月、「アトレ中野」開業 未来消費カレンダー","snippet":"日経クロストレンド「未来消費カレンダー」は、将来話題となりそうな新製品、新施設、商戦・イベントなどの予定を一覧できるサービスだ。新着情報を毎週更新している。2026年12月9日「『アトレ中野』開業」ほか18件の情報を追加した。 【2026】 11月10日 カバヤ食品、「タフグミ 爆粒クランチ」期間限定発売 カバヤ食品は高弾力の食感と刺激的な味わいが…","source":"日経クロストレンド","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_buzz","theme_promo","theme_feedback"]},{"id":"https://www.webuomo.jp/beauty/topic/A6HoTg/","url":"https://www.webuomo.jp/beauty/topic/A6HoTg/","date":"2026-11-06","title":"目利きが選ぶ“安いけどグッド”な3,000円以下のメンズ美容品｜美容エディター 前野さちこさんの場合","snippet":"美容アイテムの効能は、値段に比例すると思いがち。でも探せばリーズナブルな価格でも、40歳男子の悩みにアプローチする名品は見つかる。6名の目利きが3000円以下の推しアイテムを紹介する。 01：matsukiyo CONCRED｜ハイストレート メンテナンス シャンプー 400mL ¥1,980（編集部調べ）／マツキヨココカラ＆カンパニー 「マツキヨ…","source":"WEBUOMO.JP","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news"]},{"id":"https://news.yahoo.co.jp/articles/a10805b1216940112acd1182c55bf59067f2192f","url":"https://news.yahoo.co.jp/articles/a10805b1216940112acd1182c55bf59067f2192f","date":"2026-11-06","title":"ツルハグループ新PB「＋1」始動 3年後に売上高1000億円へ 統合効果生かし4分野で展開","snippet":"ツルハホールディングスは10月21日、新プライベートブランド「からだとくらしに＋1（プラスワン）」のブランド戦略発表会を都内で開いた。 新PBは、ツルハの「くらしリズム」とウエルシアの「からだWelcia」「くらしWelcia」を集約。ヘルスケア、ビューティー、ホーム、食品の4カテゴリーを展開し、10月からは一部医薬品をイオングループ各社でも販売開…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp","comp_tsuruha"]},{"id":"https://topics.smt.docomo.ne.jp/article/bgmania/trend/bgmania-703921","url":"https://topics.smt.docomo.ne.jp/article/bgmania/trend/bgmania-703921","date":"2026-11-04","title":"美容液レベルの成分を手肌にも！マツキヨ「CONCRED」からハリ肌を目指す新作ハンドケア2種が登場","snippet":"マツキヨココカラ＆カンパニーのビューティブランド「matsukiyo CONCRED（マツキヨ コンクレッド）」から、2026年10月11日にハリとうるおいに着目したハンドケアアイテム2種が新たに登場しました。 2026年10月11日に発売されたのは、日中の手肌を守る「ハンドセラム」と、睡眠中に集中ケアする「ナイトハンドパック」。美容液レベルの成分…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_ingredients","theme_promo","brand_concred"]},{"id":"https://trilltrill.jp/articles/5154248","url":"https://trilltrill.jp/articles/5154248","date":"2026-11-03","title":"【マツキヨ美容】化粧品検定1級の私が選んだ30代の夜間美容ケアアイテム5選","snippet":"こんにちは、バイラーズの栗原蒼です。 ようやく秋らしい気候になってきましたね。 過ごしやすい季節になった一方で、朝晩の寒暖差が大きく、なんとなく疲れを感じやすい今日この頃。 さらに、この時期に気になるのが、夏の紫外線や冷房による乾燥の影響。 顔だけでなく、髪やボディなど、改めて丁寧にケアしたいなと思っています。 とはいえ、毎日じっくり美容に時間をか…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_feedback","brand_mqure"]},{"id":"https://trilltrill.jp/articles/5147948","url":"https://trilltrill.jp/articles/5147948","date":"2026-11-01","title":"【ドラコス発】ガサガサ唇に悩む編集者が愛用！お値段以上の実力リップ","snippet":"オトナミューズ ウェブ 朝晩の空気がぐっと冷たくなり、秋の深まりを感じる今日このごろ。皆さんはもう「唇の乾燥」対策、始めていますか？ 実は私、自他ともに認める「リップ手放せない女」（笑）。少しでも気を抜くとすぐに皮むけや縦ジワが起きてしまうので、1年中リップクリームが手放せません。特に10月を過ぎて乾燥が本格化する季節は、夜のケアをサボると翌朝悲惨…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news","theme_buzz","theme_feedback","comp_tsuruha"]},{"id":"https://trilltrill.jp/articles/5150172","url":"https://trilltrill.jp/articles/5150172","date":"2026-10-31","title":"\"【ALL4000円以下】高コスパでレチノールやナイアシンアミド配合。「ハリ」を生むプチプラ名品コスメ４選\"","snippet":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[matches(@class,'trill-description')]//(p|h2|h3|h4|h5|ul|ol|figcaption)\"}},\"type\":\"Sequence\",\"value\":\"化粧品の効果を最大限に引き…","source":"TRILL","platform":"news","sentiment":"positive","tags":["brand_mkcosme","all_mcc","mcc_news","positive","theme_ingredients","theme_buzz"]},{"id":"https://note.com/osusume_hakken/n/n3df924cbc702","url":"https://note.com/osusume_hakken/n/n3df924cbc702","date":"2026-10-27","title":"冬の乾燥対策におすすめの保湿アイテム3選！ボディミルク・ハンドクリーム・保湿クリームを比較","snippet":"※本記事にはアフィリエイト広告が含まれています。 「冬になると肌がカサカサする」 「手の乾燥が気になるけれど、 どのハンドクリームを選べばいいかわからない」 「できるだけ費用を抑えながら、毎日使える保湿アイテムを見つけたい」 このような悩みはありませんか？ 気温や湿度が下がる冬は、肌の乾燥が気になりやすい季節です。 お風呂上がりに肌がつっぱる、手洗…","source":"Note","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_feedback"]},{"id":"https://x.com/getupnancy/status/2115068055168618986","url":"https://x.com/getupnancy/status/2115068055168618986","date":"2026-10-27","title":"マツキヨPBの炭洗顔が安いわりにめっちゃスッキリ落ちてめっちゃたくさん入ってるから推してるんだけど、脂性肌というインフルエンサーのきれいなお姉さ…","snippet":"マツキヨPBの炭洗顔が安いわりにめっちゃスッキリ落ちてめっちゃたくさん入ってるから推してるんだけど、脂性肌というインフルエンサーのきれいなお姉さんが「クレンジングもマツキヨ」言ってたからクレンジングもマツキヨが気になり……","source":"ナンシー","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative"]},{"id":"https://topics.smt.docomo.ne.jp/article/diamondrm/business/diamondrm-561818","url":"https://topics.smt.docomo.ne.jp/article/diamondrm/business/diamondrm-561818","date":"2026-10-26","title":"イオンウエルシア九州、10月29日、熊本市に「ウエルシアプラス長嶺南店」オープン","snippet":"（画像）イオンウエルシア九州・ニュースリリースより イオンウエルシア九州（福岡県）は10月29日、熊本県熊本市に「ウエルシアプラス長嶺南（ながみねみなみ）店」をオープンする。 同社は九州に住むお客が、より「安心に」かつ「健康的に」暮らせるための「地域の健康ステーション」を目指している。物価高が続くなか、イオンのプライベートブランドである「トップバリ…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp"]},{"id":"https://note.com/rich_iris522/n/n3ba4fa38ea82","url":"https://note.com/rich_iris522/n/n3ba4fa38ea82","date":"2026-10-25","title":"2026年10月25日時点のコスメ","snippet":"Photo by studio_hideka タイムラインの影響を受けて、今のコスメの指差し点検。 ドラッグストア・バラエティショップで目についたものをガンガン籠に入れていく遊びを覚えたコスメボックスの現在は？？ ⚠️使いかけコスメの画像が出てくるので注意⚠️ アイシャドウ もっと持ってるかと思ったら、そんなに数多くなかった。 茶色とピンク 左から…","source":"Note","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_promo"]},{"id":"https://x.com/maki_agingcare/status/2114099619273879707","url":"https://x.com/maki_agingcare/status/2114099619273879707","date":"2026-10-25","title":"ザ パブリック オーガニックでは、 100％精油で調香。 W/M AAAでは、 「デパコスのジェネリック」を堂々と掲げる。 ドリップチューンでは…","snippet":"ザ パブリック オーガニックでは、 100％精油で調香。 W/M AAAでは、 「デパコスのジェネリック」を堂々と掲げる。 ドリップチューンでは、 120時間熟成の玄米麹発酵液を採用。 さらにコンクレッドやインジェスクでは、 成分名だけでなく、限界まで高配合することまで追求しています。","source":"Maki@シンママ美容オタク","platform":"twitter","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients","theme_buzz"]},{"id":"https://x.com/reitter917/status/2114352313465028995","url":"https://x.com/reitter917/status/2114352313465028995","date":"2026-10-25","title":"QT @reitter917: あごの皮むけが酷すぎて引用元のスキンケアを購入 一通り使ったのでさらっと感想投下します 「matsukiyo ヒ…","snippet":"QT @reitter917: あごの皮むけが酷すぎて引用元のスキンケアを購入 一通り使ったのでさらっと感想投下します 「matsukiyo ヒルメナイド薬用フェイシャルマスク」 これだけは肌弱い人or敏感期は全くおすすめできない😭普通に痛かったです。箱で買っちゃって…どうするか悩み中 何がダメだったんだ😭 #スキンケア購入品 https://…","source":"れいら","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_buzz"]},{"id":"https://lipscosme.com/posts/9225003","url":"https://lipscosme.com/posts/9225003","date":"2026-10-24","title":"Ｗ/M AAAのスキンケア・基礎化粧品 ｍｋ ＷＭＡＡＡ ＡＺコントロールＣＭセラム他、1商品を使った口コミ - 【マツキヨ本気すぎ】「濃度重視」美容液がガチで優秀だった…！","snippet":"【マツキヨ本気すぎ】「濃度重視」美容液がガチで優秀だった…！ マツキヨココカラのプライベートブランド「W/M AAA（ウィズ メソッド トリプルA）」から出ている、成分オタク大歓喜の美容液2種をレポします！ プチプラ（どちらも2,000円台！）とは思えないデパコス級の贅沢処方で、毛穴・肌荒れに悩む人は絶対チェックしてほしい最強コンビです✨ 🖤 プ…","source":"Lipscosme","platform":"news","sentiment":"positive","tags":["brand_wmaaa","all_mcc","mcc_news","positive","theme_ingredients","theme_buzz"]},{"id":"https://news.yahoo.co.jp/articles/b961adb4cf3cf9957c481a71f824a6caa1b46be7","url":"https://news.yahoo.co.jp/articles/b961adb4cf3cf9957c481a71f824a6caa1b46be7","date":"2026-10-24","title":"不足しがちな鉄と食物繊維を「おやつ」で補う新常識 口の中でパチパチ弾ける新食感キャンディが登場（㈱MCCマネジメント）","snippet":"不足しがちな鉄分や食物繊維を、おやつ感覚でパチパチ楽しく補える。マツキヨの美容おやつブランド「matsukiyo BEAU DOLCE」から、新食感キャンディ「ポッピングキューブ」が11月11日に登場する。レモン味とミックスベリー味の2種で、見た目も味も“コスメ級”の仕上がりを目指した商品だ。 パチパチはじける新食感キャンディ 今回発売される「ポッ…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_promo"]},{"id":"https://x.com/hasyunaname/status/2113494302047514829","url":"https://x.com/hasyunaname/status/2113494302047514829","date":"2026-10-23","title":"エムキュアの黄色いシャンプー使っている 傷んだ髪の毛を修復〜とか書いてるけどあんまり効果なくない？私の髪質のせいか？","snippet":"エムキュアの黄色いシャンプー使っている 傷んだ髪の毛を修復〜とか書いてるけどあんまり効果なくない？私の髪質のせいか？","source":"ハシュナ","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative"]},{"id":"https://news.yahoo.co.jp/articles/7a26181decf6be7125b216edde4d142e4b2676cd","url":"https://news.yahoo.co.jp/articles/7a26181decf6be7125b216edde4d142e4b2676cd","date":"2026-10-23","title":"ドラッグストアの「勝ち確」お買い物術！美容クリエイター・水越みさと流の賢いめぐり方","snippet":"ドラッグストアことドラスト愛に溢れる美賢者の吉田朱里さんと水越みさとさんが、コスメのラインナップが充実している渋谷のマツキヨに突撃ハンティング。プロ目線での攻略ルート＆ガチの指名買いリストは必見！ 第二弾は、美容クリエイター・水越みさとさん！ 美容好きにとって夢の国！ いま、ドラストがこんなにアツい！ ドラコスのバズ構造を冷静沈着に解き明かす！ フ…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp","comp_tsuruha"]},{"id":"https://x.com/otomaru_days/status/2113061135108952401","url":"https://x.com/otomaru_days/status/2113061135108952401","date":"2026-10-22","title":"コンクレッドのハイダメージは、シャンプーの時にちょっと引っかかる感じがあったり、翌日の髪の毛がちょっと重い感じがしたりしたんだけど、昨日使ったハ…","snippet":"コンクレッドのハイダメージは、シャンプーの時にちょっと引っかかる感じがあったり、翌日の髪の毛がちょっと重い感じがしたりしたんだけど、昨日使ったハイモイスチャーは、その２つの良くなかった点は感じず、今鏡見て髪の毛まとまってる気がする！となってる。あと残ってるのがハイストレート！","source":"おとまる","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative"]},{"id":"https://news.yahoo.co.jp/articles/27cd16442fb8d94dbafef114fb8e1f9c878f2ca8","url":"https://news.yahoo.co.jp/articles/27cd16442fb8d94dbafef114fb8e1f9c878f2ca8","date":"2026-10-22","title":"マツキヨでお得＆賢くお買い物するには？美容のプロ・吉田朱里と巡る「勝ち確」お買い物術","snippet":"ドラッグストアことドラスト愛に溢れる美賢者の吉田朱里さんと水越みさとさんが、コスメのラインナップが充実している渋谷のマツキヨに突撃ハンティング。プロ目線での攻略ルート＆ガチの指名買いリストは必見！ 第一弾は吉田朱里さん！ 〈動画〉美容のプロが教える、ドラストの歩き方 美容好きにとって夢の国！ いま、ドラストがこんなにアツい！ 【POINT】チェーン…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp","comp_tsuruha"]},{"id":"https://news.yahoo.co.jp/articles/2505202afa863b1d9b557e238dfbf0a9c090bd05","url":"https://news.yahoo.co.jp/articles/2505202afa863b1d9b557e238dfbf0a9c090bd05","date":"2026-10-21","title":"新PB、来年2月に200品目 日用品や化粧品など ツルハ・ウエルシア","snippet":"ツルハホールディングス（HD）は21日、新プライベートブランド（PB）「からだとくらしに＋1（プラスワン）」のブランド戦略を発表した。 ウエルシアHDとの経営統合による商品の調達力や開発力の強化を生かし、機能性や価格などで付加価値を高めたPB商品を投入。ツルハグループやウエルシアグループの各店で販売し、来年2月末には約200品目に品ぞろえを拡充する…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp","comp_tsuruha"]},{"id":"https://news.yahoo.co.jp/articles/5412528eeb82473a991661f3387a837cc25e6273","url":"https://news.yahoo.co.jp/articles/5412528eeb82473a991661f3387a837cc25e6273","date":"2026-10-20","title":"“まつ毛のばらつき放置してない？”と話題 ジェル質感で上向き続く新マスカラ登場（(株)MCCマネジメント）","snippet":"株式会社マツキヨココカラ＆カンパニーと、株式会社伊勢半が共同開発したPB「nake（ネイク）」から、“理想のすっぴん”を目指す人向けの新マスカラが登場する。まつ毛のばらつきやクセをジェルのような質感でまとめながら、上向きのツヤまつ毛にととのえる※1という。発売は2026年11月11日、価格は税込1,540円だ。 ■“ととのえメイク”発想のマスカラと…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_buzz","theme_promo"]},{"id":"https://news.yahoo.co.jp/articles/26683958f7a9c4c47cf24f6ab32370faccd654d5","url":"https://news.yahoo.co.jp/articles/26683958f7a9c4c47cf24f6ab32370faccd654d5","date":"2026-10-20","title":"【主婦が選ぶ】「最強だと思うドラッグストアチェーン」ランキング！ 2位は「マツモトキヨシ」、1位は？","snippet":"医薬品や化粧品はもちろん、食料品から日用品まで何でもそろう「ドラッグストア」。処方せんの受け取りや毎日の買い物など、私たちの暮らしに欠かせない、インフラのような存在ですよね。ポイント還元率の高い会員制度やプライベートブランド、深夜営業の実施、調剤併設の店舗など、チェーンごとの魅力はさまざま。お気に入りの「推しチェーン」があるという人も多いのではない…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_welcia","all_comp"]},{"id":"https://trilltrill.jp/articles/5116455","url":"https://trilltrill.jp/articles/5116455","date":"2026-10-19","title":"あかりん＆みさとの「勝ち確」お買い物術！ドラストの歩き方 水越みさと編","snippet":"美容クリエイター 美容のプロページはこちら 美容好きにとって夢の国！ いま、ドラストがこんなにアツい！ 【POINT】チェーンの特性を生かして賢くお買い物！ ドラッグストアはチェーンごとに特色があるもの。北海道発のツルハはアプリを活用するとさらにお得に買えるし、東京発のマツキヨココカラはコスメが充実しており、高品質なプライベートブランドも品数豊富。…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://trilltrill.jp/articles/5116317","url":"https://trilltrill.jp/articles/5116317","date":"2026-10-19","title":"あかりん＆みさとの「勝ち確」お買い物術！ドラストの歩き方 吉田朱里編","snippet":"コスメプロデューサー 美容のプロページはこちら 美容好きにとって夢の国！ いま、ドラストがこんなにアツい！ 【POINT】チェーンの特性を生かして賢くお買い物！ ドラッグストアはチェーンごとに特色があるもの。北海道発のツルハはアプリを活用するとさらにお得に買えるし、東京発のマツキヨココカラはコスメが充実しており、高品質なプライベートブランドも品数豊…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://trilltrill.jp/articles/5110647","url":"https://trilltrill.jp/articles/5110647","date":"2026-10-17","title":"肌見せの秋は継続中！意外と目立つ【首元＆手元】の乾燥に効く最新アイテム4選","snippet":"Ray(レイ) 意外と見られている首元や手元、しっかりケアしてぷりかわなお肌をキープしたい！そこで今回は、首元＆手元を集中ケアできる「保湿アイテム」を4つご紹介します。まだまだ継続中の肌見せの秋も、うるおいブーストで乗り切ろう♡ いつものお手入れを保湿強化 乾燥が進む季節に向けて準備を！ ここからさらに乾燥が厳しくなるシーズンへ突入。お肌に乾燥ダメ…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_ingredients","theme_feedback"]},{"id":"https://trilltrill.jp/articles/5110577","url":"https://trilltrill.jp/articles/5110577","date":"2026-10-16","title":"友利新先生が教える最新ヘアケアの選び方！","snippet":"近年、目覚ましい進化を遂げているヘアケアアイテム。高機能化が進み、イメージだけでは選びきれない時代に。そこで頼りたいのが、確かな医学的知識とわかりやすい解説で絶大な支持を集める皮膚科医・友利新先生！ 美容のプロも信頼を寄せる友利先生が、スキンケアの視点から最新ヘアケアを徹底分析。本当に自分に合うアイテムを見極めるための新常識を伝授します。 【掲載ア…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news"]},{"id":"https://x.com/ikuji_drum/status/2110861376315179340","url":"https://x.com/ikuji_drum/status/2110861376315179340","date":"2026-10-16","title":"マツキヨ concredハンドセラムみたいなのと ウィズメソッド リップバームみたいなの気になる","snippet":"マツキヨ concredハンドセラムみたいなのと ウィズメソッド リップバームみたいなの気になる","source":"イク_ドラ.♂小3","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative"]},{"id":"https://x.com/reitter917/status/2110754277971120290","url":"https://x.com/reitter917/status/2110754277971120290","date":"2026-10-16","title":"QT @reitter917: 日中も口周りがうっすら痒くて、ボロボロに皮が剥ける→恐怖を感じてマツキヨで急遽買い揃えた。急激に悪化しとる…😰…","snippet":"QT @reitter917: 日中も口周りがうっすら痒くて、ボロボロに皮が剥ける→恐怖を感じてマツキヨで急遽買い揃えた。急激に悪化しとる…😰 ウィズメソッド化粧水は複数種類のセラミド入り ヒルメナイドはヘパリン系 レシピオはセラミド系 健栄製薬ヒルマイルドで蓋する！ これで一旦様子見します…🤦‍♀️ #スキンケア購入品 https://t.c…","source":"れいら","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_ingredients"]},{"id":"https://x.com/tsukune2cd5/status/2110978764058607727","url":"https://x.com/tsukune2cd5/status/2110978764058607727","date":"2026-10-16","title":"アルジェランのリップまじでまじで大好きなんだけど私の使い方が悪いのか勝手にくるくる回って使う時にキャップにベッタリ付いてるんだよね…これしか買う…","snippet":"アルジェランのリップまじでまじで大好きなんだけど私の使い方が悪いのか勝手にくるくる回って使う時にキャップにベッタリ付いてるんだよね…これしか買う気ないから毎回困ってる","source":"つくね","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative"]},{"id":"https://trilltrill.jp/articles/5109436","url":"https://trilltrill.jp/articles/5109436","date":"2026-10-16","title":"「DRIP TUNE」が発酵セラムを発売 上位ラインの第1弾","snippet":"株式会社スギ薬局が展開するスキンケアブランド「DRIP TUNE（ドリップチューン）」は、2026年10月21日（水）に『DRIP TUNE（ドリップチューン） アドバンスド 発酵セラム』を全国のスギ薬局店舗で発売します。新たに設ける上位ライン『アドバンスド』の第1弾となる美容液で、同社が10月14日（水）に発表しました。 内容量は30mL、価格は…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://trilltrill.jp/articles/5106300","url":"https://trilltrill.jp/articles/5106300","date":"2026-10-15","title":"肌のお悩みに即アプローチ♡ 毛穴問題・ごわつきに効く「リセットケア」アイテム6選","snippet":"Ray(レイ) 想像以上にお肌に負担のかかる端境期をうまく乗り越えられるコスメを厳選してご紹介！そこで今回は、毛穴問題・ごわつきに効く「リセットケア」アイテムをたっぷりお届けします。狙った効果は高いのに、やさしい使用感のアイテム選びを心がけて♡ いったん肌をゼロベースに戻す お悩み解消のその前に... 夏に受けたダメージや、余分な皮脂・角質をため込…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_news","theme_feedback"]},{"id":"https://x.com/sakana_honehone/status/2110604861599629658","url":"https://x.com/sakana_honehone/status/2110604861599629658","date":"2026-10-15","title":"@manao2gu ｱﾍﾞﾝﾇのお高いリップでもギリ防げないズルズル民族がリップのお勧めに参りましたこんにちは( ˘꒳˘ و(و\" 今年2月頃か…","snippet":"@manao2gu ｱﾍﾞﾝﾇのお高いリップでもギリ防げないズルズル民族がリップのお勧めに参りましたこんにちは( ˘꒳˘ و(و\" 今年2月頃から日中はユリアージュ、夜寝る前にレチノタイムを塗り続けていたところ、かなりズルズル知らずになりました❕ 私はいつもユリアージュのあとに紅を塗ったりしています…‼︎💄 https://t.co/wAYykd…","source":"魚の骨","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_feedback"]},{"id":"https://www.biteki.com/345966/","url":"https://www.biteki.com/345966/","date":"2026-10-14","title":"髪に優しいシャンプー28選！人気・プチプラ・市販で買えるおすすめをまとめました","snippet":"髪に優しいシャンプーで日々のヘアケアから美髪を目指せたらうれしいですよね。この記事では、2026上半期ベスコスランキング受賞の口コミ人気から、プチプラ、市販で買えるおすすめにわけて髪に優しいシャンプーをご紹介します♪時短もできるオールインワンヘアケアや毛髪診断士に教わる美髪になれる洗い方も必見です。 EDIT： 美的.com編集部 美的.com編集…","source":"美的","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_buzz","theme_promo"]},{"id":"https://www.instagram.com/p/DeWNp3WFMsQ/","url":"https://www.instagram.com/p/DeWNp3WFMsQ/","date":"2026-10-11","title":". 秋のマツキヨ、実は注目アイテムがいっぱい🍂🛍️ 今回紹介したのはマツキヨ・ココカラ限定のプライベートブランドから 登場しているアイテムた…","snippet":". 秋のマツキヨ、実は注目アイテムがいっぱい🍂🛍️ 今回紹介したのはマツキヨ・ココカラ限定のプライベートブランドから 登場しているアイテムたち💖 ヘアケアやハンドケア、リップ、洗顔に加えて、なんとオーラルケアまで…！ 毎日の美容習慣に取り入れやすいものが揃ってるの🥹✨ しかも、ドラッグストアで手軽にGETできるのも嬉しいポイント♡ 「こんな…","source":"emme_tokyo.jp","platform":"instagram","sentiment":"neutral","tags":["brand_wmaaa","all_mcc","mcc_sns","theme_promo"]},{"id":"https://www.webuomo.jp/beauty/gyakuten/Uo2ytA/","url":"https://www.webuomo.jp/beauty/gyakuten/Uo2ytA/","date":"2026-10-09","title":"【40代メンズのための「頭皮美容液」4選】日焼けしちゃった夏の終わりにスカルプケアを。【オジサンのための「逆転美容」】","snippet":"シーズナルなコスメを「美容チャレンジ」組と「美容ラバー」組が隔月でお試しする連載。今月は「チャレンジ」組が頭皮ケアに挑戦。タオルドライ後のワンアクションで、頭皮環境を整備！ 01｜SISLEY「ヘア リチュアル フォーティファイング セラム フォー ザ スカルプ アドバンスト」 60mL ￥40,700／シスレージャパン ハイエンドなスキンケアの名…","source":"WEBUOMO.JP","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news"]},{"id":"https://news.yahoo.co.jp/articles/731e5146374aaaa2c27afbb673cb3f03ee91b6ea","url":"https://news.yahoo.co.jp/articles/731e5146374aaaa2c27afbb673cb3f03ee91b6ea","date":"2026-10-09","title":"髪のお悩み、どの症状からケアすべきかわからない！幅広くダメージを修復するおすすめアイテム4選","snippet":"優秀なヘアケアが急増する一方、その効果を実感しきれていない人が想像以上に多いと判明。そんなもったいない状況を打開すべく、立ち上がった友利先生が、2026年発売の製品をお悩み別に分類します！今回は、ダメージケア編です まずはすべての症状の根本、ダメージをケア ☑ カラーやアイロンなどのダメージが気になる ☑ 髪が弱く、傷みやすくなったのを感じる ☑ …","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_buzz","theme_promo"]},{"id":"https://www.instagram.com/p/DeRCFfMAYEC/","url":"https://www.instagram.com/p/DeRCFfMAYEC/","date":"2026-10-09","title":"こんなお悩み、ありませんか？💦 ✓ 首元の乾燥やハリ不足が気になり始めた ✓ なんとなく首元から年齢サイン※1を感じる… ✓ 首元ケア、何から…","snippet":"こんなお悩み、ありませんか？💦 ✓ 首元の乾燥やハリ不足が気になり始めた ✓ なんとなく首元から年齢サイン※1を感じる… ✓ 首元ケア、何からはじめればいいかわからない 実は首元はデリケートで乾燥しやすいパーツ💡 「顔のケアはバッチリだけど、首元は後回しだった…」という方も多いのでは？ 今回はマツキヨココカラでお買い求めいただける おすすめの「…","source":"matsukiyococokara","platform":"instagram","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_sns","theme_buzz","theme_feedback"]},{"id":"https://x.com/nightmareS2S2/status/2108558383163015455","url":"https://x.com/nightmareS2S2/status/2108558383163015455","date":"2026-10-09","title":"アルジェランのハンドクリーム買いに行ったら見つけて買っちゃった♡ 肌弱くてどんなにケアしても口紅つけると荒れちゃうから、肌に優しそうな化粧品はう…","snippet":"アルジェランのハンドクリーム買いに行ったら見つけて買っちゃった♡ 肌弱くてどんなにケアしても口紅つけると荒れちゃうから、肌に優しそうな化粧品はうれしい♡ https://t.co/obn3HbbN9N","source":"Flawdy","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative"]},{"id":"https://news.yahoo.co.jp/articles/44d11b05c564df8084ed2e108daf859c8f85d43e","url":"https://news.yahoo.co.jp/articles/44d11b05c564df8084ed2e108daf859c8f85d43e","date":"2026-10-08","title":"ツルハHDの中間決算は売上高約2.3倍 ウエルシア統合で規模拡大、MD共通化へ","snippet":"ツルハホールディングス（HD）の2026年3〜8月期の連結決算は、売上高が前年同期比約2.3倍の1兆2755億円、営業利益が同約1.9倍の547億円、純利益が同48.5％増の302億円だった。2025年12月のウエルシアホールディングス（HD）との経営統合に伴い、連結業績が大幅に拡大した。両社の商品部門の組織融合を進め、下期から一部カテゴリーでマー…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_tsuruha","all_comp"]},{"id":"https://www.youtube.com/watch?v=NBxnxV2cDUU","url":"https://www.youtube.com/watch?v=NBxnxV2cDUU","date":"2026-10-07","title":"【あのバズコスメ、どう生まれた？】マツキヨココカラ、商品開発の裏側に迫る！","snippet":"0:00 企画スタート 2:28 Chapter1 濃度への執念と処方設計のこだわり 2:59 インジェスク ＮＭＮ １００００ デュオドリップセラム １８ｍｌ＋０．５ｇ 5:30 インジェスク PD 30000 ショット セラム 20g 5:37 MQURE derma× PD セラム 1 35ml 5:37 MQURE derma× PD セラ…","source":"マツキヨココカラ","platform":"youtube","sentiment":"neutral","tags":["brand_injesk","all_mcc","mcc_sns","theme_ingredients","theme_buzz"]},{"id":"https://trilltrill.jp/articles/5084056","url":"https://trilltrill.jp/articles/5084056","date":"2026-10-06","title":"日中は「魅せる＋守る」。夜は「労わる＋補修」。コンクレッドが‟濃度ファースト”という非常識でハンドケアに革命","snippet":"手は、顔より過酷に老ける。だからこそ、ハンドケアは“濃度”で挑む時代へ 〈左から〉matsukiyo コンクレッド ハイスキンコンディション スムースモイスチャー ハンドセラム 50g ￥2,200、同ナイトリッチリペア ハンドパック 50g ¥2,200 ※2026年10月11日発売 私たちは日々、顔のスキンケアには時間もお金もかけるのに、手肌の…","source":"TRILL","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_ingredients","theme_promo"]},{"id":"https://news.yahoo.co.jp/articles/6f38283740896d30e04a57ae19202860900807a3","url":"https://news.yahoo.co.jp/articles/6f38283740896d30e04a57ae19202860900807a3","date":"2026-10-06","title":"【フィリピン】アヤラ系・スギ合弁薬局、ケソン市に２号店","snippet":"フィリピンの大手財閥アヤラ・コーポレーションの医療サービス部門アヤラ・ヘルスケア・ホールディングス（ＡＣヘルス）は２日、「スギ薬局」などを展開するスギホールディングス（ＨＤ）と合弁で手がけるドラッグストアチェーンについて、マニラ首都圏ケソン市の複合都市「イーストウッド・シティー」に２号店を開いたと発表した。 ＡＣヘルスは2025年８月にスギＨＤと提…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["comp_sugi","all_comp"]},{"id":"https://topics.smt.docomo.ne.jp/article/voce/trend/voce-5179799","url":"https://topics.smt.docomo.ne.jp/article/voce/trend/voce-5179799","date":"2026-10-04","title":"【友利新】ダメージ・パサつき・うねり・薄毛など、すべての髪悩み別コスメ","snippet":"【友利新】ダメージ•パサつき•うねり•薄毛など、すべての髪悩み別コスメ 優秀なヘアケアが急増する一方、その効果を実感しきれていない人が想像以上に多いと判明。そんなもったいない状況を打開すべく、立ち上がった友利先生が、2026年発売の製品をお悩み別に分類します！ 皮膚科医 友利新さん 美容のプロページはこちら(https://i-voce.jp/pr…","source":"smt.docomo.ne.jp","platform":"news","sentiment":"neutral","tags":["brand_concred","all_mcc","mcc_news","theme_promo"]},{"id":"https://x.com/ybn_19830922/status/2106760974246330389","url":"https://x.com/ybn_19830922/status/2106760974246330389","date":"2026-10-04","title":"マツキヨのアルジェランのシャンプー、中身がリニューアルで使用感がめちゃくちゃ悪くなった。特にトリートメントが最悪。 パケもダサくなったし、他のに…","snippet":"マツキヨのアルジェランのシャンプー、中身がリニューアルで使用感がめちゃくちゃ悪くなった。特にトリートメントが最悪。 パケもダサくなったし、他のに乗り換えだな…","source":"Y.B.Nice&smooth","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_promo","theme_feedback"]},{"id":"https://news.line.me/detail/oa-ldkthebeauty/pvz40x1iomc5?mediadetail=1","url":"https://news.line.me/detail/oa-ldkthebeauty/pvz40x1iomc5?mediadetail=1","date":"2026-10-02","title":"目指せふっくら目元♪U3000円アイクリーム8製品を比較（LDK the Beauty）","snippet":"配信 2026年10月2日 05:37更新 2026年10月2日 06:04 ■検証方法 おすすめアイクリームを探すため、以下の検証を行いました。 ①保湿力 乾燥悩みを持つ複数名の女性モニターの肌で保湿力テストを実施しました。 全製品を一定量ずつモニターの腕に塗布。塗布前と3時間後の肌水分量をそれぞれ専門機器で測定して変化量の平均値を算出。さらに検…","source":"LINE NEWS","platform":"news","sentiment":"neutral","tags":["brand_argelan","all_mcc","mcc_news","theme_ingredients","theme_buzz","theme_feedback"]},{"id":"https://news.yahoo.co.jp/articles/cea6b318f6ed6d0feed54b5e8fcd980d20d94bfd","url":"https://news.yahoo.co.jp/articles/cea6b318f6ed6d0feed54b5e8fcd980d20d94bfd","date":"2026-10-02","title":"バスタイムの集中ケアで、頭皮と髪の状態を良好に！頭皮用クレンジングや美容液などおすすめスペシャルヘアケア6選","snippet":"うねりやパサつき、ボリューム不足といった変化は、肌や目元以上に見た目の印象を左右します。一方で、お手入れの効果をいち早く感じやすいという強みも。自分に本当に合うアイテムを見つけて、妥協のない美髪を手に入れましょう（撮影:ケント・チャン 構成・文:片岡えり） * * * * * * * ◆悩みに合わせてスペシャルケアをプラス 頭皮と髪の状態を土台から…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_mkcosme","all_mcc","mcc_news","theme_buzz","brand_concred"]},{"id":"https://news.yahoo.co.jp/articles/04f9ae774b193b9def6812dfed2c3b4150829bdb","url":"https://news.yahoo.co.jp/articles/04f9ae774b193b9def6812dfed2c3b4150829bdb","date":"2026-10-01","title":"日本初※1・4つの有効成分で美白※2・シワ改善・肌あれを防ぐ「エンハンスドセラム」誕生（(株)MCCマネジメント）","snippet":"シミ※2もシワも肌あれも、まとめてケアしたい――そんな大人の肌悩みに向けて、「THE RETINOTIME」から日本で初めて※1、4つの有効成分を組み合わせたシワ改善医薬部外品薬用高機能美容液「エンハンスドセラム【医薬部外品】」が登場する。4つの有効成分を1本に配合し、美白※2・シワ改善・肌あれを防ぐ機能を同時にねらった、ブランドのプレミアムライン…","source":"Yahoo!ニュース Japan","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_feedback"]},{"id":"https://news.livedoor.com/article/detail/32462028/","url":"https://news.livedoor.com/article/detail/32462028/","date":"2026-10-01","title":"マツキヨココカラ＆カンパニー、美白・シワ改善・肌あれを防ぐ薬用高機能美容液「ザ・レチノタイム エンハンスドセラム」を販売","snippet":"「未来の常識を創り出し、人々の生活を変えていく」をグループ理念に掲げ、日本全国47都道府県に3600超の店舗、海外ではアジアを中心とする6エリアに105店舗（6月末現在）のドラッグストア・調剤薬局を展開するマツキヨココカラ＆カンパニーは、プライベートブランド「THE RETINOTIME（ザ・レチノタイム）」から日本初（発売されているシワ改善の医薬…","source":"ライブドアニュース","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_promo","theme_feedback"]},{"id":"https://www.oricon.co.jp/pressrelease/3014053/","url":"https://www.oricon.co.jp/pressrelease/3014053/","date":"2026-09-30","title":"\"日本初※１４つの有効成分配合で美白※２・シワ改善・肌あれを防ぐ薬用 高機能美容液「エンハンスドセラム」誕生\"","snippet":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[contains(@class,'mod-p')]|//div[@id='content-main']//article//*[tokenize(@class,'\\\\s+')='special-content']|//div[@…","source":"オリコン  -  ORICON NEWS","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_feedback","spike_0930"]},{"id":"https://newsdig.tbs.co.jp/articles/prtimes/2978965?display=1","url":"https://newsdig.tbs.co.jp/articles/prtimes/2978965?display=1","date":"2026-09-30","title":"日本初※１４つの有効成分配合で美白※２・シワ改善・肌あれを防ぐ薬用 高機能美容液「エンハンスドセラム」誕生","snippet":"株式会社マツキヨココカラ＆カンパニー 株式会社マツキヨココカラ＆カンパニー マツキヨココカラのロングセラーブランド「THE RETINOTIME」がさらなる進化 「未来の常識を創り出し、人々の生活を変えていく」をグループ理念に掲げ、日本全国47都道府県に3,600超の店舗、海外ではアジアを中心とする６エリアに105店舗（2026年６月末現在）のドラ…","source":"TBS NEWS DIG","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_promo","theme_feedback","spike_0930"]},{"id":"https://www.nikkei.com/article/DGXZRSP713150_Q6A930C2000000/","url":"https://www.nikkei.com/article/DGXZRSP713150_Q6A930C2000000/","date":"2026-09-30","title":"マツキヨココカラ&カンパニー、薬用高機能美容液「ザ・レチノタイム エンハンスドセラム」を販売開始","snippet":"【プレスリリース】発表日:2026年09月30日 マツキヨココ カラのロングセラーブランド「THE RETINOTIME」がさらなる進化 日本初（※1）4つの有効成分配合で美白（※2）・シワ改善・肌あれを防ぐ 薬用 高機能美容液「エンハンスドセラム」誕生 「未来の常識を創り出し、人々の生活を変えていく」をグループ理念に掲げ、日本全国47都道府県に3…","source":"日本経済新聞","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_promo","theme_feedback","spike_0930"]},{"id":"https://mainichi.jp/articles/20260930/pr1/00m/020/356000c","url":"https://mainichi.jp/articles/20260930/pr1/00m/020/356000c","date":"2026-09-30","title":"日本初※14つの有効成分配合で美白※2・シワ改善・肌あれを防ぐ薬用 高機能美容液「エンハンスドセラム」誕生（PR TIMES）","snippet":"マツキヨココカラのロングセラーブランド「THE RETINOTIME」がさらなる進化 「未来の常識を創り出し、人々の生活を変えていく」をグループ理念に掲げ、日本全国47都道府県に3,600超の店舗、海外ではアジアを中心とする6エリアに105店舗（2026年6月末現在）のドラッグストア・調剤薬局を展開する株式会社マツキヨココカラ＆カンパニー（本社：東…","source":"毎日新聞","platform":"news","sentiment":"neutral","tags":["brand_retino","all_mcc","mcc_news","theme_ingredients","theme_promo","theme_feedback","spike_0930"]},{"id":"https://maquia.hpplus.jp/hair/news/122398/","url":"https://maquia.hpplus.jp/hair/news/122398/","date":"2026-09-30","title":"髪をツヤのあるストレートにする方法は？ おすすめアイテムをプロが解説！","snippet":"「髪をツヤツヤにしたい」「まっすぐストレートを維持したい」など、理想の“美髪”は人それぞれ！ 今回はツヤツヤ・まっすぐの仕上がり別に、ヘアケア術＆おすすめアイテムをご紹介。Q＆A形式でプロに解説していただきました！ INDEX 「ツヤツヤ」にする美髪メソッド Q1. ストレートと巻き髪、ツヤ見えするのはどっち？ Q2. ツヤを出したい日、使うべきは…","source":"MAQUIA ONLINE","platform":"news","sentiment":"neutral","tags":["spike_0930","all_mcc","mcc_news","theme_buzz"]},{"id":"https://30min.jp/release/prtimes/detail/836728","url":"https://30min.jp/release/prtimes/detail/836728","date":"2026-09-30","title":"日本初※14つの有効成分配合で美白※2・シワ改善・肌あれを防ぐ薬用 高機能美容液「エンハンスドセラム」誕生","snippet":"マツキヨココカラのロングセラーブランド「THE RETINOTIME」がさらなる進化 「未来の常識を創り出し、人々の生活を変えていく」をグループ理念に掲げ、日本全国47都道府県に3,600超の店舗、海外ではアジアを中心とする6エリアに105店舗(2026年6月末現在)のドラッグストア・調剤薬局を展開する株式会社マツキヨココカラ&カンパニー(本社:東…","source":"30min","platform":"news","sentiment":"neutral","tags":["spike_0930","all_mcc","mcc_news","theme_ingredients","theme_promo","theme_feedback"]},{"id":"https://x.com/matsucoco_co/status/2105221554242244669","url":"https://x.com/matsucoco_co/status/2105221554242244669","date":"2026-09-30","title":"＼ ハイダメージを集中補修！ ＼ パサつき・枝毛*に悩む髪へ 高密度ヘアケアのmatsukiyo『#CONCRED』に新作登場✨ ハイドロマスク…","snippet":"＼ ハイダメージを集中補修！ ＼ パサつき・枝毛*に悩む髪へ 高密度ヘアケアのmatsukiyo『#CONCRED』に新作登場✨ ハイドロマスク×グローオイルのセット使いで 本格なめらか髪へ導きます👀 マツキヨココカラでチェックしてね🛒👇 *コーティングによる防止 https://t.co/wDjvYVZEgq","source":"マツキヨココカラ","platform":"twitter","sentiment":"neutral","tags":["spike_0930","all_mcc","mcc_sns"]},{"id":"https://genicpress.com/2283402/","url":"https://genicpress.com/2283402/","date":"2026-09-30","title":"【日本初】ザ・レチノタイム エンハンスドセラム 美白シワ改善をマツモトキヨシグループで販売開始","snippet":"「未来の常識を創り出し、人々の生活を変えていく」をグループ理念に掲げ、日本全国47都道府県に3,600超の店舗、海外ではアジアを中心とする６エリアに105店舗（2026年６月末現在）のドラッグストア・調剤薬局を展開する株式会社マツキヨココカラ＆カンパニー（本社：東京都文京区、代表取締役社長：松本清雄）は、プライベートブランド「THE RETINOT…","source":"GENIC PRESS(ジェニックプレス)","platform":"news","sentiment":"neutral","tags":["spike_0930","all_mcc","mcc_news","theme_ingredients","theme_promo","theme_feedback"]},{"id":"https://x.com/yukiavatar/status/2105056169694044663","url":"https://x.com/yukiavatar/status/2105056169694044663","date":"2026-09-30","title":"RT @ayamama_kawaii: 唇ガサガサ民へ、リップランキング発表〜💋 4位 キュレル 3位 マツキヨ W/M AAA 2位 ケアセ…","snippet":"RT @ayamama_kawaii: 唇ガサガサ民へ、リップランキング発表〜💋 4位 キュレル 3位 マツキヨ W/M AAA 2位 ケアセラAP 1位 ……ガチで全人類に知ってほしい 万年皮むけ唇のﾜｲ、最近こればっか塗ってる👇https://t.co/AIeO94725W https://t.co/umEsg2VhvN","source":"ゆうき🇺🇸人間心理の先生","platform":"twitter","sentiment":"neutral","tags":["spike_0930","all_mcc","mcc_sns","theme_buzz"]},{"id":"https://x.com/elegelacom/status/2105187346975199728","url":"https://x.com/elegelacom/status/2105187346975199728","date":"2026-09-30","title":"【速報】マツキヨココカラ＆カンパニーが日本初となる4つの有効成分配合の薬用高機能美容液「ザ・レチノタイム エンハンスドセラム」を11月11日より…","snippet":"【速報】マツキヨココカラ＆カンパニーが日本初となる4つの有効成分配合の薬用高機能美容液「ザ・レチノタイム エンハンスドセラム」を11月11日より販売開始。 美白、シワ改善、肌あれ防止に複合的にアプローチします。独自のナノセラミドミックス処方で高い保湿力を実現。（90文字） ✨詳細はこちら👇 https://t.co/O9nz80kUlh","source":"GENIC PRESS by ELEGELA","platform":"twitter","sentiment":"neutral","tags":["spike_0930","all_mcc","mcc_sns","theme_ingredients","theme_feedback"]},{"id":"https://x.com/meuuu_s2/status/2104039193639006681","url":"https://x.com/meuuu_s2/status/2104039193639006681","date":"2026-09-27","title":"RT @meuuu_s2: 最近のマイブーム水光ツヤ肌を作る必需品🤍 インジェスクのPHA*¹導入美容液ジェル×超微細化PDRN*²美容液クリ…","snippet":"RT @meuuu_s2: 最近のマイブーム水光ツヤ肌を作る必需品🤍 インジェスクのPHA*¹導入美容液ジェル×超微細化PDRN*²美容液クリームの組み合わせがﾏｼﾞでいい。導入はPHA*¹配合で低刺激のピーリング成分だからむき卵みたいにﾌﾟﾘﾌﾟﾘの肌になるし、PDRN*²クリームはハリ艶増すし特に目元・口元の小ジワにハリを感じた！【PR】@i…","source":"Emma｜美容とスキンケア","platform":"twitter","sentiment":"positive","tags":["brand_injesk","all_mcc","mcc_sns","positive","theme_ingredients","theme_feedback"]},{"id":"https://x.com/booboo_pupu/status/2104216353154756703","url":"https://x.com/booboo_pupu/status/2104216353154756703","date":"2026-09-27","title":"アルジェランのハンドクリーム 精油の香りが好きなのでついつい２つ購入！ 今アフターグロウのハンドクリーム会社に置いてて、でも香りが強すぎて周囲へ…","snippet":"アルジェランのハンドクリーム 精油の香りが好きなのでついつい２つ購入！ 今アフターグロウのハンドクリーム会社に置いてて、でも香りが強すぎて周囲への迷惑が心配だからこれに変えようかなぁ https://t.co/Qst7Af0Own","source":"ぶにゅ","platform":"twitter","sentiment":"negative","tags":["negative","all_mcc","mcc_sns","negative","theme_ingredients","theme_feedback"]}];
+
+let currentTag = 'all_mcc';
+let currentSent = 'all';
+
+function openEvidence(tag, title) {
+  currentTag = tag;
+  currentSent = 'all';
+  document.getElementById('modalTitle').textContent = title || '根拠記事・投稿一覧';
+  document.getElementById('modalSearch').value = '';
+  document.querySelectorAll('.f-pill').forEach(b => b.classList.toggle('active', b.dataset.sent === 'all'));
+  renderModalDocs();
+  document.getElementById('evidenceModal').classList.add('open');
+}
+
+function closeEvidence() {
+  document.getElementById('evidenceModal').classList.remove('open');
+}
+
+function setSentFilter(sent, btn) {
+  currentSent = sent;
+  document.querySelectorAll('.f-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderModalDocs();
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function sentBadge(s) {
+  if (s === 'positive') return '<span class="pill-pos">ポジティブ</span>';
+  if (s === 'negative') return '<span class="pill-neg">ネガティブ</span>';
+  return '<span class="pill-neu">ニュートラル</span>';
+}
+
+function platLabel(p) {
+  const map = { news: '報道/Webメディア', twitter: 'X (Twitter)', instagram: 'Instagram', youtube: 'YouTube', pinterest: 'Pinterest', social_reviews: '口コミ', social_message_boards: '掲示板', bluesky: 'Bluesky' };
+  return map[p] || p || 'Web';
+}
+
+function renderModalDocs() {
+  const q = (document.getElementById('modalSearch').value || '').trim().toLowerCase();
+  const docs = EVIDENCE_DOCS.filter(d => {
+    if (currentTag && !d.tags.includes(currentTag)) return false;
+    if (currentSent !== 'all' && d.sentiment !== currentSent) return false;
+    if (q && !(d.title + ' ' + d.snippet + ' ' + d.source).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const body = document.getElementById('modalBody');
+  if (!docs.length) {
+    body.innerHTML = '<div style="text-align:center;color:#64748b;padding:28px;">該当する根拠記事・投稿がありません。フィルター条件を変更してください。</div>';
+    return;
+  }
+  body.innerHTML = '<div style="font-size:12px;color:#64748b;margin-bottom:4px;">表示中：<strong>' + docs.length + '件</strong>（すべてMeltwater実測の実在URL）</div>' +
+    docs.map(d => `
+      <div class="doc-item">
+        <div class="doc-meta">
+          <span>📅 ${esc(d.date || '期間内')}</span>
+          <span class="pill-indigo">${esc(platLabel(d.platform))}</span>
+          <span><strong>${esc(d.source)}</strong></span>
+          ${sentBadge(d.sentiment)}
+        </div>
+        <div class="doc-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)} ↗</a></div>
+        <div class="doc-snip">${esc(d.snippet)}</div>
+      </div>
+    `).join('');
+}
+
+function copyPrompt(id, btn) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'コピーしました ✓';
+    setTimeout(() => btn.textContent = orig, 1600);
+  });
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEvidence(); });
+
+// Charts
+Chart.defaults.font.family = '"Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif';
+Chart.defaults.color = '#475569';
+
+// 1. Daily Trend Chart
+const dailyLabels = REPORT_DATA.overall.daily.map(d => d.date.slice(5));
+const dailyCounts = REPORT_DATA.overall.daily.map(d => d.count);
+const dailyReach = REPORT_DATA.overall.daily.map(d => Number((d.reach / 1e8).toFixed(2)));
+
+new Chart(document.getElementById('dailyChart'), {
+  type: 'bar',
+  data: {
+    labels: dailyLabels,
+    datasets: [
+      {
+        label: '日次言及数（件）',
+        data: dailyCounts,
+        backgroundColor: dailyCounts.map(v => v >= 38 ? '#eab308' : 'rgba(79, 70, 229, 0.72)'),
+        borderRadius: 3,
+        yAxisID: 'y',
+      },
+      {
+        type: 'line',
+        label: '推定リーチ（億）',
+        data: dailyReach,
+        borderColor: '#0d9488',
+        backgroundColor: 'rgba(13, 148, 136, 0.1)',
+        borderWidth: 2,
+        pointRadius: 0,
+        tension: 0.25,
+        yAxisID: 'y1',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    onClick: (_, el) => {
+      if (!el.length) return;
+      const d = REPORT_DATA.overall.daily[el[0].index].date;
+      if (d === '2026-09-30') openEvidence('spike_0930', '9/30 最大スパイク（104件）');
+      else if (d === '2026-11-20') openEvidence('spike_1120', '11/20 第2スパイク（65件）');
+      else if (d === '2026-11-24') openEvidence('spike_1124', '11/24 第3スパイク（48件）');
+      else if (d === '2026-12-03') openEvidence('spike_1203', '12/3 第4スパイク（38件）');
+      else openEvidence('all_mcc', 'マツキヨココカラ 化粧品PB 全体根拠');
+    },
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11.5 } } } },
+    scales: {
+      x: { ticks: { maxTicksLimit: 12, font: { size: 10.5 } }, grid: { display: false } },
+      y: { beginAtZero: true, title: { display: true, text: '言及数（件）', font: { size: 11 } } },
+      y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: '推定リーチ（億）', font: { size: 11 } } }
+    }
+  }
+});
+
+// 2. Platform Breakdown Doughnut
+const plat = REPORT_DATA.overall.platforms;
+new Chart(document.getElementById('platformChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['X (Twitter)', '報道・美容メディア', 'Instagram', 'YouTube', 'Pinterest', '口コミ・掲示板等'],
+    datasets: [{
+      data: [plat.twitter, plat.news, plat.instagram, plat.youtube, plat.pinterest, plat.other],
+      backgroundColor: ['#1e3a8a', '#eab308', '#e11d48', '#dc2626', '#0d9488', '#94a3b8'],
+      borderWidth: 2,
+      borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '58%',
+    onClick: (_, el) => {
+      if (!el.length) return;
+      if (el[0].index === 1) openEvidence('mcc_news', '報道・美容メディア記事（275件）');
+      else openEvidence('mcc_sns', 'SNS・生活者口コミ投稿（1,167件）');
+    },
+    plugins: { legend: { position: 'right', labels: { boxWidth: 11, font: { size: 11.5 } } } }
+  }
+});
+
+// 3. Brand Volume Stacked Bar (News vs SNS)
+new Chart(document.getElementById('brandVolChart'), {
+  type: 'bar',
+  data: {
+    labels: REPORT_DATA.brands.map(b => b.short),
+    datasets: [
+      { label: 'SNS・口コミ', data: REPORT_DATA.brands.map(b => b.snsCount), backgroundColor: '#4f46e5', borderRadius: 4 },
+      { label: '報道・美容メディア', data: REPORT_DATA.brands.map(b => b.newsCount), backgroundColor: '#eab308', borderRadius: 4 },
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    onClick: (_, el) => {
+      if (!el.length) return;
+      const b = REPORT_DATA.brands[el[0].index];
+      openEvidence(b.tag, b.key + '（' + b.count + '件）');
+    },
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11.5 } } } },
+    scales: {
+      x: { stacked: true, beginAtZero: true },
+      y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11.5, weight: 'bold' } } }
+    }
+  }
+});
+
+// 4. Brand Engagement & Positive %
+new Chart(document.getElementById('brandEngChart'), {
+  type: 'bar',
+  data: {
+    labels: REPORT_DATA.brands.map(b => b.short),
+    datasets: [
+      { label: '総エンゲージメント', data: REPORT_DATA.brands.map(b => b.engagement), backgroundColor: 'rgba(13, 148, 136, 0.8)', borderRadius: 4, yAxisID: 'y' },
+      { type: 'line', label: 'ポジティブ比率（%）', data: REPORT_DATA.brands.map(b => b.posPct), borderColor: '#e11d48', backgroundColor: '#e11d48', borderWidth: 2.5, pointRadius: 4, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    onClick: (_, el) => {
+      if (!el.length) return;
+      const b = REPORT_DATA.brands[el[0].index];
+      openEvidence(b.tag, b.key + '（' + b.count + '件）');
+    },
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11.5 } } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10.5 } } },
+      y: { beginAtZero: true, title: { display: true, text: 'エンゲージメント', font: { size: 11 } } },
+      y1: { beginAtZero: true, max: 50, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'ポジティブ（%）', font: { size: 11 } } }
+    }
+  }
+});
+
+// 5. Competitor SOV Doughnut
+new Chart(document.getElementById('compSovChart'), {
+  type: 'doughnut',
+  data: {
+    labels: REPORT_DATA.competitors.map(c => c.short + ' (' + c.sov + '%)'),
+    datasets: [{
+      data: REPORT_DATA.competitors.map(c => c.count),
+      backgroundColor: ['#1e3a8a', '#0d9488', '#eab308', '#64748b', '#94a3b8'],
+      borderWidth: 2,
+      borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '56%',
+    onClick: (_, el) => {
+      if (!el.length) return;
+      const c = REPORT_DATA.competitors[el[0].index];
+      openEvidence(c.tag, c.key + '（' + c.count + '件）');
+    },
+    plugins: { legend: { position: 'right', labels: { boxWidth: 11, font: { size: 11.5 } } } }
+  }
+});
+
+// 6. Competitor News vs SNS Mix
+new Chart(document.getElementById('compMixChart'), {
+  type: 'bar',
+  data: {
+    labels: REPORT_DATA.competitors.map(c => c.short),
+    datasets: [
+      { label: 'SNS・口コミ（%）', data: REPORT_DATA.competitors.map(c => c.snsPct), backgroundColor: '#4f46e5', borderRadius: 4 },
+      { label: '報道（%）', data: REPORT_DATA.competitors.map(c => c.newsPct), backgroundColor: '#eab308', borderRadius: 4 },
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    onClick: (_, el) => {
+      if (!el.length) return;
+      const c = REPORT_DATA.competitors[el[0].index];
+      openEvidence(c.tag, c.key + '（' + c.count + '件）');
+    },
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11.5 } } } },
+    scales: {
+      x: { stacked: true, max: 100, ticks: { callback: v => v + '%' } },
+      y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11.5 } } }
+    }
+  }
+});
+
+// 7. Consumer Voice Themes Chart
+new Chart(document.getElementById('themeChart'), {
+  type: 'bar',
+  data: {
+    labels: REPORT_DATA.themes.map(t => t.key),
+    datasets: [{
+      label: '言及件数（件）',
+      data: REPORT_DATA.themes.map(t => t.count),
+      backgroundColor: ['#1e3a8a', '#e11d48', '#eab308', '#0d9488'],
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    onClick: (_, el) => {
+      if (!el.length) return;
+      const t = REPORT_DATA.themes[el[0].index];
+      openEvidence(t.tag, t.key + '（' + t.count + '件）');
+    },
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true },
+      y: { grid: { display: false }, ticks: { font: { size: 12, weight: 'bold' } } }
+    }
+  }
+});
+</script>
+</body>
+</html>
