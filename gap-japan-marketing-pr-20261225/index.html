@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d2240'/%3E%3Crect x='4' y='24' width='24' height='4' rx='2' fill='%23d97706'/%3E%3C/svg%3E">
+<title>ギャップジャパン株式会社 マーケティング・PR向け ブランド＆競合動向分析レポート（90日間）</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --brand: #0d2240;
+  --brand-mid: #1e3a5f;
+  --brand-soft: #eff6ff;
+  --accent: #b45309;
+  --accent-light: #fef3c7;
+  --pos: #059669;
+  --pos-bg: #ecfdf5;
+  --neg: #dc2626;
+  --neg-bg: #fef2f2;
+  --neu: #475569;
+  --neu-bg: #f1f5f9;
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  background: linear-gradient(135deg, #071326 0%, #0d2240 58%, #1d3b66 100%);
+  color: #ffffff;
+  padding: 38px 24px 32px;
+  border-bottom: 3px solid #d97706;
+}
+.hero-inner { max-width: 1180px; margin: 0 auto; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(217, 119, 6, 0.22); border: 1px solid rgba(253, 230, 138, 0.42);
+  padding: 4px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.02em; margin-bottom: 14px; color: #fde68a;
+}
+.hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.32; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.88); max-width: 920px; margin-bottom: 18px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 12.5px; color: rgba(255,255,255,0.86); }
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav a {
+  white-space: nowrap; text-decoration: none; color: var(--muted);
+  font-size: 12.5px; font-weight: 600; padding: 12px 10px; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.nav a:hover { color: var(--brand); border-bottom-color: var(--brand); }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 68px; }
+section { margin-bottom: 36px; scroll-margin-top: 64px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.sec-title { font-size: 18.5px; font-weight: 800; color: var(--brand); display: inline-flex; align-items: center; gap: 10px; }
+.sec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--brand); color: #fff; font-size: 11px; font-weight: 800;
+  padding: 2px 8px; border-radius: 6px; letter-spacing: 0.04em;
+}
+.sec-note { font-size: 12px; color: var(--muted); }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.card-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.clickable { cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease; }
+.clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13,34,64,0.09); border-color: #94a3b8; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--brand); }
+.kpi.accent::before { background: #d97706; }
+.kpi.pos::before { background: var(--pos); }
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.kpi-val { font-size: 27px; font-weight: 800; color: var(--brand); line-height: 1.15; margin-bottom: 6px; }
+.kpi-sub { font-size: 12px; color: var(--ink-2); line-height: 1.48; }
+.kpi-hint { font-size: 11px; color: var(--accent); font-weight: 700; margin-top: 8px; }
+.exec-box {
+  background: #ffffff; border: 1px solid var(--line); border-left: 4px solid var(--brand);
+  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+}
+.exec-box h3 { font-size: 15px; font-weight: 800; color: var(--brand); margin-bottom: 10px; }
+.exec-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
+.exec-list li { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; padding-left: 18px; position: relative; }
+.exec-list li::before { content: "■"; position: absolute; left: 0; top: 1px; color: #d97706; font-size: 10px; }
+.exec-list strong { color: var(--ink); }
+.grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+.grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.chart-wrap { position: relative; height: 295px; width: 100%; }
+.chart-wrap.sm { height: 255px; }
+.peak-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.peak-card {
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px;
+}
+.peak-date { font-size: 12px; font-weight: 800; color: var(--brand); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+.peak-cnt { background: var(--accent-light); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.peak-txt { font-size: 12.5px; color: var(--ink-2); line-height: 1.52; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  padding: 10px 10px; border-bottom: 2px solid var(--line); white-space: nowrap;
+}
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { padding: 11px 10px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; }
+.clickable-row { cursor: pointer; transition: background .12s; }
+.clickable-row:hover { background: #f1f5f9; }
+.highlight-row { background: #eff6ff; }
+.highlight-row:hover { background: #dbeafe; }
+.muted-sm { font-size: 11px; color: var(--muted); }
+.row-link { font-size: 11.5px; color: var(--brand); font-weight: 700; white-space: nowrap; }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.badge.pos { background: var(--pos-bg); color: var(--pos); }
+.badge.neg { background: var(--neg-bg); color: var(--neg); }
+.badge.neu { background: var(--neu-bg); color: var(--neu); }
+.badge.blue { background: var(--blue-bg); color: var(--blue); }
+.badge.brand { background: var(--brand); color: #fff; font-size: 10px; margin-left: 4px; }
+.sent-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.sent-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.sent-box h4 { font-size: 12.5px; font-weight: 800; color: var(--brand); margin-bottom: 8px; }
+.sent-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #e2e8f0; margin-bottom: 7px; }
+.sent-leg { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: var(--ink-2); }
+.action-card {
+  background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--brand);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+}
+.action-card.accent { border-top-color: #d97706; }
+.action-tag { font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.03em; }
+.action-card h3 { font-size: 15px; font-weight: 800; color: var(--brand); margin-bottom: 8px; line-height: 1.4; }
+.action-card p { font-size: 13px; color: var(--ink-2); line-height: 1.62; }
+.prompt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.prompt-card {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px;
+  border: 1px solid #1e293b;
+}
+.prompt-label { font-size: 11px; font-weight: 700; color: #fde68a; margin-bottom: 6px; }
+.prompt-text { font-size: 12.5px; line-height: 1.6; color: #f8fafc; font-family: inherit; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.filter-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .14s;
+}
+.filter-btn:hover { border-color: var(--brand); color: var(--brand); }
+.filter-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.ev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.ev-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 15px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.ev-title { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.42; }
+.ev-excerpt { font-size: 12.2px; color: var(--ink-2); line-height: 1.55; }
+.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; padding-top: 4px; }
+.ev-link:hover { text-decoration: underline; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #f8fafc; border-radius: 14px; max-width: 820px; width: 100%;
+  max-height: 85vh; display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 20px 50px rgba(15,23,42,0.28);
+}
+.modal-head {
+  background: var(--brand); color: #fff; padding: 15px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.modal-head h3 { font-size: 15px; font-weight: 800; }
+.modal-close {
+  background: rgba(255,255,255,0.16); border: none; color: #fff; width: 30px; height: 30px;
+  border-radius: 8px; font-size: 18px; cursor: pointer; line-height: 1;
+}
+.modal-body { padding: 16px 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.modal-count { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.footnote { font-size: 11.8px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
+footer {
+  max-width: 1180px; margin: 0 auto; padding: 22px 24px 44px;
+  border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+}
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+@media (max-width: 960px) {
+  .kpi-grid, .exec-list, .grid-2, .grid-2-eq, .grid-3, .peak-cards, .prompt-grid, .ev-grid, .sent-split {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Meltwater MCP リアルタイム分析｜ギャップジャパン株式会社 マーケティング・PR向け</div>
+    <h1>Gap Japan ＆ Banana Republic<br>日本市場 報道・SNS ブランド動向＆競合分析レポート（90日間）</h1>
+    <p class="hero-sub">秋冬シーズン〜ホリデー／ブラックフライデー期における Gap・Banana Republic の報道露出、SNS生活者ボイス、キャンペーン反響、および主要グローバルカジュアル競合4社比較を、非アパレルノイズを徹底除外した実データで可視化しました。</p>
+    <div class="hero-meta">
+      <span>📅 集計期間：2026年9月27日〜2026年12月25日（90日間・JST）</span>
+      <span>🌐 対象：日本語 報道メディア・X・Instagram・YouTube・ブログ・掲示板等</span>
+      <span>🔍 クリック操作：各KPI・グラフ・表をクリックすると実在記事／投稿（145件収録）を確認できます</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#summary">01 サマリー</a>
+    <a href="#trend">02 日次推移＆キャンペーン</a>
+    <a href="#lines">03 ライン・施策別比較</a>
+    <a href="#competitors">04 競合4社比較</a>
+    <a href="#voices">05 生活者ボイス＆媒体構成</a>
+    <a href="#actions">06 マーケ・PR示唆＆AI活用</a>
+    <a href="#evidence">07 根拠記事・投稿一覧</a>
+  </div>
+</nav>
+
+<main>
+  <section id="summary">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">01</span>エグゼクティブサマリー</h2>
+      <span class="sec-note">※すべての数値はMeltwater MCPリアルタイム実測（非アパレル語・併設フォトブース等のノイズ除外済み）</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi clickable" onclick="openModal('gap', 'Gap Japanグループ全体：主要報道・SNS')">
+        <div class="kpi-label">グループ総言及数（90日間）</div>
+        <div class="kpi-val">17,818<span style="font-size:15px;font-weight:700;">件</span></div>
+        <div class="kpi-sub">Gap単体 14,015件 ／ Banana Republic 4,375件（推定リーチ 384.1億）</div>
+        <div class="kpi-hint">クリックして実在投稿を見る ↗</div>
+      </div>
+      <div class="kpi accent clickable" onclick="openModal('news', '報道・メディア露出：主要記事')">
+        <div class="kpi-label">報道・メディア露出</div>
+        <div class="kpi-val">3,268<span style="font-size:15px;font-weight:700;">件</span></div>
+        <div class="kpi-sub">構成比 <strong>18.3%</strong>（競合4社中2位）／ 報道ネガティブ率 <strong>0.1%（わずか2件）</strong></div>
+        <div class="kpi-hint">クリックして報道記事を見る ↗</div>
+      </div>
+      <div class="kpi pos clickable" onclick="openModal('social', 'SNS生活者ボイス：高エンゲージメント投稿')">
+        <div class="kpi-label">全体ポジティブ比率（4社首位）</div>
+        <div class="kpi-val">33.1<span style="font-size:15px;font-weight:700;">%</span></div>
+        <div class="kpi-sub">SNSポジティブ <strong>38.2%</strong> vs ネガティブ 2.0%（ポジ/ネガ比 <strong>16.8倍</strong>）</div>
+        <div class="kpi-hint">クリックしてSNS反響を見る ↗</div>
+      </div>
+      <div class="kpi clickable" onclick="openModal('holiday', 'ホリデー＆ブラックフライデー：関連報道・SNS')">
+        <div class="kpi-label">コラボ＆ホリデー施策反響</div>
+        <div class="kpi-val">6,978<span style="font-size:15px;font-weight:700;">件</span></div>
+        <div class="kpi-sub">コラボ・GAP MUSIC 4,112件（ネガ0.2%）／ ホリデー・BF 2,866件（Eng 124,284）</div>
+        <div class="kpi-hint">クリックして施策記事を見る ↗</div>
+      </div>
+    </div>
+
+    <div class="exec-box">
+      <h3>マーケティング・PR視点での4大ハイライト</h3>
+      <ul class="exec-list">
+        <li><strong>グローバル競合4社中「好意度ダントツ首位（33.1%）」</strong>：ZARA（25.6%）、Levi's（15.8%）、H&M（13.8%）を大きく上回るポジティブ率を記録。報道ネガティブ率も <strong>0.1%</strong> と極めて健全なブランド資産を維持。</li>
+        <li><strong>「定番アイテム×Y2K再評価」が最大のUGCドライバー</strong>：ロゴパーカー・デニム・秋冬コーデ文脈が <strong>8,822件（ポジティブ35.1%・Eng 394,497）</strong> と全テーマ首位。Xの自然発話（爆美女コーデ等）と <code>#gapstaff</code> スタッフ投稿が共鳴。</li>
+        <li><strong>Banana Republicは「報道比率23.7%・ポジティブ37.6%」の高品質ポジション</strong>：岸優太さん（Number_i）の誕生日×撮影1周年（9/29・882件）が90日間最大スパイクを生み、アンバサダー施策の長期ロングテール効果を実証。</li>
+        <li><strong>ブラックフライデー（11/19〜30）＆GAP MUSIC（木村カエラ・LEX等）が年末山場を形成</strong>：ロゴパーカー2,490円の価格インパクト報道と「Give your gift.」のカルチャー発信が連動し、高いエンゲージメントを獲得。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="trend">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">02</span>90日間 日次推移 ＆ 主要キャンペーン反応</h2>
+      <span class="sec-note">グラフクリックで主要報道・SNSを表示（2026/09/27〜12/25）</span>
+    </div>
+    <div class="card">
+      <div class="card-title">Gap Japan グループ 日次言及数推移（総計 17,818件）</div>
+      <div class="card-sub">秋冬立ち上がり・大型コラボ再販・ブラックフライデー・ホリデー音楽キャンペーンの4つの明確な山場を確認</div>
+      <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      <div class="peak-cards">
+        <div class="peak-card clickable" onclick="openModal('banana', 'Banana Republic ＆ 9/29スパイク関連')">
+          <div class="peak-date"><span>① 9/29：Banana Republic アンバサダー1周年波及</span><span class="peak-cnt">882件（90日最大）</span></div>
+          <div class="peak-txt">岸優太さんのお誕生日に合わせ、Banana Republic撮影ロケ地（京都・するがや祇園下里）の感謝投稿やファン言及が急拡散。過去タイアップの長期ブランド想起力を証明。</div>
+        </div>
+        <div class="peak-card clickable" onclick="openModal('collab', '10月上旬：コラボ再販・浅草ROX・GAP MUSIC')">
+          <div class="peak-date"><span>② 10/1〜10/10：大型コラボ再販＆浅草ROX初出店</span><span class="peak-cnt">最大 451件/日</span></div>
+          <div class="peak-txt">浅草ROX初出店（10/1）、ヘイリー・ビーバーコラボ完売デニム再販（10/6）、ヴィクトリア・ベッカム第2弾（10/21）、GAP MUSIC Vol.2（10/14）が報道露出を連続牽引。</div>
+        </div>
+        <div class="peak-card clickable" onclick="openModal('holiday', '11/19〜11/20：ブラックフライデー開幕＆コーデ拡散')">
+          <div class="peak-date"><span>③ 11/19〜11/20：ブラックフライデー2026開幕</span><span class="peak-cnt">668件（2位ピーク）</span></div>
+          <div class="peak-txt">11/19開始の「ブラックフライデー2026」（GAPロゴパーカー7,990円→2,490円・最大50%OFF）報道に加え、Xで「冬の爆美女コーデ、GAPで組むと…」投稿がバイラル化。</div>
+        </div>
+        <div class="peak-card clickable" onclick="openModal('holiday', '11/30〜12/1：BF最終日・GAP MUSIC Vol.4・デニムバッグ')">
+          <div class="peak-date"><span>④ 11/30〜12/1：ホリデー本格化＆デニムバッグ再入荷</span><span class="peak-cnt">421〜327件/日</span></div>
+          <div class="peak-txt">BF最終日の駆け込み購入投稿に加え、木村カエラさん出演のGAP MUSIC Vol.4「Give your gift.」、米で話題の「Gap初のデニムバッグ」再入荷報道（12/1）が話題を継続。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lines">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">03</span>ライン別・キャンペーン別パフォーマンス比較</h2>
+      <span class="sec-note">各棒グラフ・行をクリックすると該当テーマの根拠記事・投稿を表示</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">ライン・キャンペーン別 言及数比較（90日間）</div>
+        <div class="card-sub">複数テーマにまたがる投稿は各テーマで重複計上（母数：17,818件）</div>
+        <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">ライン・施策別 ポートフォリオ所見</div>
+        <div class="card-sub">マーケティング・PR投資対効果の現在地</div>
+        <ul class="exec-list" style="grid-template-columns:1fr;gap:12px;">
+          <li><strong>Gap定番アパレル（8,144件・リーチ261.1億）</strong>：パーカー・デニム・ロンT等への自然想起が中核。2色買い・美シルエット評価など商品力起点の好意発話が強い。</li>
+          <li><strong>Banana Republic（4,375件・Pos 37.6%）</strong>：4ライン中トップの好意度と報道比率（23.7%）。VERY等のファッション誌露出と大人カジュアル需要が堅調。</li>
+          <li><strong>コラボ・GAP MUSIC（4,112件・Neg 0.2%）</strong>：ヘイリー・ビーバー、ヴィクトリア・ベッカム、木村カエラ、LEX起用がブランド鮮度を底上げし、ネガティブは極小。</li>
+          <li><strong>ホリデー・BF（2,866件・Eng 124,284）</strong>：件数比あたりのエンゲージメント密度が全施策中トップ（43.4/件）。価格訴求とギフト文脈の両輪が機能。</li>
+          <li><strong>babyGap / GapKids（1,763件・Pos 24.2%）</strong>：双子・出産祝い・ブラナンベア等のファミリー需要が安定。ギフト期・新生活期のUGC育成余地が大きい領域。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ライン・キャンペーン領域</th>
+              <th class="num">言及数</th>
+              <th class="num">推定リーチ</th>
+              <th class="num">エンゲージメント</th>
+              <th class="num">ポジティブ率</th>
+              <th class="num">ネガティブ率</th>
+              <th class="num">根拠確認</th>
+            </tr>
+          </thead>
+          <tbody>
+  <tr class="clickable-row" onclick="openModal('apparel', 'Gap定番アパレル（パーカー・デニム等）：根拠記事・投稿')">
+    <td><strong>Gap定番アパレル（パーカー・デニム等）</strong></td>
+    <td class="num"><strong>8,144</strong></td>
+    <td class="num">261.1億</td>
+    <td class="num">269,844</td>
+    <td class="num"><span class="badge pos">27.8%</span></td>
+    <td class="num"><span class="badge neg">1.6%</span></td>
+    <td class="num"><span class="row-link">根拠を見る ↗</span></td>
+  </tr>
+
+  <tr class="clickable-row" onclick="openModal('banana', 'Banana Republic：根拠記事・投稿')">
+    <td><strong>Banana Republic</strong></td>
+    <td class="num"><strong>4,375</strong></td>
+    <td class="num">124.3億</td>
+    <td class="num">64,827</td>
+    <td class="num"><span class="badge pos">37.6%</span></td>
+    <td class="num"><span class="badge neg">3.5%</span></td>
+    <td class="num"><span class="row-link">根拠を見る ↗</span></td>
+  </tr>
+
+  <tr class="clickable-row" onclick="openModal('collab', 'コラボ・GapStudio・GAP MUSIC：根拠記事・投稿')">
+    <td><strong>コラボ・GapStudio・GAP MUSIC</strong></td>
+    <td class="num"><strong>4,112</strong></td>
+    <td class="num">167.4億</td>
+    <td class="num">118,188</td>
+    <td class="num"><span class="badge pos">22.3%</span></td>
+    <td class="num"><span class="badge neu">0.2%</span></td>
+    <td class="num"><span class="row-link">根拠を見る ↗</span></td>
+  </tr>
+
+  <tr class="clickable-row" onclick="openModal('store', '店舗・アウトレット・新店：根拠記事・投稿')">
+    <td><strong>店舗・アウトレット・新店</strong></td>
+    <td class="num"><strong>3,098</strong></td>
+    <td class="num">112.1億</td>
+    <td class="num">68,604</td>
+    <td class="num"><span class="badge pos">18%</span></td>
+    <td class="num"><span class="badge neu">0.6%</span></td>
+    <td class="num"><span class="row-link">根拠を見る ↗</span></td>
+  </tr>
+
+  <tr class="clickable-row" onclick="openModal('holiday', 'ホリデー・ブラックフライデー：根拠記事・投稿')">
+    <td><strong>ホリデー・ブラックフライデー</strong></td>
+    <td class="num"><strong>2,866</strong></td>
+    <td class="num">76.7億</td>
+    <td class="num">124,284</td>
+    <td class="num"><span class="badge pos">22.7%</span></td>
+    <td class="num"><span class="badge neu">0.5%</span></td>
+    <td class="num"><span class="row-link">根拠を見る ↗</span></td>
+  </tr>
+
+  <tr class="clickable-row" onclick="openModal('baby', 'babyGap / GapKids：根拠記事・投稿')">
+    <td><strong>babyGap / GapKids</strong></td>
+    <td class="num"><strong>1,763</strong></td>
+    <td class="num">77.5億</td>
+    <td class="num">22,608</td>
+    <td class="num"><span class="badge pos">24.2%</span></td>
+    <td class="num"><span class="badge neu">0.9%</span></td>
+    <td class="num"><span class="row-link">根拠を見る ↗</span></td>
+  </tr>
+</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="competitors">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">04</span>競合グローバル・カジュアルアパレル4社比較（日本市場）</h2>
+      <span class="sec-note">各社ともアパレル文脈アンカー＋ノイズ除外済み（90日間・日本語）</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card">
+        <div class="card-title">競合4社 言及数 ＆ 報道／SNS構成</div>
+        <div class="card-sub">バーをクリックすると各ブランドの根拠記事・投稿を表示</div>
+        <div class="chart-wrap sm"><canvas id="compVolChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">競合4社 ポジティブ率 vs ネガティブ率比較</div>
+        <div class="card-sub">Gap Japanはポジティブ率 33.1% で4社中ダントツ首位</div>
+        <div class="chart-wrap sm"><canvas id="compSentChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ブランド</th>
+              <th class="num">総言及数</th>
+              <th class="num">4社内SOV</th>
+              <th class="num">報道露出（比率）</th>
+              <th class="num">SNS等</th>
+              <th class="num">ポジティブ率</th>
+              <th class="num">ネガティブ率</th>
+              <th class="num">推定リーチ</th>
+            </tr>
+          </thead>
+          <tbody>
+  <tr class="clickable-row " onclick="openModal('zara', 'ZARA：根拠記事・投稿')">
+    <td><strong>ZARA</strong></td>
+    <td class="num"><strong>55,292</strong></td>
+    <td class="num">45.2%</td>
+    <td class="num">7,413 <span class="muted-sm">(13.4%)</span></td>
+    <td class="num">47,879</td>
+    <td class="num"><span class="badge neu">25.6%</span></td>
+    <td class="num"><span class="badge neg">5%</span></td>
+    <td class="num">1351.0億</td>
+  </tr>
+
+  <tr class="clickable-row " onclick="openModal('levis', 'Levi's：根拠記事・投稿')">
+    <td><strong>Levi's</strong></td>
+    <td class="num"><strong>30,398</strong></td>
+    <td class="num">24.8%</td>
+    <td class="num">7,122 <span class="muted-sm">(23.4%)</span></td>
+    <td class="num">23,276</td>
+    <td class="num"><span class="badge neu">15.8%</span></td>
+    <td class="num"><span class="badge neg">6.1%</span></td>
+    <td class="num">525.4億</td>
+  </tr>
+
+  <tr class="clickable-row " onclick="openModal('hm', 'H&M：根拠記事・投稿')">
+    <td><strong>H&M</strong></td>
+    <td class="num"><strong>18,885</strong></td>
+    <td class="num">15.4%</td>
+    <td class="num">2,270 <span class="muted-sm">(12%)</span></td>
+    <td class="num">16,615</td>
+    <td class="num"><span class="badge neu">13.8%</span></td>
+    <td class="num"><span class="badge neu">1.6%</span></td>
+    <td class="num">343.8億</td>
+  </tr>
+
+  <tr class="clickable-row highlight-row" onclick="openModal('gap', 'Gap Japan（Gap＋BR）：根拠記事・投稿')">
+    <td><strong>Gap Japan（Gap＋BR）</strong> <span class="badge brand">自社</span></td>
+    <td class="num"><strong>17,818</strong></td>
+    <td class="num">14.6%</td>
+    <td class="num">3,268 <span class="muted-sm">(18.3%)</span></td>
+    <td class="num">14,550</td>
+    <td class="num"><span class="badge pos">33.1%</span></td>
+    <td class="num"><span class="badge neu">2%</span></td>
+    <td class="num">384.1億</td>
+  </tr>
+</tbody>
+        </table>
+      </div>
+      <p class="footnote">※国内マス市場の参考ベンチマークとして、同期間のUNIQLO（ユニクロ）は758,825件（報道4.8%／ポジティブ22.3%／ネガティブ9.2%）。Gap Japanはグローバルカジュアル4社の中でSOV 14.6%（4位・H&Mと僅差）ながら、<strong>報道比率（18.3%・2位）</strong>と<strong>ポジティブ率（33.1%・首位）</strong>で明確な質的優位を確立しています。</p>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">05</span>マーケティング・PRに直結する生活者ボイス ＆ 媒体構成</h2>
+      <span class="sec-note">生活者がGap・Banana Republicを語る4大文脈と報道／SNSの論調差</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">生活者ボイス 4大テーマ別 言及数（クリックで原文確認）</div>
+        <div class="card-sub">「定番・Y2K・コーデ再評価」が8,822件・ポジティブ35.1%で圧倒的トップ</div>
+        <div class="chart-wrap sm"><canvas id="voiceChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">プラットフォーム構成 ＆ 報道 vs SNS 論調比較</div>
+        <div class="card-sub">X（56.0%）＋Instagram（19.1%）＋報道（18.3%）のバランス型</div>
+        <div class="chart-wrap sm" style="height:190px;"><canvas id="platChart"></canvas></div>
+        <div class="sent-split">
+          <div class="sent-box">
+            <h4>報道・メディア（3,268件）</h4>
+            <div class="sent-bar">
+              <div style="width:10.2%;background:#059669;"></div>
+              <div style="width:89.6%;background:#94a3b8;"></div>
+              <div style="width:0.2%;background:#dc2626;"></div>
+            </div>
+            <div class="sent-leg"><span>Pos <strong>10.2%</strong></span><span>Neu 89.6%</span><span>Neg <strong>0.1%</strong></span></div>
+          </div>
+          <div class="sent-box">
+            <h4>SNS・生活者投稿（14,550件）</h4>
+            <div class="sent-bar">
+              <div style="width:38.2%;background:#059669;"></div>
+              <div style="width:59.4%;background:#94a3b8;"></div>
+              <div style="width:2.4%;background:#dc2626;"></div>
+            </div>
+            <div class="sent-leg"><span>Pos <strong>38.2%</strong></span><span>Neu 59.4%</span><span>Neg 2.4%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="actions">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">06</span>マーケティング・PR向けアクション示唆 ＆ 生成AI（MCP）活用例</h2>
+      <span class="sec-note">実データから導く2027年春夏（SS）に向けた優先打ち手</span>
+    </div>
+    <div class="grid-3">
+      <div class="action-card">
+        <div class="action-tag">STRATEGY 01｜SNS SOV拡大</div>
+        <h3>「好意度首位（33.1%）」をZARA・H&M対抗の話題量へ転換</h3>
+        <p>購入・着用者の満足度は競合4社中ダントツ首位。高反応を生む「シンプル×美シルエット（爆美女コーデ型）」や <code>#gapstaff</code> 店舗スタッフ発信を、XとInstagramリールの横断企画で組織的に増幅することで、低コストにSOVを押し上げられます。</p>
+      </div>
+      <div class="action-card accent">
+        <div class="action-tag">STRATEGY 02｜PR×購買導線</div>
+        <h3>報道ネガ0.1%の強いPR資産を「SNS二次波及」に接続</h3>
+        <p>ヘイリー・ビーバー、ヴィクトリア・ベッカム、Gap初デニムバッグ、浅草ROX新店など編集報道の質は極めて高い一方、報道→SNS拡散の連動に伸びしろがあります。記事公開48時間以内のインフルエンサー・スタッフ着画同時投下を標準化するのが有効です。</p>
+      </div>
+      <div class="action-card">
+        <div class="action-tag">STRATEGY 03｜BR＆ファミリー育成</div>
+        <h3>Banana Republicのロングテール力とbabyGapギフト需要の最大化</h3>
+        <p>Banana Republicはアンバサダー起用から1年後も最大スパイクを生む強いファン資産を保有。またbabyGap（1,763件・Pos 24.2%）はブラナンベア・出産祝い・新生活ギフト軸でママ層コミュニティ（VERY系・育児SNS）とのタイアップ強化が狙い目です。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">Meltwater MCP × 生成AI（Claude / ChatGPT等）活用プロンプト例</div>
+      <div class="card-sub">貴社マーケティング・PRチームが日常業務でそのまま使えるリアルタイム分析プロンプト</div>
+      <div class="prompt-grid">
+        <div class="prompt-card">
+          <div class="prompt-label">PROMPT 01｜キャンペーン効果測定（週次PR報告）</div>
+          <div class="prompt-text">「直近14日間のGap Japanの『ホリデー／春の新作キャンペーン』について、報道露出数・主要掲載媒体・X/Instagramでのエンゲージメント上位投稿を抽出し、前月キャンペーン比の論調変化を役員向け3行サマリーにまとめて。」</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-label">PROMPT 02｜競合ベンチマーク＆トレンド検知</div>
+          <div class="prompt-text">「直近30日間の日本市場で、ZARA・H&M・Levi'sとGapのデニム・スウェット領域のSNS言及を比較し、競合でバズっているシルエットや価格帯・コラボ企画と、Gapが勝っている強みポイントを一覧化して。」</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-label">PROMPT 03｜スタッフ・インフルエンサー施策の最適化</div>
+          <div class="prompt-text">「InstagramとXで『#gapコーデ』『#gapstaff』『Banana Republic』を含む投稿のうち、直近60日で保存・いいね反応が高い着こなしテーマと頻出ハッシュタグを分析し、来月のSNS企画案を5本提案して。」</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-label">PROMPT 04｜babyGap / ギフト需要の生活者インサイト抽出</div>
+          <div class="prompt-text">「直近90日間のbabyGap・GapKids・ブラナンベアに関するSNS投稿から、購入動機（出産祝い・双子コーデ・セール買い等）とサイズ感・価格に対するリアルな声を分類し、春のギフトLP向け訴求コピー案を作成して。」</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">07</span>根拠記事・投稿一覧（実在ソース確認）</h2>
+      <span class="sec-note">Meltwater MCPで取得した全 145 件の実在URLからテーマ別に閲覧可能</span>
+    </div>
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-tag="gap">Gapグループ全体</button>
+      <button class="filter-btn" data-tag="news">報道・メディア</button>
+      <button class="filter-btn" data-tag="social">SNS（X / IG等）</button>
+      <button class="filter-btn" data-tag="banana">Banana Republic</button>
+      <button class="filter-btn" data-tag="collab">コラボ・GAP MUSIC</button>
+      <button class="filter-btn" data-tag="holiday">ホリデー・BF</button>
+      <button class="filter-btn" data-tag="baby">babyGap / Kids</button>
+      <button class="filter-btn" data-tag="store">店舗・アウトレット</button>
+      <button class="filter-btn" data-tag="comp">競合（ZARA/H&M/Levi's）</button>
+    </div>
+    <div class="ev-grid" id="evGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div>データソース：Meltwater MCP（2026年9月27日〜2026年12月25日 JST・日本語）｜ノイズ除外済み（ギャップ萌え／ジェンダーギャップ／JGAP／併設PHOTOISMフレーム告知等）</div>
+  <div>Prepared by Meltwater Japan｜ギャップジャパン株式会社 マーケティング・PR様向けプレビューレポート</div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">根拠記事・投稿</h3>
+      <button class="modal-close" onclick="closeModal()" aria-label="閉じる">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"daily":[{"date":"2026-09-27","count":107},{"date":"2026-09-28","count":136},{"date":"2026-09-29","count":882},{"date":"2026-09-30","count":227},{"date":"2026-10-01","count":153},{"date":"2026-10-02","count":109},{"date":"2026-10-03","count":105},{"date":"2026-10-04","count":129},{"date":"2026-10-05","count":451},{"date":"2026-10-06","count":203},{"date":"2026-10-07","count":182},{"date":"2026-10-08","count":353},{"date":"2026-10-09","count":320},{"date":"2026-10-10","count":277},{"date":"2026-10-11","count":247},{"date":"2026-10-12","count":153},{"date":"2026-10-13","count":146},{"date":"2026-10-14","count":159},{"date":"2026-10-15","count":186},{"date":"2026-10-16","count":260},{"date":"2026-10-17","count":111},{"date":"2026-10-18","count":117},{"date":"2026-10-19","count":87},{"date":"2026-10-20","count":149},{"date":"2026-10-21","count":142},{"date":"2026-10-22","count":174},{"date":"2026-10-23","count":431},{"date":"2026-10-24","count":167},{"date":"2026-10-25","count":164},{"date":"2026-10-26","count":154},{"date":"2026-10-27","count":150},{"date":"2026-10-28","count":149},{"date":"2026-10-29","count":202},{"date":"2026-10-30","count":213},{"date":"2026-10-31","count":219},{"date":"2026-11-01","count":188},{"date":"2026-11-02","count":184},{"date":"2026-11-03","count":143},{"date":"2026-11-04","count":213},{"date":"2026-11-05","count":178},{"date":"2026-11-06","count":201},{"date":"2026-11-07","count":148},{"date":"2026-11-08","count":134},{"date":"2026-11-09","count":173},{"date":"2026-11-10","count":164},{"date":"2026-11-11","count":190},{"date":"2026-11-12","count":183},{"date":"2026-11-13","count":131},{"date":"2026-11-14","count":136},{"date":"2026-11-15","count":129},{"date":"2026-11-16","count":206},{"date":"2026-11-17","count":317},{"date":"2026-11-18","count":172},{"date":"2026-11-19","count":422},{"date":"2026-11-20","count":668},{"date":"2026-11-21","count":270},{"date":"2026-11-22","count":220},{"date":"2026-11-23","count":172},{"date":"2026-11-24","count":141},{"date":"2026-11-25","count":173},{"date":"2026-11-26","count":200},{"date":"2026-11-27","count":206},{"date":"2026-11-28","count":203},{"date":"2026-11-29","count":303},{"date":"2026-11-30","count":421},{"date":"2026-12-01","count":327},{"date":"2026-12-02","count":188},{"date":"2026-12-03","count":136},{"date":"2026-12-04","count":147},{"date":"2026-12-05","count":194},{"date":"2026-12-06","count":129},{"date":"2026-12-07","count":113},{"date":"2026-12-08","count":161},{"date":"2026-12-09","count":185},{"date":"2026-12-10","count":150},{"date":"2026-12-11","count":172},{"date":"2026-12-12","count":172},{"date":"2026-12-13","count":123},{"date":"2026-12-14","count":137},{"date":"2026-12-15","count":172},{"date":"2026-12-16","count":158},{"date":"2026-12-17","count":140},{"date":"2026-12-18","count":151},{"date":"2026-12-19","count":128},{"date":"2026-12-20","count":113},{"date":"2026-12-21","count":125},{"date":"2026-12-22","count":196},{"date":"2026-12-23","count":181},{"date":"2026-12-24","count":74},{"date":"2026-12-25","count":43}],"lines":[{"name":"Gap定番アパレル（パーカー・デニム等）","key":"apparel","count":8144,"reach":26114820060,"engagement":269844,"posPct":27.8,"negPct":1.6},{"name":"Banana Republic","key":"banana","count":4375,"reach":12429850229,"engagement":64827,"posPct":37.6,"negPct":3.5},{"name":"コラボ・GapStudio・GAP MUSIC","key":"collab","count":4112,"reach":16735488410,"engagement":118188,"posPct":22.3,"negPct":0.2},{"name":"店舗・アウトレット・新店","key":"store","count":3098,"reach":11210676064,"engagement":68604,"posPct":18,"negPct":0.6},{"name":"ホリデー・ブラックフライデー","key":"holiday","count":2866,"reach":7668372993,"engagement":124284,"posPct":22.7,"negPct":0.5},{"name":"babyGap / GapKids","key":"baby","count":1763,"reach":7748980435,"engagement":22608,"posPct":24.2,"negPct":0.9}],"competitors":[{"name":"ZARA","key":"zara","count":55292,"news":7413,"social":47879,"newsPct":13.4,"reach":135099833858,"engagement":3101255,"pos":14157,"neg":2765,"posPct":25.6,"negPct":5,"sov":45.2},{"name":"Levi's","key":"levis","count":30398,"news":7122,"social":23276,"newsPct":23.4,"reach":52538460427,"engagement":942510,"pos":4813,"neg":1853,"posPct":15.8,"negPct":6.1,"sov":24.8},{"name":"H&M","key":"hm","count":18885,"news":2270,"social":16615,"newsPct":12,"reach":34384292468,"engagement":723047,"pos":2606,"neg":310,"posPct":13.8,"negPct":1.6,"sov":15.4},{"name":"Gap Japan（Gap＋BR）","key":"gap","count":17818,"news":3268,"social":14550,"newsPct":18.3,"reach":38412660879,"engagement":673044,"pos":5896,"neg":351,"posPct":33.1,"negPct":2,"sov":14.6}],"voices":[{"name":"定番・Y2K・コーデ再評価","key":"v_core","count":8822,"reach":24450318587,"engagement":394497,"posPct":35.1,"negPct":1.1},{"name":"PR・メディア・コラボ・著名人","key":"v_pr","count":4791,"reach":23541563700,"engagement":142897,"posPct":22.7,"negPct":0.3},{"name":"セール・アウトレット・価格感","key":"v_sale","count":2809,"reach":6573995393,"engagement":85810,"posPct":25.9,"negPct":1.6},{"name":"ファミリー・ベビー・ギフト","key":"v_family","count":2448,"reach":12373113733,"engagement":49140,"posPct":25,"negPct":0.7}],"platData":[{"label":"X (Twitter)","count":9986},{"label":"Instagram","count":3401},{"label":"報道・ニュース","count":3268},{"label":"YouTube","count":458},{"label":"掲示板・ブログ・他","count":705}],"docs":[{"id":"JQaodHpFXgbCBQvDyQfbdkK4MuU","date":"2026-12-25","platform":"news","source":"Amarc","sentiment":"neutral","title":"【大草直子の一問一答〈ファッション編〉】大草さんのアイコンジュエリーは？","excerpt":"年末の特別企画「大草直子の一問一答」。 AMARCのInstagram（ @amarc_official ）に寄せられた「ファッション」「美容」「ライフスタイル」にまつわるお悩みや質問をピックアップ。12月25日（金）〜31日（木）の7日間にわたり、大草直子がお答えします。まずは、ファッション編から…","url":"https://amarclife.com/blog/20261225/","tags":["news","social","gap","v_pr"]},{"id":"If5IC_KwsZghZTXDKaSveqs4ACQ","date":"2026-12-25","platform":"news","source":"Excite エキサイト","sentiment":"positive","title":"「えっ、そのパンツ“ワークマン”なの！？」おしゃれママの冬コーデが真似したくなる【親子スナップ】 | HugMug","excerpt":"『ワークマン』や『西松屋』などのプチプラを上手に取り入れつつ、レオパード柄やボリュームブーツで旬度をアップ！ニット帽×ファーアウターでシルエットでリンクして、冬ムードたっぷりな親子コーデの完成♪ [ MAMA ] ありささん COORDINATE ITEM [ アウター ] &her/アンドハー […","url":"https://woman.excite.co.jp/article/lifestyle/rid_Hugmug_239612/","tags":["news","social","gap","v_pr"]},{"id":"RetFpfIijCfJ2rqPuxmCUrsO6H0","date":"2026-12-25","platform":"news","source":"ネットショップ担当者フォーラム","sentiment":"neutral","title":"【2026年のEC業界総まとめ】発表！ ネットショップ担当者フォーラム 年間アクセスランキング。今年注目を集めた話題は？","excerpt":"ヤマト運輸が電話での問い合わせ窓口・受付方法を変更、フリーダイヤルは「集荷・再配達」の専用、「その他のお問い合わせ」はナビダイヤルのみに ヤマト運輸は、電話による各種問い合わせ窓口と受付方法を6月11日から変更する。集荷・再配達の依頼はAIや自動音声による受付に切り替える。 鳥栖 剛 [執筆] 5月…","url":"https://netshop.impress.co.jp/e/2026/12/25/17230","tags":["news","social","gap","v_pr"]},{"id":"NKhNVzpoeR0Bj5ZdePCh79cao1U","date":"2026-12-25","platform":"news","source":"smt.docomo.ne.jp","sentiment":"positive","title":"「えっ、そのパンツ“ワークマン”なの！？」おしゃれママの冬コーデが真似したくなる【親子スナップ】 | HugMug","excerpt":"『ワークマン』や『西松屋』などのプチプラを上手に取り入れつつ、レオパード柄やボリュームブーツで旬度をアップ！ニット帽×ファーアウターでシルエットでリンクして、冬ムードたっぷりな親子コーデの完成♪ [ MAMA ] ありささん COORDINATE ITEM [ アウター ] &her/アンドハー […","url":"https://topics.smt.docomo.ne.jp/article/hugmug/trend/hugmug-239612","tags":["news","social","gap","v_pr"]},{"id":"9aEGFZQ5wj16tVzzaIgsRGx__Rw","date":"2026-12-24","platform":"news","source":"TRILL","sentiment":"neutral","title":"【VERYママサポート大賞2026】読者296名＆審査員の“リアルな声”で選出！受賞アイテムを一挙公開","excerpt":"子育ての毎日には「愛おしい」が溢れているけど、決して楽しいことばかりじゃない。そんな私たちのそばには、ママの手を少し自由に、心をほんのり軽くするグッズやサービスがあります。今年も読者の皆さんと選んだ「ママサポート大賞」。がんばるママたちに「もっと頼っていいんだよ」というメッセージを込めてお届けします…","url":"https://trilltrill.jp/articles/5287297","tags":["news","social","gap","v_pr"]},{"id":"4rlMkgw93hq_It-ZObVgWvS8RAk","date":"2026-12-24","platform":"news","source":"Veryweb.jp","sentiment":"neutral","title":"【VERYママサポート大賞2026】読者296名＆審査員の“リアルな声”で選出！受賞アイテムを一挙公開","excerpt":"子育ての毎日には「愛おしい」が溢れているけど、決して楽しいことばかりじゃない。そんな私たちのそばには、ママの手を少し自由に、心をほんのり軽くするグッズやサービスがあります。今年も読者の皆さんと選んだ「ママサポート大賞」。がんばるママたちに「もっと頼っていいんだよ」というメッセージを込めてお届けします…","url":"https://veryweb.jp/kids/1053025/","tags":["news","social","gap","v_pr"]},{"id":"U5IZzuNtNSQXsLyis-yJu03Lqa8","date":"2026-12-24","platform":"news","source":"WWD JAPAN","sentiment":"neutral","title":"「ギャップ」コラボ ヘリテージの独自解釈で再評価【2026年売れたもの】","excerpt":"「パブリュクス」の別注キービジュアル item03 「ギャップ」コラボ&エクスクルーシブ 「 ギャップ（GAP） 」とファッションブランド、セレクトショップによるコラボレーションやエクスクルーシブアイテムが注目を集めたのが記憶に新しい。背景にあるのは、「ギャップ」ブランドが長年培ってきたアメリカンカ…","url":"https://www.wwdjapan.com/articles/2578752","tags":["news","social","gap","v_pr"]},{"id":"Q_HbWce3f8u9tHIquTqS_U4vZmM","date":"2026-12-24","platform":"news","source":"WWD JAPAN","sentiment":"neutral","title":"【特集】ヒット商品と重大ニュースで振り返る2026年","excerpt":"ヒット商品と重大ニュースで振り返る2026年 今回は、2026年のヒットアイテムや主要ニュースなどから今年を振り返りました。目を凝らすと、それぞれの界隈ではさまざまなアイテムが売れています。 マチュー・ブレイジー（Matthieu Blazy）による「 シャネル（CHANEL） 」の大きなフラップと…","url":"https://www.wwdjapan.com/articles/2581777","tags":["news","social","gap","v_pr"]},{"id":"cCQnmppRwU971LNZZmwNkWqcekc","date":"2026-12-24","platform":"news","source":"TRILL","sentiment":"neutral","title":"ショート派もロング派も【ブーツイン】復活！新バランスも登場","excerpt":"今年のブーツはロング？ショート？と悩んでいる方も多いはず。すでにブーツを履き始めている関西読者たちは、ロング派もショート派もこぞってブーツイン。スキニーボトムスをインしている人もいるけれど、ゆるパンツにインするという新潮流も！ こちらの記事も読まれています ▶ 2026年【ブーツ】のトレンド最新事情…","url":"https://trilltrill.jp/articles/5287207","tags":["news","social","gap","v_pr"]},{"id":"rgQBkaqcYZIE3L7CJl_LJmf-ebg","date":"2026-12-24","platform":"news","source":"Veryweb.jp","sentiment":"neutral","title":"ショート派もロング派も【ブーツイン】復活！新バランスも登場","excerpt":"今年のブーツはロング？ショート？と悩んでいる方も多いはず。すでにブーツを履き始めている関西読者たちは、ロング派もショート派もこぞってブーツイン。スキニーボトムスをインしている人もいるけれど、ゆるパンツにインするという新潮流も！ スウェットパンツも都会的に見せられます BAG , BOOTS／ THE…","url":"https://veryweb.jp/fashion/1043269/","tags":["news","social","gap","v_pr"]},{"id":"hyCZjQxBIdPqXco3fmrf1xYAo9o","date":"2026-12-23","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"プレ葉ウォーク浜北の「Gap Factory Store」が閉店へ","excerpt":"浜松市浜名区の商業施設「プレ葉ウォーク浜北」は、入居するアパレルショップ「Gap Factory Store」について閉店を発表しました。 アメリカ発のカジュアルファッションブランド「Gap」のアイテムを取り扱う同店。Gapの歴史やGap Factory Storeの特徴とともに、閉店情報を紹介しま…","url":"https://news.yahoo.co.jp/articles/aa618db8294f1621abe750e1b7e0386873dc7645","tags":["store","social","gap","v_sale"]},{"id":"ig_18086156597425399","date":"2026-12-22","platform":"Instagram","source":"@mezamashi.tv","sentiment":"neutral","title":"お天気コーナー「きょう何着て行く？」 林佑香の毎日のコーデを紹介♪ 【今日のコーデ】 コート gap_jp １万７９００円 ニット and.co…","excerpt":"お天気コーナー「きょう何着て行く？」 林佑香の毎日のコーデを紹介♪ 【今日のコーデ】 コート gap_jp １万７９００円 ニット and.couture １万８９０円 スカート ropepicnic_official ６４９０円 靴 kanematsu_official ４万７３００円 イヤリング…","url":"https://www.instagram.com/p/DhQBHElH4FZ/","tags":["apparel","social","gap","v_core"]},{"id":"ig_18200052292399463","date":"2026-12-17","platform":"Instagram","source":"@o4_.sr","sentiment":"neutral","title":"再入荷&新入荷‼️⭐️ ・ ・ #gap #gapstaff #gapコーデ #parker #outfits","excerpt":"再入荷&新入荷‼️⭐️ ・ ・ #gap #gapstaff #gapコーデ #parker #outfits","url":"https://www.instagram.com/reel/DhCJAn-OeBu/","tags":["social","gap","apparel","v_core"]},{"id":"ig_18141924052656958","date":"2026-12-15","platform":"Instagram","source":"@gap_jp","sentiment":"neutral","title":"カエラさんの忘れられないギフトの思い出を、Gapストア新宿フラッグスでもう一度。 GAP MUSIC PRESENTS: Give your g…","excerpt":"カエラさんの忘れられないギフトの思い出を、Gapストア新宿フラッグスでもう一度。 GAP MUSIC PRESENTS: Give your gift. 届けよう。あなたらしく。","url":"https://www.instagram.com/reel/Dg9A23jSC0X/","tags":["collab","social","gap","v_pr"]},{"id":"kb5I6zBkBy4z4r9TpB3Q3PxK6Og","date":"2026-12-15","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【忘年会お手本コーデ5選】40代は「主役級アイテム」で“リッチな抜け感”をプラス｜STORY","excerpt":"忘年会にクリスマス、久しぶりの友人とのランチ会。何かと人と会う予定が増える年末年始は、「今日、何着ていこう？」とクローゼットの前で悩むことも。今回は、テイストもアイテムもさまざまな最旬コーディネートをピックアップしました。 ▶︎〈忘年会・パーティー〉におすすめ「華やぎ服」7選。大草直子さん「40代は…","url":"https://news.yahoo.co.jp/articles/6d99320fd4b031c8ff0255302fcb3f2be39cc7ed","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"ig_18349853758251252","date":"2026-12-12","platform":"Instagram","source":"@veryweb.jp","sentiment":"neutral","title":"【12月12日（土）】 寒さなんてお構いなしの子どもたちと、今日も公園へ！ 防寒必須の冬の公園コーデも、ご機嫌に過ごせる今年っぽくて気分が上がる…","excerpt":"【12月12日（土）】 寒さなんてお構いなしの子どもたちと、今日も公園へ！ 防寒必須の冬の公園コーデも、ご機嫌に過ごせる今年っぽくて気分が上がる公園コーデをチェックして♪ 【ママ】 フリース￥35,200（SEA／エスストア） ボーダートップス￥30,360（テラ／ティースクエア プレスルーム） デ…","url":"https://www.instagram.com/p/Dg0-z5SkjZY/","tags":["baby","social","gap","v_family"]},{"id":"ig_17958278403306101","date":"2026-12-11","platform":"Instagram","source":"@rea_modelstyle","sentiment":"positive","title":"🥊 いつもとちょっと違うれあ…♡ 実はキックボクシングも趣味なんです✨ パンチをちょこっと披露してみたよ！ かわいいだけじゃない、かっこいいれ…","excerpt":"🥊 いつもとちょっと違うれあ…♡ 実はキックボクシングも趣味なんです✨ パンチをちょこっと披露してみたよ！ かわいいだけじゃない、かっこいいれあも見てほしいなっ🖤 まだまだ練習中だけど、もっとかっこよく決められるように頑張るね🔥 #キックボクシング #キックボクシング女子 #キッズモデル #j…","url":"https://www.instagram.com/reel/DgzHmrjyha9/","tags":["baby","social","gap","v_family"]},{"id":"ig_17955745668083837","date":"2026-12-11","platform":"Instagram","source":"@gap_jp","sentiment":"neutral","title":"LEXさんが、Gapストア新宿フラッグスでホリデーショッピング。家族やパートナーに選んだものは？ GAP MUSIC PRESENTS: Giv…","excerpt":"LEXさんが、Gapストア新宿フラッグスでホリデーショッピング。家族やパートナーに選んだものは？ GAP MUSIC PRESENTS: Give your gift. 届けよう。あなたらしく。","url":"https://www.instagram.com/reel/Dgyt1eNK2kg/","tags":["collab","social","gap","holiday","v_pr","v_sale","v_family"]},{"id":"ig_17920998477264395","date":"2026-12-06","platform":"Instagram","source":"@satomura_34","sentiment":"positive","title":"良き買い物ができたので共有ー！！！ gap_jp のマフラーもいい感じ！ merrell_japan の靴は去年からほしくてでも高いなーって思っ…","excerpt":"良き買い物ができたので共有ー！！！ gap_jp のマフラーもいい感じ！ merrell_japan の靴は去年からほしくてでも高いなーって思ってたらアウトレットであって即決！！ グレープフルーツムーンもどこ行っても入ってしまう(笑) 黒のワンピもほしくてたまたまあって即決でした🫶🏻","url":"https://www.instagram.com/reel/DgmtjAMTomy/","tags":["store","social","gap","v_sale"]},{"id":"6Zye-K2mt_N-m6D0lVruzA7wMxA","date":"2026-12-05","platform":"news","source":"Note","sentiment":"neutral","title":"2026年締めくくりに3つ目のご自愛ジュエリーを買った話","excerpt":"2023年に私がブシュロンで初めての指輪を購入してから早3年… 当時買った指輪はそれはそれは満足度が高く、今でも飽きずにほぼ毎日外出する際につけているお守り的な存在なのですが、 そろそろ指先に新しいスパイスが欲しいな…と思い始め、己の銀行残高と向き合うこと3年。この間にもハイブラはどんどん値上がりし…","url":"https://note.com/naricoco2020/n/nf383ca9489d6","tags":["store","social","gap","v_sale"]},{"id":"ig_18109693970336460","date":"2026-12-04","platform":"Instagram","source":"@veryweb.jp","sentiment":"neutral","title":"【12月5日（土）】 どんなに寒くても、子どもたちは公園が大好き！ 防寒も機動力も欠かせないママの公園コーデのポイントをチェック！ スマホストラ…","excerpt":"【12月5日（土）】 どんなに寒くても、子どもたちは公園が大好き！ 防寒も機動力も欠かせないママの公園コーデのポイントをチェック！ スマホストラップ￥15,730、スマホケース￥24,750 （ともにLouvini Paris/R deco interiors） アウター￥121,000（エイトン／…","url":"https://www.instagram.com/p/Dgi4gLMD9-C/","tags":["baby","social","gap","v_family"]},{"id":"4oW6-7wXYJUSzs2TU4bWmb6y0Zw","date":"2026-12-04","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"｢安い服｣のイメージに苦戦→開店4時間前から並ぶ客も…ユニクロが欧米の売上で初めて中華圏を上回った理由","excerpt":"米国に進出したユニクロは、日本と同じように金属棚に服を並べた。ところが現地では、安売り店でよく使われる棚だった。北米事業が初めて通期で黒字になるまで17年。いまでは米国でも英国でも、新店には開店前から客が並ぶ。ユニクロは手頃な価格を保ちながら、どうやって「安い服」のイメージを変えたのか。海外メディア…","url":"https://news.yahoo.co.jp/articles/3752281155a3114149ccdb613c67f2e9e5cf92f6","tags":["store","social","gap","v_sale"]},{"id":"ig_18106651862342337","date":"2026-12-01","platform":"Instagram","source":"@kaela_official","sentiment":"neutral","title":"GAP MUSIC vol.4 「Give your gift. 届けよう。あなたらしく。」 #木村カエラ 出演してます！ 是非ご覧ください。\ud83c…","excerpt":"GAP MUSIC vol.4 「Give your gift. 届けよう。あなたらしく。」 #木村カエラ 出演してます！ 是非ご覧ください。🎄 gap gap_jp","url":"https://www.instagram.com/p/DgaALRKIz8h/","tags":["collab","social","gap","holiday","v_pr","v_sale","v_family"]},{"id":"ig_18111848600206831","date":"2026-12-01","platform":"Instagram","source":"@kaela_official","sentiment":"neutral","title":"GAP MUSIC vol.4 「Give your gift. 届けよう。あなたらしく。」 #木村カエラ 出演してます！ 是非ご覧ください。 …","excerpt":"GAP MUSIC vol.4 「Give your gift. 届けよう。あなたらしく。」 #木村カエラ 出演してます！ 是非ご覧ください。 gap gap_jp","url":"https://www.instagram.com/p/DgY5szRo3OK/","tags":["collab","social","gap","holiday","v_pr","v_sale","v_family"]},{"id":"dfdRKMo2y5pUIL7jN6LW-XLyS2Y","date":"2026-12-01","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"エルメスのバーキン風？ 米で話題の「Gap初のデニムバッグ」が再入荷。元コーチのデザイナーが手がけ、大物司会者も太鼓判","excerpt":"ホリデーシーズンが近づくと、毎年楽しみにしている人も多いオプラ・ウィンフリーの「お気に入り」リスト。2026年のギフトガイドに、Gapのデニムバッグが選ばれた。エルメスのバーキンを思わせると話題になったバッグで、米版グッド・ハウスキーピングによると、発売時に人気を集めた後、再入荷したという。 ※この…","url":"https://news.yahoo.co.jp/articles/089c5823a8384cd8e91667b7eab9ad821f2e96d6","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"ig_18153281212560928","date":"2026-11-29","platform":"Instagram","source":"@smiku0524","sentiment":"positive","title":"GAPで爆買い‼️ブラックフライデー最高🫶🏼 ⁡ tops pinue_official bottoms zara shoes gu_for…","excerpt":"GAPで爆買い‼️ブラックフライデー最高🫶🏼 ⁡ tops pinue_official bottoms zara shoes gu_for_all_","url":"https://www.instagram.com/p/DgUq5R-IHQa/","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"1795899601000_4qZTJScP1xM-D1J-tuzQOTrGiO8A","date":"2026-11-28","platform":"X (Twitter)","source":"@鉄八","sentiment":"neutral","title":"着てるダウンで年収バレる しまむら：180万円 GU：220万円 ワークマン：250万円 ユニクロ：300万円 無印良品：320万円 GAP：3…","excerpt":"着てるダウンで年収バレる しまむら：180万円 GU：220万円 ワークマン：250万円 ユニクロ：300万円 無印良品：320万円 GAP：350万円 ZARA：380万円 BEAMS：420万円 THE NORTH FACE：450万円 Columbia：480万円 Patagonia：500万…","url":"https://x.com/tetsueight/status/2126783191268921534","tags":["social","gap"]},{"id":"ig_18131991953488813","date":"2026-11-27","platform":"Instagram","source":"@mezamashi.tv","sentiment":"neutral","title":"きょうのめざましテレビは、愛知県の愛岐トンネル群からお送りしました！ お天気コーナー「きょう何着て行く？」 林佑香の毎日のコーデを紹介♪ 【今日…","excerpt":"きょうのめざましテレビは、愛知県の愛岐トンネル群からお送りしました！ お天気コーナー「きょう何着て行く？」 林佑香の毎日のコーデを紹介♪ 【今日のコーデ】 コート lagunamoon_com ２万９７００円 ニット fray_id ３万４１００円 カットソー gap_jp ３９９０円 パンツ un…","url":"https://www.instagram.com/p/DgPW1GYn0Sf/","tags":["social","gap","apparel","v_core"]},{"id":"ig_18103341308428869","date":"2026-11-25","platform":"Instagram","source":"@mezamashi.tv","sentiment":"neutral","title":"お天気コーナー「きょう何着て行く？」 林佑香の毎日のコーデを紹介♪ 【今日のコーデ】 コート fray_id ４万２９００円 ニット cloen…","excerpt":"お天気コーナー「きょう何着て行く？」 林佑香の毎日のコーデを紹介♪ 【今日のコーデ】 コート fray_id ４万２９００円 ニット cloenc_official ７９２０円 カーディガン cloenc_official ８９１０円 スカート and.couture １万３９７０円 靴 diana…","url":"https://www.instagram.com/p/DgKLUNun7Hk/","tags":["apparel","social","gap","v_core"]},{"id":"ig_18005634000035016","date":"2026-11-25","platform":"Instagram","source":"@tanijirimakoto","sentiment":"positive","title":"「楽だけど、品がいい。」 着ていて心地よく、自然体でいられる。服を選ぶときは、そんな心地よさと佇まいの両方を大切にしたいと思います。 いいものに…","excerpt":"「楽だけど、品がいい。」 着ていて心地よく、自然体でいられる。服を選ぶときは、そんな心地よさと佇まいの両方を大切にしたいと思います。 いいものには、やっぱりいい理由がありますね。 #バナナリパブリック #バナリパ #PR","url":"https://www.instagram.com/p/DgK9RoxmMVg/","tags":["banana","social","gap"]},{"id":"1795592693000_GrbuFCijbpHkuZVYnK-xmA1p28AA","date":"2026-11-25","platform":"X (Twitter)","source":"@…","sentiment":"negative","title":"QT @marie_no_heya: これなんだけどさぁ、ジェンセン、革ジャンどこへ仕舞い込んでしもたん？ トム・フォードを脱ぎ捨て、いきなりバ…","excerpt":"QT @marie_no_heya: これなんだけどさぁ、ジェンセン、革ジャンどこへ仕舞い込んでしもたん？ トム・フォードを脱ぎ捨て、いきなりバナナ・リパブリックかユニクロか知らんけど、ああいう角の取れた身なりになった……これはジェンセンの心境をすごく物語っていると思う。 エヌビディア？ もう昔の尖…","url":"https://x.com/hirosetakao/status/2125495927569883638","tags":["banana","social","gap"]},{"id":"ig_18002208149825908","date":"2026-11-25","platform":"Instagram","source":"@aeonmall_kyoto","sentiment":"positive","title":"イオンモールKYOTOは、この秋リニューアルしました✨ 今回はリニューアルした7店舗をご紹介！ ————————————————————————…","excerpt":"イオンモールKYOTOは、この秋リニューアルしました✨ 今回はリニューアルした7店舗をご紹介！ ———————————————————————— ①📍Sakura館 1階 🏢ダックス ②📍Sakura館 4階 🏢リンガーハット ③📍Sakura館 3階 🏢ギアーズジャム ④📍Sakur…","url":"https://www.instagram.com/reel/DgJQ6MezsuW/","tags":["baby","social","gap","v_family"]},{"id":"ig_18205164088384257","date":"2026-11-21","platform":"Instagram","source":"@kr__ox","sentiment":"negative","title":"去年からずっと気になってた gap_jp の🧸さんトランクス、SALEなってたから買っちゃった(＞＜)♡ #g7xmarkii","excerpt":"去年からずっと気になってた gap_jp の🧸さんトランクス、SALEなってたから買っちゃった(＞＜)♡ #g7xmarkii","url":"https://www.instagram.com/p/Df__jOuE7Bu/","tags":["social","gap"]},{"id":"ig_17916433512509856","date":"2026-11-21","platform":"Instagram","source":"@seventeenjp_mag","sentiment":"neutral","title":"#月島琉衣 #中島瑠菜 2026 November “COVER” MOVIE Album🐶🦴 あともう少しで12月！🎄 最後にるい＆るな…","excerpt":"#月島琉衣 #中島瑠菜 2026 November “COVER” MOVIE Album🐶🦴 あともう少しで12月！🎄 最後にるい＆るなとサモエドのシモフくんの可愛すぎるカットをたっぷりお届けします😆💘 撮影・編集／小林郁香（ムービー）千葉タイチ（サムネイル・バナー） スタイリスト／北川…","url":"https://www.instagram.com/p/Df_2_50k4uW/","tags":["baby","social","gap","v_family"]},{"id":"ig_18288054001292610","date":"2026-11-20","platform":"Instagram","source":"@taishi6708","sentiment":"neutral","title":"GapのBLACK FRIDAYが朝から争奪戦過ぎたよ🔥🔥 みんなはもう行けた？？11/30までやってるからみんなもぜひ行ってみて！ #ga…","excerpt":"GapのBLACK FRIDAYが朝から争奪戦過ぎたよ🔥🔥 みんなはもう行けた？？11/30までやってるからみんなもぜひ行ってみて！ #gap #ブラックフライデー #ファッション #服好き #pr","url":"https://www.instagram.com/reel/Df9fiDbzKzt/","tags":["social","gap","holiday","v_sale","v_family"]},{"id":"1795154794000_nSowVsnTmewMGx-V5VhP1yp-U_AA","date":"2026-11-20","platform":"X (Twitter)","source":"@Cu– | Timeline and WORST enthusiast","sentiment":"positive","title":"QT @cb2zsy: It’s giving Irene, Wendy, Seulgi. https://t.co/1Rbvn5ygOK ; …","excerpt":"QT @cb2zsy: It’s giving Irene, Wendy, Seulgi. https://t.co/1Rbvn5ygOK ; 冬の爆美女コーデ、GAPで組むとシンプルなのにいい女感やばい、、、 https://t.co/Mv7MD5tiUD","url":"https://x.com/chicubacca/status/2123659244843200621","tags":["social","gap"]},{"id":"1795154574000_0GLC4st0vshhFfuK315croa228cA","date":"2026-11-20","platform":"X (Twitter)","source":"@爆美女𝑭𝒂𝒔𝒉𝒊𝒐𝒏♡","sentiment":"positive","title":"QT @cb2zsy: 冬の爆美女コーデ、H&Mでキレイめもキレイめストリートもできちゃう🤎✨ https://t.co/2jp6ZV0VZU…","excerpt":"QT @cb2zsy: 冬の爆美女コーデ、H&Mでキレイめもキレイめストリートもできちゃう🤎✨ https://t.co/2jp6ZV0VZU https://t.co/tdQzY8rODc ; 冬の爆美女コーデ、GAPで組むとシンプルなのにいい女感やばい、、、 https://t.co/Mv7M…","url":"https://x.com/cb2zsy/status/2123658321492345106","tags":["social","gap"]},{"id":"ig_18173780998466486","date":"2026-11-20","platform":"Instagram","source":"@seventeenjp_mag","sentiment":"neutral","title":"多田梨音がGapでお買い物🛍️✨ Gapで開催中の「ブラックフライデー2026」がお得すぎると聞いて、梨音がお店へ行ってきたよ🏃‍♀️なんと…","excerpt":"多田梨音がGapでお買い物🛍️✨ Gapで開催中の「ブラックフライデー2026」がお得すぎると聞いて、梨音がお店へ行ってきたよ🏃‍♀️なんと、11月30日（月）までの期間中、ほぼ全品40%OFFで買えちゃうんだって！😳期間限定スペシャルプライスのアイテムも👀ニットにアウター、冬小物まで、ぜん…","url":"https://www.instagram.com/reel/Df9_SCDT3jA/","tags":["holiday","social","gap","store","v_sale","v_family"]},{"id":"ig_18123430037055718","date":"2026-11-20","platform":"Instagram","source":"@ara_iaaa","sentiment":"neutral","title":"全国のGapストアでブラックフライデーを開催中🔥 11月30日(月)までの期間限定で、全国のGapストアとGap公式オンラインストアにて対象商…","excerpt":"全国のGapストアでブラックフライデーを開催中🔥 11月30日(月)までの期間限定で、全国のGapストアとGap公式オンラインストアにて対象商品が40%OFF！ 😳 さらに、ブラックフライデー限定の人気GAPロゴアイテムもスペシャルプライスに！ ブラックフライデー期間中に購入者全員にブラックフラ…","url":"https://www.instagram.com/reel/Df9hbjeTD5s/","tags":["store","social","gap","v_sale"]},{"id":"yt-sd8uDI5GNww","date":"2026-11-20","platform":"YouTube","source":"@ショウヘイ / 一服","sentiment":"neutral","title":"意味を汲み取ってくれ #古着#ファッション#GAP#ブラックフライデー#アウトレット","excerpt":"意味を汲み取ってくれ #古着#ファッション#GAP#ブラックフライデー#アウトレット","url":"https://www.youtube.com/watch?v=sd8uDI5GNww","tags":["store","social","gap","v_sale"]},{"id":"1795068566000_jqfPXOEBrH-g4x7IJTGOQvT77dUA","date":"2026-11-19","platform":"X (Twitter)","source":"@爆美女𝑭𝒂𝒔𝒉𝒊𝒐𝒏♡","sentiment":"positive","title":"冬の爆美女コーデ、GAPで組むとシンプルなのにいい女感やばい、、、 https://t.co/Mv7MD5tiUD","excerpt":"冬の爆美女コーデ、GAPで組むとシンプルなのにいい女感やばい、、、 https://t.co/Mv7MD5tiUD","url":"https://x.com/cb2zsy/status/2123297580952219713","tags":["social","gap","apparel","v_core"]},{"id":"VwkPNfKc-5OnViaByPTr4BaCYic","date":"2026-11-18","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【今日から】「Gap（ギャップ）」 “最大50％オフ”アウター、セーター 「ブラックフライデー2026」開催","excerpt":"カジュアルファッションブランド「Gap（ギャップ）」が、「ブラックフライデー2026」イベントを11月19日から期間限定で実施します。 同イベントでは、全国のGapストアと公式オンラインストアで、アイコニックなGAPロゴアイテムをはじめ、アウター、セーターといった対象商品が40％オフ、Gap Out…","url":"https://news.yahoo.co.jp/articles/489e0f477ee7ee2abbefc2018a18522ca0ceb41a","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"ig_18149263309575415","date":"2026-11-18","platform":"Instagram","source":"@pooh_miiicha","sentiment":"positive","title":"🐶 GAPロゴ ペット用パーカー ⌇ GAP 1.7kgでも着れた！ GAPのわんこ服に超小型犬サイズが登場！✨ ワッペンや刺繍でカスタマイズ…","excerpt":"🐶 GAPロゴ ペット用パーカー ⌇ GAP 1.7kgでも着れた！ GAPのわんこ服に超小型犬サイズが登場！✨ ワッペンや刺繍でカスタマイズできるGAPのペット服。 サイズが大きくて諦めていたお仲間さんに朗報だよー！ 前はXSが最小だったのに、XXSサイズが追加されてた🫶🏻 1.7kgのティ…","url":"https://www.instagram.com/reel/Df4O1BTi7Qt/","tags":["store","social","gap","v_sale"]},{"id":"h_whDvurMO8JP0DwKpUiFHPsGbc","date":"2026-11-18","platform":"ブログ","source":"ブログ","sentiment":"positive","title":"H&M Japan オンライン通販 | ベビー服・ホーム他 | H&M JP","excerpt":"ファッション、ホーム、ビューティー、子ども服ならH&Mのショッピングサイトで。最新コレクションをチェックして、ハイクオリティでお手頃なアイテムを見つけよう。","url":"https://www2.hm.com/ja_jp/index.html","tags":["hm","comp"]},{"id":"xr-VZc7B2A7jMZV49n8UgtYkL8A","date":"2026-11-16","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【ギャップ】“GAPロゴパーカー”定価7990円→2490円で買える！最大50％OFFの「ブラックフライデー2026」まもなく開催！","excerpt":"家族おそろいも1,990円から！冬の主役アウター＆ロゴパーカーまでお得 カジュアルファッションブランド「Gap（ギャップ）」が、2026年11月19日（木）から11月30日（月）までの期間、スペシャルイベント「ブラックフライデー 2026」を開催します。 期間中は全国のGapストアと公式オンラインス…","url":"https://news.yahoo.co.jp/articles/4b7b8275aec87ad23b8f6f69e97e8f6743f881c3","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"GSMQPGKN9m9hOhD1gRtnskxiup4","date":"2026-11-14","platform":"news","source":"Note","sentiment":"neutral","title":"\"【2026年最新】ブラックフライデー60店まとめ｜Amazon・楽天・イオン・旅行・ふるさと納税まで☆\"","excerpt":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[contains(@class,'note-common-styles__textnote-body')]/node()[self::p[last()-7]|self::p|se…","url":"https://note.com/maki7877/n/n24248ba1ca44","tags":["store","social","gap","v_sale"]},{"id":"ig_18085094195339293","date":"2026-11-13","platform":"Instagram","source":"@mezamashi.tv","sentiment":"positive","title":"お天気コーナー「きょう何着て行く？」 林佑香の毎日のコーデを紹介♪ 【今日のコーデ】 コート［ベルト付き］ mystrada_official …","excerpt":"お天気コーナー「きょう何着て行く？」 林佑香の毎日のコーデを紹介♪ 【今日のコーデ】 コート［ベルト付き］ mystrada_official ３万７４００円 カーディガン snidel_official １万８９２０円 Tシャツ gap_jp ２９９０円 スカート jillbyjillstuart…","url":"https://www.instagram.com/p/Dfrgso6H9qe/","tags":["apparel","social","gap","v_core"]},{"id":"vc2jeAIj4NgUbPCtkoeT4Jt0QCQ","date":"2026-11-11","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"「リラックマ」のクリスマスパーティーがお台場で11月13日開幕！高さ約5メートルのツリーや限定コラボカフェが登場","excerpt":"「アクアシティお台場」は、お台場の冬を盛り上げるイベントとして、2026年11月13日(金)～12月25日(金)の期間、人気キャラクター「リラックマ」とコラボした特別企画「アクアシティお台場 クリスマスパーティー」を開催する。 幼稚園児からZ世代、親世代まで幅広い世代に支持される「リラックマ」が、ア…","url":"https://news.yahoo.co.jp/articles/5208b7532630a91365776c2db356a1c17dce72cc","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"F7tXP1i7sno_FBj2HnuqMpQ4X_o","date":"2026-11-11","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"「ブラックフライデー」が1か月に？ セール長期化で“買い時迷子”も #エキスパートトピ","excerpt":"11月27日の「ブラックフライデー」を前に、セールの早期化が1か月規模に広がっています。 アカチャンホンポは前年の4週間から5週間に延長。ドン・キホーテは一部店舗での先行企画を含め最大31日間、ニトリは26日間にわたり実施します。イオンもネット限定先行セールを前年の9日間から16日間に拡大しました。…","url":"https://news.yahoo.co.jp/expert/articles/1441089096d7a822f2886ae3791fee4d76c86c8c","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"ig_18071190830517861","date":"2026-11-10","platform":"Instagram","source":"@gap_jp","sentiment":"neutral","title":"GAP MUSIC PRESENTS: Give your gift. 届けよう。あなたらしく。 Q. 音楽やファッションには、人と人をつなぐ力…","excerpt":"GAP MUSIC PRESENTS: Give your gift. 届けよう。あなたらしく。 Q. 音楽やファッションには、人と人をつなぐ力があると思う？ A. 間違いなくあると思う。実際、僕のライブ会場で知り合ったファンの人たちが結婚した、という連絡をもらったこともあるんです。すごいことですよ…","url":"https://www.instagram.com/p/DfirWTHF-XL/","tags":["collab","social","gap","v_pr"]},{"id":"1794302052000_DH4Pwqxm7s6PE-l_dcckk-2311MA","date":"2026-11-10","platform":"X (Twitter)","source":"@しゅな 🎀","sentiment":"negative","title":"なおちゃんがGAPのパーカー気付いてくれて、指差しながら｢GAPのパーカー！！｣って言ってくれたのに、 大焦りして｢セールで買った‼️｣と報告し…","excerpt":"なおちゃんがGAPのパーカー気付いてくれて、指差しながら｢GAPのパーカー！！｣って言ってくれたのに、 大焦りして｢セールで買った‼️｣と報告したアホはここです 絶対もっと可愛い反応あったでしょ？？ #Play_at_the_MUZEUM2 #MAZZEL #リハ観覧","url":"https://x.com/shuna_mz37/status/2120082588488626204","tags":["store","social","gap","v_sale"]},{"id":"ig_17967494975982655","date":"2026-11-09","platform":"Instagram","source":"@gap_jp","sentiment":"neutral","title":"GAP MUSIC PRESENTS: Give your gift. 届けよう。あなたらしく。 10代で音楽シーンに現れ、独自の言葉とメロディ…","excerpt":"GAP MUSIC PRESENTS: Give your gift. 届けよう。あなたらしく。 10代で音楽シーンに現れ、独自の言葉とメロディーで支持を広げてきたラッパー・LEX（lex_zx_lex_0）さんが登場。 「自分らしく真っ直ぐ生きること。」 24歳のいま、誰から何を受け取り、誰に何を…","url":"https://www.instagram.com/reel/DfgGe5wmWOT/","tags":["social","gap","collab","holiday","v_pr","v_sale","v_family"]},{"id":"ig_18141751738529818","date":"2026-11-09","platform":"Instagram","source":"@hypebeastjp","sentiment":"neutral","title":"gap_jp が、ファッションと音楽にフォーカスしたプロジェクト GAP MUSICの第3弾を公開した。今回はラッパーの lex_zx_lex_…","excerpt":"gap_jp が、ファッションと音楽にフォーカスしたプロジェクト GAP MUSICの第3弾を公開した。今回はラッパーの lex_zx_lex_0を起用し、音楽やファッション、ホリデーシーズンへの想いに迫るインタビューとスペシャルムービーを展開する。 「Give your gift. 届けよう。あな…","url":"https://www.instagram.com/p/DfgsOJOD3kn/","tags":["collab","social","gap","v_pr"]},{"id":"NOgutB6zgONq1264KB-eEGekJ9k","date":"2026-11-09","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"LEX、ホリデーキャンペーンを彩る「GAP MUSIC」のファッションシュート＆インタビュー企画に登場","excerpt":"Gap（ギャップ）がホリデーキャンペーン「Give your gift. 届けよう。あなたらしく。」の一環として公開する『GAP MUSIC Vol.3』のファッションシュート＆インタビュー企画に、ラッパー・LEX（レックス）が登場している。 メロウな歌声と攻撃的なトラックとのギャップ、感情をストレ…","url":"https://news.yahoo.co.jp/articles/888e0244d2aafd684d2326486493ea0de95626c1","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"1794098643000_vs-DW6e5jRwFjnW_XmoAZISO8DAA","date":"2026-11-08","platform":"X (Twitter)","source":"@とらうぃ🐯お得なセール、お金","sentiment":"neutral","title":"QT @trawi_site: ブラックフライデー ← これから 開催中→ https://t.co/MPR4jYRvfm https://t.…","excerpt":"QT @trawi_site: ブラックフライデー ← これから 開催中→ https://t.co/MPR4jYRvfm https://t.co/yWmSS9Eust ; ＿人人人人人人人人人人人人人人人人人人人＿ ＞ これから＆開催中のブラックフライデー ＜ ￣Y^Y^Y^Y^Y^Y^Y^Y^…","url":"https://x.com/trawi_site/status/2119229427569787098","tags":["social","gap","holiday","store","v_sale","v_family"]},{"id":"ig_18102484403539348","date":"2026-11-08","platform":"Instagram","source":"@shiki0216___","sentiment":"positive","title":". . パパがローソン駆け巡って見つけてくれた newおかばん👨🏼👍🏼🤍 #hystericglamour #3歳#女の子コーデ#ga…","excerpt":". . パパがローソン駆け巡って見つけてくれた newおかばん👨🏼👍🏼🤍 #hystericglamour #3歳#女の子コーデ#gapkids #zara","url":"https://www.instagram.com/p/DfeVnBAILdw/","tags":["baby","social","gap","v_family"]},{"id":"ig_17950158468072034","date":"2026-11-07","platform":"Instagram","source":"@shibuya_news","sentiment":"neutral","title":"2012（平成24）年4月に開業! 東急プラザ 表参道・原宿 オモカド 1階 The SHEL'TTER TOKYOが 2026年11月8日(日…","excerpt":"2012（平成24）年4月に開業! 東急プラザ 表参道・原宿 オモカド 1階 The SHEL'TTER TOKYOが 2026年11月8日(日)に閉店します。 驚いたのが 隣接するTOMMY HILFIGER｜トミー ヒルフィガーは 既に閉店していました。 どちらも施設との契約終了が閉店のようです…","url":"https://www.instagram.com/reel/DfcblXwBzRo/","tags":["collab","social","gap","v_pr"]},{"id":"ULWV1Z7CDlV7tjWGgB0AUBl4IME","date":"2026-11-07","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"ユニクロがH&Mを抜き去り過去最高益 4兆円企業の次なる野望","excerpt":"ユニクロを展開するファーストリテイリングは長年、世界最大のファッション小売業になるという目標を掲げてきた。最新の好決算を受け、その野望はもはや単なる大言壮語や幻想とは言えなくなっている。 ZARAを擁するインディテックスにユニクロが肩を並べるうえで、米国市場が最大の勝負所となるかもしれない。 ファー…","url":"https://news.yahoo.co.jp/articles/d6d2336b59055c92b14c3414806391381eb13b51","tags":["store","social","gap","v_sale"]},{"id":"jigfg1xQAWAGC05HopUkMjKpoRI","date":"2026-11-07","platform":"news","source":"Note","sentiment":"neutral","title":"FURLAデビュー👜","excerpt":"こんにちは🩷 先日、木更津アウトレットに行ってきました！ 高速バスで行ったんだけど、いつもほど混んでなくて割とスムーズについた。 まずはフードコートでお昼ご飯🍴 いつも椅子取りゲームなのに全然だった！ 梅蘭の焼きそばをぺろりと食べてしまった🤭 GAPで息子にトレーナーとニット買った！ 一着12…","url":"https://note.com/homi_homi/n/n90c3b7f5381a","tags":["store","social","gap","v_sale"]},{"id":"FEAnxCZDHRsJk7lfik4vA39rlzg","date":"2026-11-05","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"【Gapのヘイリーコラボデニム】は産後体型でもスタイル良く穿けた！VERYスタッフがリアルバイ｜VERY","excerpt":"ようやく涼しくなって秋らしい着こなしを楽しめるようになったここ最近、新しいデニムが欲しいという人も多いのでは？ 産後のデニム選びに悩んでいたというライター・木村幼奈さんのお気に入りは、Gap（ギャップ）とヘイリー・ビーバーのコラボアイテム。大人気につき再販も予定されているという人気デニムのリアルな穿…","url":"https://news.yahoo.co.jp/articles/7a2b039378e651f3f1ffc6441a679bbed333afde","tags":["collab","social","gap","v_pr"]},{"id":"sAyWbeSVxh2ajbDB0z4BD_clFY8","date":"2026-11-05","platform":"news","source":"Note","sentiment":"neutral","title":"\"【2026年】10代の男子高校生におすすめのファッションブランド30選｜プチプラ～系統別\"","excerpt":"{\"_origin\":{\"locator\":{\"function\":\"string(.)\",\"xpath\":\"//div[contains(@class,'note-common-styles__textnote-body')]/node()[self::p[last()-7]|self::p|se…","url":"https://note.com/mens_present/n/n578c0c789378","tags":["store","social","gap","v_sale"]},{"id":"e-Mpd4shNG2V54lmGJjtMzOUsrg","date":"2026-11-03","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"トラッドシーンの開拓者「ビームス プラス」キーマン6人のトラッドの原点とは？","excerpt":"本邦トラッドシーンの開拓者であり海外からも厚い信任を得るビームス プラス。彼らの原点となるトラッドアイテムを紹介。嘘偽りも忖度もないセレクトから、個性豊かなトラッド観が垣間見える！ やはり南西部のトラディショナルが原点です｜バイヤー小林隆さん インディアンジュエリーの達人。ファッション的な打ち出しに…","url":"https://article.yahoo.co.jp/detail/4a1d2492408bd4cdef6444dc4c3b37faf28ac24f","tags":["banana","social","gap","collab","v_pr"]},{"id":"agJ7rwd7Do4oqMD-at3qFwF-d98","date":"2026-11-03","platform":"news","source":"Note","sentiment":"neutral","title":"ブラックフライデーとは？なぜ黒い金曜日？2026年はいつから？イオン・Amazonなどのセール情報も調べてみた！","excerpt":"ブラックフライデーって何？名前の由来から日本で広まった理由、今年のセール情報まで調べてみた！ 先日、イオンの広告を見ていたら、目に飛び込んできた「ブラックフライデー」の文字。 あーー、そういえば去年もやってたよね！ 最近、11月になるといろいろなお店でブラックフライデーって騒いでいるけど、そもそもこ…","url":"https://note.com/maipo0018/n/na702eed29156","tags":["store","social","gap","v_sale"]},{"id":"1793524838000_gS3cV-7PCuTckMPhCbCvLyXm9gYA","date":"2026-11-01","platform":"X (Twitter)","source":"@青野浩_WARE_bluefield","sentiment":"neutral","title":"そう、国内や海外の人が、ベーシックなファッションとしてユニクロ褒めるたび、「バナナ・リパブリックのほうがよくない？」と毎回思ってる。","excerpt":"そう、国内や海外の人が、ベーシックなファッションとしてユニクロ褒めるたび、「バナナ・リパブリックのほうがよくない？」と毎回思ってる。","url":"https://x.com/WARE_bluefield/status/2116822713323168005","tags":["banana","social","gap"]},{"id":"ig_18090022577686670","date":"2026-11-01","platform":"Instagram","source":"@seventeenjp_mag","sentiment":"positive","title":"🤍🤎 Hello November 🤎🤍 11月のカバームービーは、るな＆るいコンビがサモエドのわんちゃんのシモフくんとお届け🐶🎶 …","excerpt":"🤍🤎 Hello November 🤎🤍 11月のカバームービーは、るな＆るいコンビがサモエドのわんちゃんのシモフくんとお届け🐶🎶 もふもふシモフくんのかわいさに、癒されっぱなしのふたりでした🥰🤍 ⋅ ⋅ ⋅ ──── ♡ ─── ⋅ ⋅ ⋅ 撮影・編集／小林郁香（ムービー）千葉タイ…","url":"https://www.instagram.com/reel/DfLgGrVhRGM/","tags":["baby","social","gap","v_family"]},{"id":"MQoNPa2qmrFUeK1QKEBmoY_5gi4","date":"2026-11-01","platform":"news","source":"Note","sentiment":"neutral","title":"2026年10月月報","excerpt":"Photo by _fuwamai_ 軽症のコロナにかかって副鼻腔炎が悪化したりと今月も不調気味でした。試着に割ける時間は少なかったものの効率よく回れたのではと思ってます。 やったこと サロパをチラ見した 別記事にて バッグ試着 サロパで伊勢丹まで行ったので。いろいろ回りました。今回はトッズとシャネ…","url":"https://note.com/ririri1071/n/n984d56c1bb50","tags":["store","social","gap","v_sale"]},{"id":"1793408253000_lnHx9ufy0mLXusF0zrwfTg7HAf0A","date":"2026-10-31","platform":"X (Twitter)","source":"@しんぽい@お得オタク","sentiment":"neutral","title":"2026ブラックフライデーまとめ16選🔥 今年はニトリが初参戦！イオンはSALEからFESへ進化！ドンキの驚ブラックフライデー、不二家のケーキ…","excerpt":"2026ブラックフライデーまとめ16選🔥 今年はニトリが初参戦！イオンはSALEからFESへ進化！ドンキの驚ブラックフライデー、不二家のケーキ半額など既に激アツ案件が続々発表されてます🙌 まだAmazon・楽天などの発表もこれから！現時点で発表済みの注目セールまとめました👇 ①ニトリ ②ドン・…","url":"https://x.com/Shinpoi_OTOKU/status/2116333721037246957","tags":["social","gap","holiday","store","v_sale","v_family"]},{"id":"6lGZqMcrfVxTTLF6uu0FJ2P5SLw","date":"2026-10-30","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"佐川急便「お荷物問い合わせサービス」への不正アクセスで最大約5323万件の個人情報流出の可能性／Gapの「ブラックフライデー 2026」は11/19にスタート【ネッ担アクセスランキング】","excerpt":"1. 佐川急便「お荷物問い合わせサービス」への不正アクセス、最大約5323万件の個人情報流出の可能性 佐川急便は、不正アクセスを受けた「お荷物問い合わせサービス」の調査状況を公表。流出した可能性のある個人情報は最大約5323万件で、停止していたサービスは10月23日に再開した。 鳥栖 剛[執筆] 1…","url":"https://news.yahoo.co.jp/articles/f0ae0b3403b5408fa581cddf4abac180bca37fd1","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"1793261847000_yVrhP5wVqQz89LseI_v8Uk5w0PwA","date":"2026-10-29","platform":"X (Twitter)","source":"@ぽよ🌸暮らしに役立つ情報発信","sentiment":"neutral","title":"QT @poyo113poyo: ＼ブラックフライデー 10選／ ①イオン 11/20(金)〜 https://t.co/3ICpWlDvAS …","excerpt":"QT @poyo113poyo: ＼ブラックフライデー 10選／ ①イオン 11/20(金)〜 https://t.co/3ICpWlDvAS ②ニトリ初！ブラックフライデー 10/30(金)〜 https://t.co/EZhpedK48H ③ドンキ 10/30(金)〜フライングセール 11/13…","url":"https://x.com/poyo113poyo/status/2115719651711967538","tags":["social","gap","holiday","store","v_sale","v_family"]},{"id":"5KVRGhe8wJMEXQmjpjb5LKNZjOo","date":"2026-10-27","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"千葉・柏の葉にセサミストリートがやってくる！ららぽーと20周年記念でスタンプラリーやミート＆グリートを実施","excerpt":"千葉県柏市の三井ショッピングパーク ららぽーと柏の葉が、2026年11月に開業20周年を迎える。これを記念し、2026年11月1日(日)～29日(日)の約1カ月にわたって、セサミストリートとのコラボレーション企画「ららぽーと柏の葉 20th Anniversary with セサミストリート」を開催…","url":"https://news.yahoo.co.jp/articles/9c287f8fcacadf1077299e01cd7302433864305d","tags":["collab","social","gap","v_pr"]},{"id":"ig_17929514913181071","date":"2026-10-26","platform":"Instagram","source":"@dan_amecomibody","sentiment":"positive","title":"GAP×シンプソンズはほんまに最高すぎるコラボ！ シンプソンズコラボもっと増えへんかな","excerpt":"GAP×シンプソンズはほんまに最高すぎるコラボ！ シンプソンズコラボもっと増えへんかな","url":"https://www.instagram.com/reel/De84FLQymZ7/","tags":["collab","social","gap","v_pr"]},{"id":"Jd3b7EIwXPHuQK5bh5g2pT_WVuM","date":"2026-10-26","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"Gap「ブラックフライデー」11月19日から。ギフトカード3000円分が当たる抽選、12月の買い物が半額になるカード配布など","excerpt":"ギャップジャパンは、全国のGapストア、Gap Outletストアおよび公式オンラインストアにて「ブラックフライデー 2026」を11月19日～30日に開催する。 期間中は人気のGAPロゴアイテムをはじめ、ベビーから大人までの幅広い商品をスペシャルプライスで展開。また店舗限定イベントとして総額100…","url":"https://news.yahoo.co.jp/articles/c720e688542167175cadf5aecd10ed51e6d62cc7","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"3v-kQ3B6qa2dROReLwbNcbCvlOM","date":"2026-10-26","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"Gapの「ブラックフライデー 2026」は11/19にスタート、総額1000万円分のギフトカードが当たるスクラッチ抽選など展開","excerpt":"ギャップジャパンは11月19日から11月30日、全国の「Gap」ストア、「Gap Outlet」ストアおよび公式オンラインストアにおいて、年に一度のショッピングイベント、「ブラックフライデー 2026」を実施する。 「ブラックフライデー 2026」期間中は、「GAP」ロゴアイテムをはじめ、ベビーから…","url":"https://news.yahoo.co.jp/articles/304efc7e5aacd0f08cdf6c0678f0e4aeaae4c127","tags":["holiday","social","gap","v_sale","v_family"]},{"id":"sx0PfVR9scJ5ag6DIQw9sy4ynaw","date":"2026-10-24","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"“じゃないほう”のポロ ラルフ ローレンの魅力──連載：古着バイヤー・栗原道彦の「古着大学校」 Vol.10","excerpt":"ポロ ラルフ ローレンは、アメカジの王道として、世代を超えて愛されている。今回、栗原教授が注目するのは、定番でも人気のアーカイブでもない、“じゃないほう”のラルフだ。ヴィンテージを下敷きにしながら、品のよさは失わない。知る人ぞ知るラルフの奥の手を教わろう！ ロゴを取ればいいってわけじゃない オオサワ…","url":"https://news.yahoo.co.jp/articles/88a2b42f7df6e86f42d86fb7e2b8e601ce7b19d4","tags":["banana","social","gap"]},{"id":"ig_17987534646066550","date":"2026-10-24","platform":"Instagram","source":"@baila_magazine","sentiment":"neutral","title":"🎈🎈🎈 チェックスカートは トラッドに振り切って 今季らしく ジャケット￥66000／モールド（チノ ブラックフォーマル） ニット￥330…","excerpt":"🎈🎈🎈 チェックスカートは トラッドに振り切って 今季らしく ジャケット￥66000／モールド（チノ ブラックフォーマル） ニット￥33000／トゥモローランド（トゥモローランド コレクション） スカート￥35200／オンワード樫山（アンクレイヴ） メガネ￥42900／アイヴァン 東京ギャラリ…","url":"https://www.instagram.com/p/De33BWDklSt/","tags":["banana","social","gap"]},{"id":"yulZrmET4rgmqRFa-aQFqhKRITs","date":"2026-10-23","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"満島ひかりの８歳年下の夫 ハンサムな最新姿！マクドナルドやユニクロの広告にも出演…パパになった浅野啓介","excerpt":"モデルで写真家の浅野啓介（３２）が、イタリアのメンズウェアブランド・ＬＡＲＤＩＮＩ（ラルディーニ）の店舗を訪れた様子をアップした。 ２３日までに自身のインスタグラムを更新し「２０２６ＦＷコレクションのローンチを記念したイベントがＬＡＲＤＩＮＩ青山店であり、お邪魔しました」と報告。「イタリアからやって…","url":"https://news.yahoo.co.jp/articles/c97143afa59bfad710659e42fbb9a5f48d35d945","tags":["news","social","gap","banana","v_pr"]},{"id":"1792717202000_V8bdawFPAJeKkoeDqFec_xNP620A","date":"2026-10-23","platform":"X (Twitter)","source":"@アクアシティお台場(公式)","sentiment":"positive","title":"大人気キャラクター「 #リラックマ 」が #アクアシティお台場 に初登場🧸🍰💕 11月13日（金）〜12月25日（金）の期間限定で 「 #…","excerpt":"大人気キャラクター「 #リラックマ 」が #アクアシティお台場 に初登場🧸🍰💕 11月13日（金）〜12月25日（金）の期間限定で 「 #アクアシティお台場クリスマスパーティー 」を開催します🎅✨ アクアアリーナには「リラックマツリー」が登場🎄💫 さらに「リラックマの巨大オブジェ」や「顔…","url":"https://x.com/aquacityodaiba/status/2113435245223563546","tags":["social","gap","baby","v_family"]},{"id":"ig_17872003008642902","date":"2026-10-21","platform":"Instagram","source":"@makikotakizawa","sentiment":"positive","title":"Banana RepublicとZANKOVのコラボレーションコレクションが明日10⽉22⽇(木)発売🧡 ZANKOVはニューヨークを拠点とす…","excerpt":"Banana RepublicとZANKOVのコラボレーションコレクションが明日10⽉22⽇(木)発売🧡 ZANKOVはニューヨークを拠点とする色使いが鮮やかで素敵なブランド🧡 私は柔らかいイエローのカシミヤニットにカシミヤスカーフ、チノパンもバナリパでカジュアルに仕上げてみました✨ ⻁ノ⾨ヒル…","url":"https://www.instagram.com/p/DewVfimgaWT/","tags":["banana","social","gap"]},{"id":"ig_17890902708621986","date":"2026-10-21","platform":"Instagram","source":"@sen_mitsuji_official","sentiment":"neutral","title":"今夜はバナナ・リパブリック虎ノ門ヒルズ店で、Banana Republic × ZANKOVのイベントへ。 このカーディガンの色合い、好きです。…","excerpt":"今夜はバナナ・リパブリック虎ノ門ヒルズ店で、Banana Republic × ZANKOVのイベントへ。 このカーディガンの色合い、好きです。🍂 明日発売！ bananarepublic_jp zankov #バナリパ #バナナリパブリック #pr","url":"https://www.instagram.com/p/DewOxX2kiYP/","tags":["banana","social","gap"]},{"id":"YDjfhr5M_CgCfkHh-ym5TpU33fk","date":"2026-10-21","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"「ギャップ」がヴィクトリア・ベッカムとのコラボ第2弾を発売 秋冬コレクションはニットが主役","excerpt":"「ギャップ（GAP）」は10月24日、「ヴィクトリア ベッカム（VICTORIA BECKHAM）」とのコラボレーション第2弾として、2026年秋冬コレクションを発売する。全37点で構成する同コレクションは、カシミヤ、メリノウール、「ギャップ」のシグネチャー素材である“キャッシュソフト”を使用したニ…","url":"https://news.yahoo.co.jp/articles/e4b109f50b07eef81eb40e042ca138dabfa66a2e","tags":["collab","social","gap","v_pr"]},{"id":"Wjym-9zL2Pjj2s45eJXBxrFtVuM","date":"2026-10-20","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【大人の今日のコーデ】レザージャケットでブラウンのほっこり感を引き締めて","excerpt":"今日のコーデは？ 「辛口アイテムでキレよく引き締めほっこり見えを回避」 柔らかなニットに今季らしいレザージャケットを重ねて、甘さをほどよく引き締め。中に着たレースワンピースで女っぽさは残しつつ、辛口な質感を効かせることで、全体がシャープにまとまりこなれた印象に。 BAILA今日のコーデ フォトギャラ…","url":"https://news.yahoo.co.jp/articles/72c3d01985ae61a9131f541634927f360cf565ff","tags":["banana","social","gap"]},{"id":"A7Z5KszWwYfhCf2YxrRFHPGgQt0","date":"2026-10-19","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"ZARA の有名デザイナー起用は何を変えたか？ 一過性の話題を超えたブランド設計","excerpt":"ジョン・ガリアーノによるザラ（ZARA）での初のコレクションが10月1日に登場し、ディオール（Dior）やメゾン・マルジェラ（Maison Margiela）の代名詞ともいえるデザイナーの作品を買える新たな場が生まれた。ザラにとってより大きな収穫は、彼の名前が同社のほかのあらゆる商品にもたらす効果だ…","url":"https://news.yahoo.co.jp/articles/9523ff4ac43fb3c4758e51f6b31374ae8a7433de","tags":["collab","social","gap","v_pr"]},{"id":"cC_qYl__qpEITiDyG6s9hlCQX2k","date":"2026-10-18","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"この秋は甘めブラウンが気分！ 女っぽさもリッチ感もまとえる「キャラメルカラー」アイテム11選","excerpt":"昨季の勢いをそのままに、茶系カラーのおしゃれは次なるフェーズへ。色の濃淡やニュアンスがより豊かになり、着こなし方もますます自由自在。なかでも今季は甘さを大胆に盛って楽しむのが気分！ 主役級アイテムで楽しみたい「キャラメルカラー」アイテムを紹介します。 一枚買いたい！「ユニクロ」薄手ブラウンニット5選…","url":"https://news.yahoo.co.jp/articles/29cc9482ada0486be63bd1f67ec54892a09573a8","tags":["banana","social","gap"]},{"id":"ykrXLtRU2Fg5bD2spfSAPY0T0nQ","date":"2026-10-16","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"運動会、公園に【秋映えスウェット5選】キャッチーな“ロゴ”でカジュアルを更新！｜VERY","excerpt":"秋の公園で頼れるスウェット、着回しやすさゆえに「手抜き見え」していませんか？今季は’90年代風のロゴアイテムを取り入れて、海外セレブのようなヘルシー＆旬な装いにアップデートするのが最旬です。 外遊びオシャレ先行投資派はこれ！公園ママたちのスウェットSTYLE Book “ほんのり懐かしい’90年代風…","url":"https://news.yahoo.co.jp/articles/9a31ba914df99c86c3a363518d631be90edc2eaa","tags":["collab","social","gap","v_pr"]},{"id":"VSGPwDVVsesNdS4yUuadLmQfP5Q","date":"2026-10-16","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【アディダスも！】送迎ママに“ほぼローファー”な「キレイめスニーカー」が新定番！｜VERY","excerpt":"きちんと感は欲しいけれど、足元はラクでいたい。そんなお教室ママにぴったりなのが、今注目のローファー見えスニーカー。パッと見は上品なローファーなのに、スニーカーならではの軽快さも兼ね備えたいいとこ取りの一足です。 足元定点観測「令和の送迎物語」ときどき味変シューズ ◆泣いた日も笑った日も。子育ては送り…","url":"https://news.yahoo.co.jp/articles/deb62248fa301fe1c4dc48cd5a39a201051e2696","tags":["collab","social","gap","v_pr"]},{"id":"1792053266000_6Ni9IwcujGIddtsx-JfuXv-UUFIA","date":"2026-10-15","platform":"X (Twitter)","source":"@HRK","sentiment":"positive","title":"ついに！！GAPいちごみるくパーカーの裏ボアがきたぞーーーーーー！！！！！！！！ https://t.co/vYvouZy7TH","excerpt":"ついに！！GAPいちごみるくパーカーの裏ボアがきたぞーーーーーー！！！！！！！！ https://t.co/vYvouZy7TH","url":"https://x.com/___h___r___k__/status/2110650494221987893","tags":["social","gap"]},{"id":"le1gQXHrVh0re53eoj4hpHpL5FY","date":"2026-10-14","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"スポーティ×レースが意外と合う！大人の甘辛ミックス、2つのコツ｜CLASSY.","excerpt":"スニーカーやラインソックス、腰巻きのチェックシャツなど、スポーティなアイテムには繊細なレースをあえて合わせて。ポイントは「レースを部分使いすること」と「上下の色をそろえること」。白トップスとトーンをつなげれば、裾にレースをあしらったスカートも自然になじみます。甘さを控えめに効かせることで、女性らしさ…","url":"https://news.yahoo.co.jp/articles/1737885d17fc7e906db6a5cd4fe951140762437b","tags":["banana","social","gap"]},{"id":"WipeZnRzrbqisMRNpvN3sbHsbuw","date":"2026-10-14","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"【運動会オシャレ】体温調節＆日除けに！さっと羽織れるシャツが便利｜VERY","excerpt":"カジュアルなアウターには光沢感のあるパンツで大人のキレイめバランスを。 ジャケット風ボーイフレンドシャツに つやパンツの上質感でキレイめ。 抱っこ紐ママのオシャレに 脱ぎ着しやすい肩掛けシャツアウターで、肌寒い日も快適に。ブラックを締めカラーにしてバランスUPを！抱っこ紐／本人私物 シャツ￥16,0…","url":"https://news.yahoo.co.jp/articles/b481108d5373079f3b9dcf1d0576a8c45c6fb0e4","tags":["banana","social","gap"]},{"id":"O1AWXM-yVy2O0PLdgDNujMKO-iQ","date":"2026-10-14","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"「GAP MUSIC」Vol.2公開。シンガーソングライター・Grace Aimiと中高生バンド・Zα SAVAGEがフーディーを纏う","excerpt":"Gap（ギャップ）による、ファッションと音楽にフォーカスした独自のプロジェクト「GAP MUSIC」のVol.2が公開された。 「GAP MUSIC」Vol.2では、「HOME OF THE HOODIE」を特集テーマに掲げ、Gapのアイコンであるフーディーにフォーカスした。 ファッションシュートと…","url":"https://news.yahoo.co.jp/articles/a856cd6c3a288595cf77a43dd07bc5565fc1e53c","tags":["collab","social","gap","v_pr"]},{"id":"_GqHL78_9q5k6C1yDC93BpvS9mQ","date":"2026-10-12","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"【通勤白系パンツ4選】仕事シーンに映える！清潔感＆洒落感を両立した大人名品｜CLASSY.","excerpt":"自分好みのトップスに合わせるだけで、簡単にキレイめなスタイルが完成する白パンツは、コーデ全体を明るい印象にしてくれます。そこで今回は、白のパンツを通勤服に取り入れているオシャレ読者をSNAPしました。 白のセットアップで気持ちも仕事モードにスイッチ 福島千代さん（自営業） 「白のジャケットとパンツを…","url":"https://news.yahoo.co.jp/articles/d13cc111f0ac7000a5471a7e26345e965e92b5cd","tags":["banana","social","gap"]},{"id":"ig_18396304465161612","date":"2026-10-12","platform":"Instagram","source":"@popeye_magazine_official","sentiment":"positive","title":"【発見！ いま欲しい古着】 2000年代の〈バナナ・リパブリック〉が面白い。DIGしたのは、スノーパーカ風の真っ白なボディに、ファイアマン由来の…","excerpt":"【発見！ いま欲しい古着】 2000年代の〈バナナ・リパブリック〉が面白い。DIGしたのは、スノーパーカ風の真っ白なボディに、ファイアマン由来のバックル、そして着込むほどに風合いが増すヘビーコットンのアノラックジャケット。“雪と炎”という相反するモチーフを合わせた挑戦的なデザインでありながら、袖を通…","url":"https://www.instagram.com/p/DeYXInITxBS/","tags":["banana","social","gap"]},{"id":"ig_18216819076352050","date":"2026-10-10","platform":"Instagram","source":"@o4_.sr","sentiment":"neutral","title":"メンズMINIロゴセーター✨ ・ ・ #gap #gapstaff #gapコーデ #sweater #outfits","excerpt":"メンズMINIロゴセーター✨ ・ ・ #gap #gapstaff #gapコーデ #sweater #outfits","url":"https://www.instagram.com/reel/DeUAN4Qucza/","tags":["social","gap","apparel","v_core"]},{"id":"ig_18470449075140756","date":"2026-10-10","platform":"Instagram","source":"@kaela_official","sentiment":"neutral","title":"絵本を書いていて、ひきこもりーだったので、 仕事の合間に、マネージャーさんが、お散歩しましょうと誘ってくれた日のこと。 太陽の光のエネルギーは、…","excerpt":"絵本を書いていて、ひきこもりーだったので、 仕事の合間に、マネージャーさんが、お散歩しましょうと誘ってくれた日のこと。 太陽の光のエネルギーは、 本当にポジティブだと感じたよん。 ちなみに私服です。 Tシャツは gap_jp スカートは commedesgarcons だ。 頭にスカーフ巻いて。 ブ…","url":"https://www.instagram.com/p/DeTFwhCgXrO/","tags":["social","gap"]},{"id":"dlLR7rgHgu49efs9daDq85TvDWc","date":"2026-10-10","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"秋のスポーティは“甘さ”が決め手！レースで垢抜ける着こなしテク3選｜CLASSY.","excerpt":"秋も引き続き注目したい「レースアイテム」。SPORTY＆CLASSY.に取り入れるなら、甘くなりすぎず、ほどよく洒落感をプラスできる“部分レース”がおすすめです。軽快な印象はそのままに、いつものコーデを新鮮にアップデートする着こなしテク3選をご紹介します！ 1.スポーティな着こなしに部分レースでロマ…","url":"https://news.yahoo.co.jp/articles/5015d5b4074453ccefc2aa16b6aaedbc42feff03","tags":["banana","social","gap"]},{"id":"90ffNoQ1d0cu4rvlg_PHA8WSvRs","date":"2026-10-08","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"三河がGAPとの限定コラボグッズは発売…10月9日より愛知県内の限定店舗とオンラインで販売開始","excerpt":"10月8日、Bプレミアのシーホース三河は、GAPとの限定コラボレーションアイテムの販売を発表した。 今回のコラボで発売されるのは、パーカとジップパーカー、Tシャツの3種。パーカーとジップパーカーは、それぞれグレーと黒の2種展開で、10月9日より「Gapイオンモール岡崎店」「Gap Outlet三井ア…","url":"https://news.yahoo.co.jp/articles/cf965538b79dc9eac83a50c7d71a12802ffcb592","tags":["collab","social","gap","v_pr"]},{"id":"ig_17952604116296414","date":"2026-10-07","platform":"Instagram","source":"@its_suuuno68","sentiment":"neutral","title":"去年のBeReal見返したら合計で三角チョコパイ18個も食べてた🍫サクサクで何個でも食べれちゃうから今年も記録更新目指す！ いつか抹茶味も発売…","excerpt":"去年のBeReal見返したら合計で三角チョコパイ18個も食べてた🍫サクサクで何個でも食べれちゃうから今年も記録更新目指す！ いつか抹茶味も発売してほしい‪⋆˙⟡何味食べてみたい？ #制服 #gap #パーカー #08 #jk","url":"https://www.instagram.com/reel/DeMHRSayjg2/","tags":["social","gap","apparel","v_core"]},{"id":"UoWkk_qej1sP-DYYA2wbqFfzImI","date":"2026-10-06","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"「ギャップ」がヘイリー・ビーバーとコラボした完売デニムを再販 1990年代ムード漂う2型をラインアップ","excerpt":"「ギャップ（GAP）」は11月2日、発売後すぐに完売となったヘイリー・ビーバー（Hailey Bieber）とコラボした限定デニムカプセルコレクション“ザ ヘイリー ジーンズ（The Hailey Jean）”を、アウトレットストアを除く全国の「ギャップ」ストアと公式オンラインストアで数量限定で再販…","url":"https://news.yahoo.co.jp/articles/6e08147c7eb0cb4cb63e477a60a44a8b3cd37ab2","tags":["news","social","gap","collab","v_pr"]},{"id":"ig_18344593114281992","date":"2026-10-05","platform":"Instagram","source":"@utsunomiyabrex_official","sentiment":"neutral","title":"👕 【お知らせ】 10/9(金)より、Gapとブレックスのコラボ商品が、栃木県内の3店舗のGapで販売されます。 2025年に続き、2度目のコ…","excerpt":"👕 【お知らせ】 10/9(金)より、Gapとブレックスのコラボ商品が、栃木県内の3店舗のGapで販売されます。 2025年に続き、2度目のコラボとなる今回は、#028 ブレッキーとGapのロゴがプリントされたTシャツやパーカーなど、全6種類のアイテム展開です。 また、各店舗にてコラボ商品をお買い…","url":"https://www.instagram.com/p/DeF-BZ4H2S1/","tags":["collab","social","gap","store","v_pr","v_sale"]},{"id":"xzr9IVpcEsjKlYxcYpVOf5AJmW8","date":"2026-10-05","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"ファストリ4.07％高で上昇率トップ エムバペ契約＆10億ドル自社株買いのオン・ホールディングスは3.34％高｜「SVT グローバル」10月5日","excerpt":"主に欧米のファッション・ビューティ関連株で構成する「SVT グローバル」は10月5日、国内外で「ユニクロ（UNIQLO）」を展開するファーストリテイリングが4.07％高で上昇率トップとなった。ファーストリテイリングは、日本国内のファッション＆ビューティ関連銘柄で構成する「SVT インデックス」でもこ…","url":"https://article.yahoo.co.jp/detail/9fab6018b858ecfdfcdc2c933100b22286b72272","tags":["zara","comp","hm"]},{"id":"uhBjyGTcMk6li9BHORV7LeE6mAI","date":"2026-10-05","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"【山下美月】大バズアイテム続々♡「KANEBO」を深掘り！","excerpt":"美しさを更新するうえで欠かせない、ラグジュアリーブランドのコスメ。いつものスキンケアやメイクをクラスアップしてくれる名品たちの魅力や、ブランド誕生のストーリーを改めてご紹介します。今回はKANEBOをクローズアップ！ KANEBO 2020年のリブランディング以降、快進撃が止まらないKANEBO。素…","url":"https://news.yahoo.co.jp/articles/864a4985416a1eec97dfd2c483beb7d272cc6990","tags":["zara","comp"]},{"id":"b1-_g5b5kI85NL_FQqB5_SkzH9M","date":"2026-10-05","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"【秋の更新アイテム7】何を着るのが正解？大人に似合う『トレンド』だけ厳選！｜VERY","excerpt":"展示会やプレスルームで“最旬”をキャッチし続けるスタイリスト池田敬さんとNaVY編集長Sとの二人が「リアルに着たい！」と狙う、秋トレンドをお届け。今季大人のワードローブに取り入れたいアイテムを厳選しました。 スタイリスト池田 敬さん＆編集長・Sのファッション対談 コーデルームで秋トレンドTALK♡ …","url":"https://news.yahoo.co.jp/articles/bb5c4294c61c33044056ea367ec8948eb509ec34","tags":["levis","comp"]},{"id":"Y4nlNTeo-fS13KoEk-SREKypt94","date":"2026-10-05","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"英国製501、デニスラ、黒550etc. 眼鏡店主が選ぶ至極のリーバイス！「体型カバー×品格」を両立する名作","excerpt":"松陰神社前駅近くにあるメガネ店「パストスペクタクルズ（PAST spectacles）」のオーナー、大川貴之さんは、ワークウェアを心から愛する人物だ。リーバイスもその大切なコレクションの一部である。 若い頃は稀少なヴィンテージ品に手が出なかった分、レギュラー古着の中から自分だけの一本をディグる楽しさ…","url":"https://news.yahoo.co.jp/articles/06a044e69fee0a0f8035364675e0ff871ef5d7da","tags":["levis","comp"]},{"id":"yfRSRaD9UGbfiFYaW0u_o4Q_KBE","date":"2026-10-04","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"安藤優子、秋のお出かけコーデ披露 ニットワンピ×ZARAのショートブーツで決めたスタイリングに反響「おしゃれ」「ステキです♡秋ですね」","excerpt":"キャスターでジャーナリストの安藤優子（67）が2日、自身のインスタグラムを更新。秋らしいニットワンピースを取り入れた、お出かけコーデを披露した。 安藤は「本日は大人の習いごと始めます！」と、新たな習い事を始めることを報告。詳しい内容については「それは・・・また報告しますね！」と予告した。 この日は「…","url":"https://news.yahoo.co.jp/articles/91930c6461efeba522012b6edf160da3eaa142ad","tags":["zara","comp"]},{"id":"hzv_mwhb6QXzXtXVC1icNmxLRwk","date":"2026-10-03","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"原宿にある第一次古着ブームを牽引した象徴的ショップ、ここもウエスタンアイテムの宝庫だった","excerpt":"ウエスタンウエアやカウボーイカルチャーを軸に、賢人たちの確かな審美眼で集められた珠玉のヴィンテージ。秘蔵の私物から希少な逸品まで、その奥深い世界観に触れることができるヴィンテージショップをピックアップ！ 今回紹介するのは若者たちで賑わう原宿・竹下通りから１本入った静かな通りに佇む名店フェイクアルファ…","url":"https://article.yahoo.co.jp/detail/2e79677191385ad168216f4c0d9769c45c08c3f7","tags":["levis","comp"]},{"id":"RIeQqJKWI1Vib05XtgN_y_93ucQ","date":"2026-10-03","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"洒落者たちが実践している「デニム×革靴」。足元で大人っぽく魅せた5人の好例","excerpt":"街着の定番であるデニムパンツ。スニーカーを合わせて軽快にまとめるのも魅力的だが、大人の着こなしにワンランク上の洒脱さをもたらしたいなら、足元へ革靴をハメ込むアプローチが絶大な効果を発揮する。 足元のシューズ選びでデニムスタイルを大人顔へ好転させた、5人の好例を紹介しよう。 ① デニムに足元で重厚さを…","url":"https://news.yahoo.co.jp/articles/97d2f3e32f883f76043a75bbeee4b6f491647a87","tags":["levis","comp"]},{"id":"lorV2rOE4nUtaJHFEl-WVq_3OCk","date":"2026-10-02","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【大人の今日のコーデ】気分も秋めく“キャラメルブラウン”をまとってふんわり甘コーデ","excerpt":"今日のコーデは？「一枚で主役級！ ペプラムシルエットのブラウスにときめく」 ふんわりとした袖のフォルムと、フィット＆フレアシルエットでメリハリを効かせたペプラムブラウスは、一点投入するだけで着こなしが華やかに。ボトムはあえてデニムでカジュアルダウンすれば、気負わないリラックス感のある装いに。休日のコ…","url":"https://news.yahoo.co.jp/articles/e0a144409b4cd85054ccbbd0ad301e9e472620c4","tags":["news","social","gap","banana","v_pr"]},{"id":"XAkD277wNJD6eGnW9S-Oea929OQ","date":"2026-10-02","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【運動会ママ】キレイめカジュアルのアクセントになる配色の足元で鮮度UP！｜VERY","excerpt":"全身ベーシックでも、足元の抜け感でグッとオシャレな印象になります。 コンサバ派のカジュアルも差し色ピンクスニーカーでいつものモノトーンが新鮮に ピンクの3本線が映えるスニーカーはスエード素材なら甘くなりすぎず、ベーシック派も挑戦しやすい。スニーカー￥15,950（アディダス オリジナルス／アディダス…","url":"https://news.yahoo.co.jp/articles/e86b2f176456d76ccce2242b17207217dde36752","tags":["news","social","gap","v_pr"]},{"id":"NdO2onYMYZ7XM_SVO99w5942WVI","date":"2026-10-02","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"「白黒で2色買いした！」 Gapの“すっきりシルエットのロンT”が大好評 「上半身が美しく見える！」「シンプルデザインで着まわしやすい」","excerpt":"10月に入り、長袖のトップスが活躍する季節。1枚で着るのはもちろん、ジャケットやカーディガンのインナーとしても使いやすいものなら、秋から長く着回せそうです。今回は、柔らかなコットンモダール混素材を使った、Gapの「モダン ボートネックTシャツ」を紹介します。 ●「モダン ボートネックTシャツ」とは？…","url":"https://news.yahoo.co.jp/articles/228c0fcc2ff537bae2f3dff1777d3fa3bff7257d","tags":["news","social","gap","v_pr"]},{"id":"ig_17921685249225381","date":"2026-10-02","platform":"Instagram","source":"@o4_.sr","sentiment":"positive","title":"【新作】今年のアウターも鬼可愛いよ💚🤎 ・ ・ #gap #gapstaff #gapコーデ #outer #outfits","excerpt":"【新作】今年のアウターも鬼可愛いよ💚🤎 ・ ・ #gap #gapstaff #gapコーデ #outer #outfits","url":"https://www.instagram.com/reel/Dd_M-DES_NN/","tags":["social","gap","apparel","v_core"]},{"id":"phsgdQ-BrxzFUxlTaB9aMdgPjD4","date":"2026-10-02","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"「買って大正解」40代女性の“ユニクロ新作”購入品→大人上品見えコーデに「好みでした」「参考になります」","excerpt":"40代女性がユニクロの新作アイテムでつくる大人上品コーディネートをYouTubeで紹介しました。動画は「好みのコーデでした」「ユニクロ愛が伝わります」と注目を集め、記事執筆時点で6万回以上再生されています。 動画を投稿したのは、CHANEL（シャネル）の元ファッションアドバイザー・木村えりなさん。4…","url":"https://news.yahoo.co.jp/articles/fdee2ffebc9f4d343ae2166e7317471c46c87b25","tags":["zara","comp","hm"]},{"id":"pgJLn_XzT9feuH9cvb6hopUgP-E","date":"2026-10-02","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"30〜40代の「ユニクロ」使いを分析！ 洒落てる秘訣は“さりげない取り入れ方”にあり","excerpt":"「ユニクロ」は今や、30〜40代の大人のワードローブにおいて欠かせないインフラ的存在だ。しかし、誰もが持っているアイテムだからこそ、そのまま着るだけでは没個性になりがちである。 街の男たちの着こなしを紐解くと、彼らは決して全身で主張させるのではなく、コーディネートのベースとして“さりげなく”ユニクロ…","url":"https://news.yahoo.co.jp/articles/7d2bddb4bf365a26fcb63d64cee90f895c1bedc6","tags":["zara","comp"]},{"id":"Tn-Oy8WjctfXHDeXjFbVnOqHVhA","date":"2026-10-02","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"欧州企業、第3四半期は19.4％増益見通し 伸び鈍化へ","excerpt":"[１日 ロイター] - ＬＳＥＧのＩＢＥＳが１日公表したデータによると、アナリストは欧州主要企業の‌第３・四半期利益が前年同期比１９．４％増になると予想⁠している。主にエネルギー部門がけん引するものの、増益率は第２・四半期から 鈍化する見通しだ。 エネルギー部門を除くＳＴＯＸＸ欧州６００種指数構成企…","url":"https://news.yahoo.co.jp/articles/a4eafc58d0b44e072e484b8c6c65996b36b0c58f","tags":["hm","comp"]},{"id":"3BmLiachhYe85WF1oWw_RyBm8vQ","date":"2026-10-02","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"ナイキが下落率トップに 中国売上26％減で2027年度は1桁台後半の減収見通し｜「SVT グローバル」10月2日","excerpt":"主に欧米のファッション・ビューティ関連株で構成する「SVT グローバル」は10月2日、オン・ホールディングが2.15％高で上昇率トップとなった。アンダーアーマーも1.51％高と続伸した一方、ルルレモン・アスレティカは1.46％安と続落。下落率トップはナイキで、スポーツ・アクティブブランドの中でも明暗…","url":"https://article.yahoo.co.jp/detail/3663faf3debbf8046ceac384fd5dc0b94f3b775e","tags":["hm","comp"]},{"id":"nSwXkrxjhhM8C5y81SAcA-pmfnY","date":"2026-10-01","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"浅草ROXに「Gap」 浅草エリア初出店、刺しゅうなどでカスタマイズも","excerpt":"米カジュアル衣料ブランド「Gap（ギャップ）」の新店舗「Gap浅草ROX店」が9月18日、浅草ROX・3G（台東区浅草1）3階にオープンした。経営はギャップジャパン（渋谷区）。（浅草経済新聞） Gapは1969年に米サンフランシスコで創業。日本には1995（平成7）年に銀座へ1号店を出店して上陸した…","url":"https://news.yahoo.co.jp/articles/953f39d8486f40eca3d663fca831132713258ea7","tags":["news","social","gap","store","v_pr","v_sale"]},{"id":"9byrDsRUks5OlfroGgUAmRQue5s","date":"2026-10-01","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"オトナっぽく盛れる♡【ジャケット】でいつものコーデを上品に格上げ","excerpt":"この秋のトレンドキーワードは、ずばり「ロイヤル」! ハードルが高いかも……と身構える必要なし。ぎゃるバイブスはそのままに、いつにも増して上品なアイテムたちと思いっきり楽しもう。 この秋、アイコニックなデザインのジャケットが豊作！ ロイヤルぎゃるずとは…… ぎゃるバイブスを忘れずに、 大人見えするかっ…","url":"https://news.yahoo.co.jp/articles/9fa6741267dd2577d833f596bcb2c0654e97ad0f","tags":["news","social","gap","v_pr"]},{"id":"1SB2v8Zv9XPqM9Va2IE3BP-4W9I","date":"2026-10-01","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【VERYの人気コーデTOP5】運動会や遠足etc.『甘トップス』で母カジュアル更新！｜9/11〜20｜VERY","excerpt":"9月11日から20日までの人気ランキングTOP5を発表します！雨の日や秋の行事にも役立つ、動きやすさと洒落感を両立したオシャレをチェック。 ＜第5位＞ オシャレな『撥水ブルゾン』があれば雨の日が待ち遠しくなる！ 撮影／川﨑一貴〈ajoite〉 コーデに悩む雨の日は、バルーンスリーブの撥水ブルゾンを主…","url":"https://news.yahoo.co.jp/articles/a2b8cd3080c2579fb517e7e9d06588dbde10578b","tags":["news","social","gap","v_pr"]},{"id":"yt-x4mRJUB6xko","date":"2026-10-01","platform":"YouTube","source":"@たまごちゃん","sentiment":"neutral","title":"秋服可愛すぎた🍂最後の2着は母のです🥹#秋服購入品 #H&M #ベビー服 #Gap #双子","excerpt":"秋服可愛すぎた🍂最後の2着は母のです🥹#秋服購入品 #H&M #ベビー服 #Gap #双子","url":"https://www.youtube.com/watch?v=x4mRJUB6xko","tags":["baby","social","gap","v_family"]},{"id":"ig_17992643111849200","date":"2026-10-01","platform":"Instagram","source":"@tamagochan_ol","sentiment":"neutral","title":"秋服可愛すぎた🍂 最後の2着は母のです🥹 #秋服購入品 #H&M #ベビー服 #Gap #双子","excerpt":"秋服可愛すぎた🍂 最後の2着は母のです🥹 #秋服購入品 #H&M #ベビー服 #Gap #双子","url":"https://www.instagram.com/reel/Dd8MipkqG0c/","tags":["baby","social","gap","v_family"]},{"id":"ylq22-LGfjDKmhCCwfk-FpkwsHA","date":"2026-10-01","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"コンビニとカスハラ客のいたちごっこ... 終止符を打つのはやはりAIか？","excerpt":"カスハラ対策が進んでも、現場の悩みは消えていない。AIがクレーム対応を担う時代を前に、コンビニに求められるのは本部の支援だけではなく、オーナー自身の経営力だという。コンビニ店長の奮闘を描いた新刊『店長、パスタに箸をつけたらお客様がキレました。 コンビニで働く外国人たちと店主一家の23年』の著者である…","url":"https://news.yahoo.co.jp/articles/f7df386eeba7f97daf143b7134d9d8107c3ad4e8","tags":["zara","comp"]},{"id":"v5ByvDiqcAom4uy-L92sabx6R3g","date":"2026-10-01","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"男の子と祖父の記念写真→24年後……「びっくりした！」 再現した現在の姿に「ビビる」「涙あふれてきました」","excerpt":"1年前や5年前……。少し前にインターネット上で話題になった投稿や動画を振り返って紹介する企画「昔のインターネット発掘！」。今回は2024年9月にTikTokで話題になった祖父と孫のビフォーアフターを紹介します。この投稿は記事執筆時点で110万回以上再生され、9600件以上の“いいね”を獲得しています…","url":"https://news.yahoo.co.jp/articles/d7ed5d3c5e634131eb24b03dc39fd30f566f7093","tags":["zara","comp"]},{"id":"oBtEto1ZFLzY0noYq4brYf-OVa4","date":"2026-10-01","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"【大人のグラTコーデ4選】濃色Tシャツが主役！残暑を快適に乗り切る「大人着映えスタイル」｜CLASSY.","excerpt":"カジュアルコーデに、ジャケットのインナーに、コーデのポイントとして取り入れたいグラフィックTシャツ。存在感のあるロゴや遊び心のあるプリントも、合わせ方次第で大人っぽく楽しめます。レースキャミを重ねたり、モノトーンでシックにまとめたりと、着こなしのアイデアはさまざま。今回は、オシャレ読者のリアルなグラ…","url":"https://news.yahoo.co.jp/articles/754fb6e55da8a6c0a989b58766f27e3ee53d5d71","tags":["hm","comp"]},{"id":"wzoyudwCWVKM5hncpOQt0Yj7NuA","date":"2026-10-01","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"俳優・町田啓太が纏う、4つのデニムスタイル。ブルーonブルーに、白Tコーデ","excerpt":"シンプルだからこそ奥深く、着る人の生き方まで映し出すデニム。俳優・町田啓太は、そんな永遠の定番とどう向き合うのか。 ▶︎すべての写真を見る 潔くストレートなコーディネイトから、ゆとりあるラフな装いまで。気負わず自然体な4つのスタイルをお届けしよう。 町田啓太 「デニムは、出会いです」 褪せた色合いが…","url":"https://news.yahoo.co.jp/articles/347be5076a661b332c83c8d7a0529cfe003978e0","tags":["levis","comp"]},{"id":"urNROPFEK47RTM66bK8pCPrHydo","date":"2026-09-30","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"そりゃ客が減っても売上が伸びるわけだ…｢アパレル初の1兆円｣ユニクロが都心に｢超巨大店舗｣を増やすワケ","excerpt":"ユニクロが都心店の大型化を進めている。一体なぜなのか。ライターの南充浩さんは「国内はほぼほぼ出店し尽くしたユニクロにとって、次なる作戦は客単価を上げることだ。都心店舗を旗艦店に変えることで、トータルコーディネートの提案がしやすくなる」という――。 ■ユニクロで事足りるようになった日本のアパレル業界 …","url":"https://news.yahoo.co.jp/articles/879cabe065ecf10050115ba81318bc9b94b6cf94","tags":["news","social","gap","v_pr"]},{"id":"ig_17901165099601256","date":"2026-09-30","platform":"Instagram","source":"@miyu_matsuzawa","sentiment":"neutral","title":"海外、タクシー呼ぶの難しくて小一時間かかってヮラ ずっと携帯と格闘してた:( ˙꒳ ˙ ): ⁡ 👕 maisonmargiela 👖 ga…","excerpt":"海外、タクシー呼ぶの難しくて小一時間かかってヮラ ずっと携帯と格闘してた:( ˙꒳ ˙ ): ⁡ 👕 maisonmargiela 👖 gap_jp ⁡ #マレーシア #クアラルンプール #空港コーデ #空港ファッション","url":"https://www.instagram.com/p/Dd6V38AI4Ca/","tags":["banana","social","gap","apparel","v_core"]},{"id":"5veeiYiP9vNZG-NiRxSVMf4cO4U","date":"2026-09-30","platform":"Pinterest","source":"@zhujie","sentiment":"neutral","title":"【Men / GapFit】 リフレクティブベスト/ID:352839 ランニングフーディー/ID:241865 トレーニングショーツ/ID:124251 コンプレッションショーツ/ID:124307 ※全て一部限定店舗での取扱い #Gap, #GapFit, #sports, #GapFall2016, #スポーツ, #フィットネス, #ランニング, #ジム, #ショートパンツ, #スポーツウェア","excerpt":"【Men / GapFit】 リフレクティブベスト/ID:352839 ランニングフーディー/ID:241865 トレーニングショーツ/ID:124251 コンプレッションショーツ/ID:124307 ※全て一部限定店舗での取扱い #Gap, #GapFit, #sports, #GapFall20…","url":"https://ie.pinterest.com/pin/792985446936403177/","tags":["banana","social","gap"]},{"id":"snhdwEECqGHBeh2KzAFFyUM1OUs","date":"2026-09-30","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"negative","title":"「朝のエレベーターは15分待ち、休日はゴミの激臭…」憧れのタワマンで大後悔。42歳父親が「もう引っ越したい」と思った本当の理由【専門家助言】","excerpt":"不動産価格の高騰が続くなか、特に都心部を中心に価格の上昇が続いていた中古マンション市場。しかし最近では、高止まりする価格に買い手が追いつかず、一部のエリアや物件では取引の停滞や価格調整の兆しが見られるなど、市場の潮目に変化が生じつつある。 「今年の4月をピークに少しずつ下落傾向が見られるものの、依然…","url":"https://news.yahoo.co.jp/articles/b82503c4094f2047b023b363a0f37d44d929b6e7","tags":["zara","comp"]},{"id":"_5avUj6UBYISQvGpB9FNgdXrWAk","date":"2026-09-30","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"positive","title":"女っぽさ・品格・トレンド感がかなう、秋の「ネイビー」スタイルを大人気スタイリスト・池田敬さんが提案！","excerpt":"スタイリスト池田敬さんが「BAILA世代に今最も必要な色！」と推すのが、定番色としておなじみのネイビー。重ね着のベストシーズンであり、様々な質感やトーンが楽しめる秋は、その魅力を思い切り堪能できるチャンス！ 池田さんのスタイリングを参考に、“新しいネイビー”始めませんか？ 大人気スタイリストが厳選！…","url":"https://news.yahoo.co.jp/articles/3f15ae26a63455e1d631a6367062d8fe70a84eef","tags":["hm","comp"]},{"id":"ZZamp387lmR6EKg5YcF336JxRVw","date":"2026-09-30","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"ヘラルボニー、リーバイスとデニムのカスタマイズイベントを京都で開催","excerpt":"「ヘラルボニー（HERALBONY）」が、「リーバイス（Levi’s(R)）」とタッグを組み、両ブランドのアイテムを組み合わせてカスタマイズできるポップアップイベントを京都・富小路のギャラリー「オクキョウト（ocue. kyoto）」で開催する。期間は10月9日から10月24日まで。 ポップアップで…","url":"https://news.yahoo.co.jp/articles/feefedb53cc9a9fbd3708c2ac2260617ea630c03","tags":["levis","comp"]},{"id":"UaBmLmbR6TSRs9gVL2DsbFC2Wkw","date":"2026-09-30","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"《デニムラバーの大人たちへ》Levi's®×sacaiの第3弾が登場。伝統を再構築したブルゾンとパンツが秋の装いをアップデート","excerpt":"Levi’s®と日本のファッションブランドsacaiによる待望のコラボレーション第3弾が登場しました。sacaiのクリエイティブ・ディレクター、阿部千登勢が手がける今回のコレクションは、デニムのクラシックなシルエットを解体し、再構築する、これまでの精神をさらに押し進めた一作です。 従来のコレクション…","url":"https://news.yahoo.co.jp/articles/c41e2186c425cb550ee013bbd317bcc5cddd9392","tags":["levis","comp"]},{"id":"17T6iKNLx_7QKI7hV4bpcXm2_qc","date":"2026-09-29","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"ほんのりレディが今っぽい♡今季狙いたいトップス＆ジャケット","excerpt":"夏服にも飽きたし、そろそろ秋アイテム欲しくない？ 暑さなんて関係なし！ 誰よりもミーハーでキャッチーなViViサンチームの購入品を大公開。みんながリアルバイしたアイテムから今季のトレンドもバッチリわかる！ 今すぐ欲しくなる、衝動買い必至なショッピングリストをどうぞ♡ ひとさじのレディ感♡今季狙いたい…","url":"https://news.yahoo.co.jp/articles/84213af5ad381f3f8335d68ca6b35a552954e443","tags":["news","social","gap","v_pr"]},{"id":"1790673477000_rL-WX1MFzdZBLzVeZQqF_CD6scEA","date":"2026-09-29","platform":"X (Twitter)","source":"@するがや祇園下里｜京都・1818創業【公式】","sentiment":"positive","title":"ファンの皆さまの投稿で知りました。 岸優太さん、お誕生日おめでとうございます。 Banana Republic さんの撮影から約一年が経ちました…","excerpt":"ファンの皆さまの投稿で知りました。 岸優太さん、お誕生日おめでとうございます。 Banana Republic さんの撮影から約一年が経ちましたが、今もなお沢山の方が来てくださっています。 ご縁をいただき感謝しております。 💜の皆様にとってもまた素敵なはじまりの日でありますように。 京都で訪れる場…","url":"https://x.com/surugaya_gion/status/2104863237909188714","tags":["social","gap","banana"]},{"id":"1790672646000_44KNBK6meCzsubdkzLQSyX6CUZEA","date":"2026-09-29","platform":"X (Twitter)","source":"@するがや祇園下里｜京都・1818創業【公式】","sentiment":"positive","title":"QT @you_color_14: 岸さんのファンの皆さまには今もお店にお越しいただき、大変嬉しくありがたく思っています。 ひやしあめで乾杯まで…","excerpt":"QT @you_color_14: 岸さんのファンの皆さまには今もお店にお越しいただき、大変嬉しくありがたく思っています。 ひやしあめで乾杯までしてくださりありがとうございます💜 岸さんのお誕生日、おめでとうございます https://t.co/tHUR7cx1jo ; 恒例になりつつある 岸くん…","url":"https://x.com/surugaya_gion/status/2104859755869266056","tags":["banana","social","gap"]},{"id":"ig_17910765591489092","date":"2026-09-29","platform":"Instagram","source":"@hikari_sheena","sentiment":"positive","title":"9月 #fukuoka #데일리룩 #머리스타그램 #셀카 #ootd バイト 仕事 レッスン 頑張った今日 tops gap_jp pants…","excerpt":"9月 #fukuoka #데일리룩 #머리스타그램 #셀카 #ootd バイト 仕事 レッスン 頑張った今日 tops gap_jp pants zara 📍大地のうどん cap elldu_official 韓国たのしみだね🇰🇷❤︎ 迷 bag accent_com 🍶 たのしいまいにちあ…","url":"https://www.instagram.com/p/Dd3pmYKmHvj/","tags":["banana","social","gap"]},{"id":"ig_18160880182519728","date":"2026-09-29","platform":"Instagram","source":"@shin.sentorider","sentiment":"neutral","title":"1945年頃のレプリカジージャンを リペアに出しました。 1949年製のモトグッチに出会う。 ここ一年、ジーンズが高すぎると怒っておりました。笑…","excerpt":"1945年頃のレプリカジージャンを リペアに出しました。 1949年製のモトグッチに出会う。 ここ一年、ジーンズが高すぎると怒っておりました。笑 でも、流通量も値段も、帰って来ました。 おかえりジーンズ👖‼️🥺 とはいえ、バイクでお金ないし、 ジージャンは大切にリペアし、 ズボンは、gapジーン…","url":"https://www.instagram.com/p/Dd4ue3dE1Jj/","tags":["banana","social","gap"]},{"id":"ig_18092729717158208","date":"2026-09-29","platform":"Instagram","source":"@o4_.sr","sentiment":"neutral","title":"【新作】ファージャケット今年も登場したよ〜🧥🤎 ・ ・ #gap #gapstaff #gapコーデ #outer #outfits","excerpt":"【新作】ファージャケット今年も登場したよ〜🧥🤎 ・ ・ #gap #gapstaff #gapコーデ #outer #outfits","url":"https://www.instagram.com/reel/Dd3hIx9wPLI/","tags":["banana","social","gap"]},{"id":"1790653923000_2Sr4J07jfd-8Nkr9HAvWanDV524A","date":"2026-09-29","platform":"X (Twitter)","source":"@MARIA","sentiment":"neutral","title":"QT @WORLDMUSICAWARD: 凄い！ Wikipediaを思わせるくらいの紹介をしてくださってる😭 ありがとうございます😭 そし…","excerpt":"QT @WORLDMUSICAWARD: 凄い！ Wikipediaを思わせるくらいの紹介をしてくださってる😭 ありがとうございます😭 そして、数字がどれだけ大切かもわかる！ 抜粋 『優太を際立たせるのは、ラップからクリーンなハイノートまでの幅広い声域、スタント対応の演技、そして特に能登チャリテ…","url":"https://x.com/MARIA24663936/status/2104781223474462800","tags":["banana","social","gap"]},{"id":"llVv00sHpFYg65gat31xLLwjOgI","date":"2026-09-29","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"【大人の今日のコーデ】スラックス感覚のデニムはジャケット合わせで通勤に活用！","excerpt":"今日のコーデは？ 「レースを忍ばせほんの少しの遊び心をオン」 ほどよいハリ感のおかげで肉感や生地のヨレを拾いにくく、トップスインをしても響かず、スマートに決まるデニムパンツ。その上、リヨセル混でやわらかく軽量だからスラックス感覚で重宝。通勤にはジャケット合わせでキリリと。 BAILA今日のコーデ フ…","url":"https://news.yahoo.co.jp/articles/dc540308b2638c201e479c557962f1f72cd508ab","tags":["levis","comp"]},{"id":"ig_17935632963387423","date":"2026-09-28","platform":"Instagram","source":"@keeen25_","sentiment":"positive","title":"6000円台で買える\"GAP短丈パーカー\"が今世紀最高に良い。 #fashion #ファッション #ootd #gap #mensfashion","excerpt":"6000円台で買える\"GAP短丈パーカー\"が今世紀最高に良い。 #fashion #ファッション #ootd #gap #mensfashion","url":"https://www.instagram.com/reel/Dd08XGUzBYX/","tags":["banana","social","gap"]},{"id":"ig_18075890093477750","date":"2026-09-28","platform":"Instagram","source":"@rankois","sentiment":"positive","title":"空気が少しずつ秋に変わり、装いにも深みを出したくなる頃🍂 今の季節に惹かれる色を重ねながら、休日はもちろん、通勤やお仕事の日にも取り入れやすい…","excerpt":"空気が少しずつ秋に変わり、装いにも深みを出したくなる頃🍂 今の季節に惹かれる色を重ねながら、休日はもちろん、通勤やお仕事の日にも取り入れやすい bananarepublic_jp で秋ルックを組んでみました🤎 LOOK 1 秋らしいベージュトーンのストライプシャツを主役に。 構築的で少しマニッシ…","url":"https://www.instagram.com/reel/Dd00FOyBdH1/","tags":["banana","social","gap"]},{"id":"u63zMWTBCp_uxHRrd7DVUDJ0mnk","date":"2026-09-28","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"オシャレ40代が履いてる【秋靴SNAP】6選。リアル人気は「もこもこ＆秋素材」！｜STORY","excerpt":"だんだん秋めいてきた9月、季節感は少しずつ意識したいもの。手軽に秋らしさをプラスするなら“足元”からが正解。今季はボアやシャギー、スウェードなど、履くだけで一気に秋ムードを高めてくれるシューズが豊富に揃っています。STORY世代のオシャレ読者はどんなアイテムを選んでいる？この秋注目のシューズと、今す…","url":"https://news.yahoo.co.jp/articles/3350cddc402f41f7d84a76bd7c59e7060fcc779d","tags":["zara","comp"]},{"id":"QCXRAQBRTzxjGjxW0yoCy4pfvr8","date":"2026-09-28","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"おしゃれな50代は「上品グレー」でこなれて見せる！秋コーデ4選","excerpt":"夏から秋へ移り変わる今の時期は、涼しさもありながら季節感も取り入れられるグレーアイテムがおすすめ。柔らかな印象に！重たくならず秋らしさも手に入るグレーのワントーンコーデ。 グレーデニムで作るきれいめカジュアルコーデ Web eclat ●YNさん 薄手のオーバーサイズジャケットに、フリル袖のカットソ…","url":"https://news.yahoo.co.jp/articles/1bc2ee6973049a8a80d036d13d5f9627eb0f5f27","tags":["hm","comp"]},{"id":"fxbgTK3iPqY1WjcBg9MUF1TgMJ8","date":"2026-09-27","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"おしゃれな50代は「カーゴパンツ」でこなれて見せる！秋コーデ5選","excerpt":"コーデの主役になるカーゴパンツ Web eclat ●SKさん ニット／ユニクロ カーゴパンツ／スタイリスト苦楽園 サンダル／ジミーチュウ バッグ／ルイヴィトン 50代の体がきれいに見える「秋のパンツスタイル」 カーゴパンツでバイクエクササイズへ Web eclat ●NMさん 汗だくになるのでメイ…","url":"https://news.yahoo.co.jp/articles/523a0aecef7a2b05c2323b81ebdb680aa62c59c3","tags":["hm","comp"]},{"id":"dWvngtL3Kuh0VmPuoT-JpDfIaPI","date":"2026-09-27","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"「自慢のコラボアイテム、見せてください！」争奪戦アイテムを街のみんなはどう装う？","excerpt":"「自慢のコラボアイテム、見せてください！」争奪戦アイテムを街のみんなはどう装う？ 当然、大抵はレアモノである。普段は別の道を行く人気者が、限られたタイミングで手を結ぶのだから。ゆえに争奪戦も必至。手にするには、いつも以上の愛が必要になる。そんなコラボアイテムを身に付けた、勝者たる洒落者にフォーカス。…","url":"https://news.yahoo.co.jp/articles/cca2112beb8e378b9d6d7cb388c8f6909e2ac1b4","tags":["hm","comp"]},{"id":"zL34rLjJb8dBy0e7zI0ZykGzkks","date":"2026-09-27","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"ビビッドなオレンジのローファーに合う色は？【スナップ】","excerpt":"mi-mollet（ミモレ） ＃ヨシムラミユキ46歳 /フリーランスPR/168cm「ライトカラーのデニムに、レッドやブラウン系の小物を合わせて、秋を意識したスタイリングに。足元はビビッドなオレンジ色のローファーを効かせるのが気分です。デニムはリーバイス501®のヴィンテージを愛用。小花柄のブラウス…","url":"https://news.yahoo.co.jp/articles/955a99cc1997e5cada1c8565c58e5275e78a1291","tags":["levis","comp"]},{"id":"r2QER5Vjp5vVjRWwm7gyi7yrfYA","date":"2026-09-26","platform":"news","source":"Yahoo!ニュース Japan","sentiment":"neutral","title":"やっぱり人気の「薄ブルーデニム」！街の洒落者たちのコーデ好例と愛用ブランドを調査","excerpt":"やっぱり人気の「薄ブルーデニム」！街の洒落者たちのコーデ好例と愛用ブランドを調査 どんな季節でも大人のワードローブに欠かせないデニム。中でも、着こなしに爽やかな抜け感とこなれた印象をもたらしてくれる「薄ブルーデニム」は、OCEANS世代の絶大な支持を集めている。 合わせるアイテム次第でクリーンにも無…","url":"https://news.yahoo.co.jp/articles/1060c67a522e9d51aae4603408cfcc4124e4f1d9","tags":["zara","comp","levis"]}]};
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function sentBadge(s) {
+  if (s === "positive") return '<span class="badge pos">ポジティブ</span>';
+  if (s === "negative") return '<span class="badge neg">ネガティブ</span>';
+  return '<span class="badge neu">ニュートラル</span>';
+}
+function renderCard(d) {
+  return '<div class="ev-card">' +
+    '<div class="ev-meta">' +
+      '<span class="badge blue">' + esc(d.platform) + '</span>' +
+      sentBadge(d.sentiment) +
+      '<span>' + esc(d.date) + '</span>' +
+      '<span>' + esc(d.source) + '</span>' +
+    '</div>' +
+    '<div class="ev-title">' + esc(d.title) + '</div>' +
+    '<div class="ev-excerpt">' + esc(d.excerpt) + '</div>' +
+    '<a class="ev-link" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">原文ソースを開く ↗</a>' +
+  '</div>';
+}
+
+function openModal(tag, title) {
+  const matched = DATA.docs.filter(d => tag === "all" ? true : d.tags.includes(tag));
+  document.getElementById("modalTitle").textContent = title + "（" + matched.length + "件収録）";
+  const body = document.getElementById("modalBody");
+  if (!matched.length) {
+    body.innerHTML = '<p style="font-size:13px;color:#64748b;">該当する収録投稿がありません。</p>';
+  } else {
+    body.innerHTML = '<div class="modal-count">Meltwater MCPで取得した実在記事・投稿（新しい順・最大30件表示）</div>' +
+      matched.slice(0, 30).map(renderCard).join("");
+  }
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+function renderEvidence(tag) {
+  const matched = DATA.docs.filter(d => d.tags.includes(tag)).slice(0, 14);
+  document.getElementById("evGrid").innerHTML = matched.map(renderCard).join("");
+}
+document.getElementById("filterBar").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderEvidence(btn.dataset.tag);
+});
+renderEvidence("gap");
+
+Chart.defaults.font.family = '"Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+Chart.defaults.color = "#475569";
+
+new Chart(document.getElementById("trendChart"), {
+  type: "line",
+  data: {
+    labels: DATA.daily.map(d => d.date.slice(5)),
+    datasets: [{
+      label: "Gap Japanグループ 日次言及数（件）",
+      data: DATA.daily.map(d => d.count),
+      borderColor: "#0d2240",
+      backgroundColor: "rgba(13, 34, 64, 0.10)",
+      borderWidth: 2,
+      pointRadius: 1.5,
+      pointHoverRadius: 5,
+      fill: true,
+      tension: 0.25
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: () => openModal("gap", "Gap Japanグループ全体：90日間の主要報道・SNS"),
+    plugins: { legend: { display: true, position: "top" }, tooltip: { mode: "index", intersect: false } },
+    scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { beginAtZero: true, grid: { color: "#f1f5f9" } } }
+  }
+});
+
+new Chart(document.getElementById("lineChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.lines.map(l => l.name),
+    datasets: [{
+      label: "言及数（件）",
+      data: DATA.lines.map(l => l.count),
+      backgroundColor: ["#0d2240", "#b45309", "#1d4ed8", "#475569", "#d97706", "#059669"],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    indexAxis: "y",
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const l = DATA.lines[els[0].index];
+        openModal(l.key, l.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { display: false } },
+    scales: { x: { beginAtZero: true, grid: { color: "#f1f5f9" } }, y: { grid: { display: false } } }
+  }
+});
+
+new Chart(document.getElementById("compVolChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.competitors.map(c => c.name),
+    datasets: [
+      { label: "報道（件）", data: DATA.competitors.map(c => c.news), backgroundColor: "#0d2240", borderRadius: 4 },
+      { label: "SNS等（件）", data: DATA.competitors.map(c => c.social), backgroundColor: "#93c5fd", borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const c = DATA.competitors[els[0].index];
+        openModal(c.key, c.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { position: "top" } },
+    scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, grid: { color: "#f1f5f9" } } }
+  }
+});
+
+new Chart(document.getElementById("compSentChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.competitors.map(c => c.name),
+    datasets: [
+      { label: "ポジティブ率（%）", data: DATA.competitors.map(c => c.posPct), backgroundColor: "#059669", borderRadius: 4 },
+      { label: "ネガティブ率（%）", data: DATA.competitors.map(c => c.negPct), backgroundColor: "#dc2626", borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const c = DATA.competitors[els[0].index];
+        openModal(c.key, c.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { position: "top" } },
+    scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { callback: v => v + "%" } } }
+  }
+});
+
+new Chart(document.getElementById("voiceChart"), {
+  type: "bar",
+  data: {
+    labels: DATA.voices.map(v => v.name),
+    datasets: [{
+      label: "言及数（件）",
+      data: DATA.voices.map(v => v.count),
+      backgroundColor: ["#0d2240", "#1e40af", "#d97706", "#059669"],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    indexAxis: "y",
+    responsive: true, maintainAspectRatio: false,
+    onClick: (e, els) => {
+      if (els.length) {
+        const v = DATA.voices[els[0].index];
+        openModal(v.key, v.name + "：根拠記事・投稿");
+      }
+    },
+    plugins: { legend: { display: false } },
+    scales: { x: { beginAtZero: true, grid: { color: "#f1f5f9" } }, y: { grid: { display: false } } }
+  }
+});
+
+new Chart(document.getElementById("platChart"), {
+  type: "doughnut",
+  data: {
+    labels: DATA.platData.map(p => p.label),
+    datasets: [{
+      data: DATA.platData.map(p => p.count),
+      backgroundColor: ["#0d2240", "#d97706", "#2563eb", "#dc2626", "#94a3b8"],
+      borderWidth: 2,
+      borderColor: "#ffffff"
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: "58%",
+    plugins: { legend: { position: "right" } }
+  }
+});
+</script>
+</body>
+</html>
